@@ -1737,6 +1737,93 @@
   .cur-str label small { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
   .cur-str input { width: 100%; margin: 0; min-height: 28px; accent-color: var(--accent); }
   .cur-str.off { opacity: .55; }
+
+  /* ---------- Bulk Test tab (a test area; see the script block of the same name) ---------- */
+  #tab-bulktest .bt-note { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--accent-soft); color: var(--ink-2); font-size: 12.5px; line-height: 1.4; font-weight: 600; }
+  #tab-bulktest .bt-note svg { width: 16px; height: 16px; flex: none; margin-top: 1px; color: var(--accent); }
+  #tab-bulktest .bt-input { min-height: 150px; resize: vertical; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  #tab-bulktest .bt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+  #tab-bulktest .bt-actions .btn { width: auto; flex: 1 1 150px; }
+  #tab-bulktest .bt-actions select { width: auto; flex: 1 1 130px; }
+  #tab-bulktest .btn:disabled { opacity: 0.4; cursor: default; }
+  #tab-bulktest .bt-live { min-height: 18px; margin-top: 8px; font-size: 12.5px; color: var(--ink-2); }
+  #tab-bulktest .bt-empty { text-align: center; padding: 26px 16px; color: var(--ink-muted); font-size: 13.5px; }
+  #tab-bulktest .bt-empty.slim { padding: 14px 8px; }
+  #tab-bulktest .bt-sum { font-size: 13px; font-weight: 700; color: var(--ink-2); margin: 0 2px 10px; }
+  #tab-bulktest .bt-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+  #tab-bulktest .bt-bar select { width: auto; flex: 1 1 170px; font-size: 13px; padding: 9px 12px; }
+  #tab-bulktest .bt-chip { border: none; background: var(--page); box-shadow: var(--soft-raise-sm, var(--shadow-1)); color: var(--ink-2); font: inherit; font-size: 12.5px; font-weight: 700; border-radius: 99px; padding: 9px 14px; cursor: pointer; }
+  #tab-bulktest .bt-chip:active { box-shadow: var(--soft-inset, none); }
+  #tab-bulktest .bt-card { background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--soft-raise-sm, var(--shadow-1)); padding: 12px 14px; margin-bottom: 14px; }
+  #tab-bulktest .bt-card.dup { box-shadow: var(--soft-raise-sm, var(--shadow-1)), inset 3px 0 0 var(--warning); }
+  #tab-bulktest .bt-card.bad { box-shadow: var(--soft-raise-sm, var(--shadow-1)), inset 3px 0 0 var(--critical); }
+  #tab-bulktest .bt-main { display: flex; align-items: flex-start; gap: 12px; }
+  #tab-bulktest .bt-tick { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+  #tab-bulktest .bt-mid { flex: 1; min-width: 0; }
+  #tab-bulktest .bt-l1 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  #tab-bulktest .bt-merch { font-size: 15.5px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+  #tab-bulktest .bt-amt { font-size: 16px; font-weight: 700; flex: none; }
+  #tab-bulktest .bt-amt.out { color: var(--ink); }
+  #tab-bulktest .bt-amt.in { color: var(--good); }
+  #tab-bulktest .bt-l2, #tab-bulktest .bt-l3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 12.5px; color: var(--ink-muted); }
+  #tab-bulktest .bt-l3 .todo { color: var(--warning); font-weight: 600; }
+  #tab-bulktest .bt-dot { opacity: 0.6; }
+  #tab-bulktest .bt-pill { padding: 1px 9px; border-radius: 99px; font-size: 11px; font-weight: 800; background: var(--page); box-shadow: var(--soft-inset, none); }
+  #tab-bulktest .bt-pill.in { color: var(--good); }
+  #tab-bulktest .bt-pill.out { color: var(--critical); }
+  #tab-bulktest .bt-l4 { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  #tab-bulktest .bt-b { padding: 2px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+  #tab-bulktest .bt-b.bank { background: var(--accent-soft); color: var(--accent); }
+  #tab-bulktest .bt-b.hi { color: var(--good); }
+  #tab-bulktest .bt-b.med { color: var(--warning); }
+  #tab-bulktest .bt-b.low { color: var(--critical); }
+  #tab-bulktest .bt-ib { flex: none; width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--page); color: var(--ink-2); box-shadow: var(--soft-raise-sm, var(--shadow-1)); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  #tab-bulktest .bt-ib:active { box-shadow: var(--soft-inset, none); }
+  #tab-bulktest .bt-ib svg { width: 16px; height: 16px; }
+  #tab-bulktest .bt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-top: 14px; }
+  #tab-bulktest .bt-grid .field.wide { grid-column: 1 / -1; }
+  #tab-bulktest .bt-origbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+  #tab-bulktest .bt-link { border: none; background: none; padding: 4px 0; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--accent); cursor: pointer; }
+  #tab-bulktest .bt-extra { font-size: 11.5px; color: var(--ink-muted); margin-top: 6px; }
+  #tab-bulktest .bt-origbar .bt-extra { margin: 0; }
+  #tab-bulktest .bt-pre { margin: 8px 0 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--page); box-shadow: var(--soft-inset, none); font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); }
+  #tab-bulktest .bt-tablewrap { overflow-x: auto; margin-bottom: 14px; padding-bottom: 6px; }
+  #tab-bulktest .bt-table { border-collapse: separate; border-spacing: 0 8px; width: 100%; min-width: 1120px; font-size: 13px; }
+  #tab-bulktest .bt-table th { text-align: left; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); padding: 0 6px 2px; white-space: nowrap; }
+  #tab-bulktest .bt-table td { padding: 6px 5px; background: var(--surface); vertical-align: middle; }
+  #tab-bulktest .bt-table td:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); padding-left: 10px; }
+  #tab-bulktest .bt-table td:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; padding-right: 10px; }
+  #tab-bulktest .bt-table tr.dup td { background: color-mix(in srgb, var(--warning) 9%, var(--surface)); }
+  #tab-bulktest .bt-table tr.bad td { background: color-mix(in srgb, var(--critical) 8%, var(--surface)); }
+  #tab-bulktest .bt-table input[type="text"], #tab-bulktest .bt-table input[type="date"], #tab-bulktest .bt-table input[type="time"], #tab-bulktest .bt-table select { padding: 7px 9px; font-size: 12.5px; min-width: 0; }
+  #tab-bulktest .bt-table input[type="date"] { min-width: 128px; }
+  #tab-bulktest .bt-table input[type="time"] { min-width: 86px; }
+  #tab-bulktest .bt-table .bt-amt-in { width: 92px; text-align: right; font-weight: 700; }
+  #tab-bulktest .bt-table td:nth-child(4) select { min-width: 78px; }
+  #tab-bulktest .bt-table td:nth-child(6) input { min-width: 150px; }
+  #tab-bulktest .bt-table td:nth-child(7) input { min-width: 120px; }
+  #tab-bulktest .bt-table td:nth-child(8) select, #tab-bulktest .bt-table td:nth-child(9) select { min-width: 118px; }
+  #tab-bulktest .bt-table .bt-l4 { margin-top: 0; max-width: 190px; }
+  #tab-bulktest .bt-table tr.bt-or td { background: transparent; padding-top: 0; }
+  #tab-bulktest .bt-testcard { padding-bottom: 14px; }
+  #tab-bulktest .bt-totals { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 6px; }
+  #tab-bulktest .bt-totals .out b { color: var(--critical); }
+  #tab-bulktest .bt-totals .in b { color: var(--good); }
+  #tab-bulktest .bt-trow { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--soft-groove, var(--line)); }
+  #tab-bulktest .bt-tmain { flex: 1; min-width: 0; }
+  #tab-bulktest .bt-tt { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #tab-bulktest .bt-ts { font-size: 12px; color: var(--ink-muted); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #tab-bulktest .bt-tact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  #tab-bulktest .bt-tact .btn { width: auto; flex: 1 1 150px; }
+  #tab-bulktest .bt-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; font-size: 13.5px; font-weight: 600; }
+  #tab-bulktest .bt-confirm span { flex: 1 1 100%; }
+  #tab-bulktest .bt-confirm .btn { flex: 1 1 120px; }
+  @media (min-width: 760px) {
+    #tab-bulktest .bt-top .bt-input { min-height: 180px; }
+    #tab-bulktest .bt-actions .btn { flex: 0 1 auto; min-width: 180px; }
+    #tab-bulktest .bt-actions select { flex: 0 0 auto; min-width: 160px; }
+    #tab-bulktest .bt-bar select { flex: 0 1 220px; }
+  }
 </style>
 
 <svg width="0" height="0" style="position:absolute">
@@ -1931,6 +2018,7 @@
     <section class="tab" id="tab-cards"></section>
     <section class="tab" id="tab-categories"></section>
     <section class="tab" id="tab-transfer"></section>
+    <section class="tab" id="tab-bulktest"></section>
     <section class="tab" id="tab-settings"></section>
   </main>
 
@@ -2153,7 +2241,7 @@
      state.nav = { order: [page ids], hidden: [page ids] } is saved per user in
      the synced state, so it follows the account and rides along in Backup. */
   var NAV_ORDER = ["dashboard", "transactions", "recurring", "loans", "cards", "categories", "goals", "transfer", "forecast"]; // the Money space; To-Do and Grocery live in Lists
-  var NAV_ICONS = { dashboard: "pie", transactions: "list", recurring: "refresh", loans: "trend-down", cards: "card", categories: "tag", goals: "target", todo: "todo", grocery: "grocery", transfer: "swap", forecast: "grid", "pr-overview": "building", "pr-inst": "cal", "pr-tenancy": "key", "pr-costs": "receipt", "pr-cash": "chart", "pr-docs": "file", "pr-rem": "bell" };
+  var NAV_ICONS = { dashboard: "pie", transactions: "list", recurring: "refresh", loans: "trend-down", cards: "card", categories: "tag", goals: "target", todo: "todo", grocery: "grocery", transfer: "swap", forecast: "grid", "pr-overview": "building", "pr-inst": "cal", "pr-tenancy": "key", "pr-costs": "receipt", "pr-cash": "chart", "pr-docs": "file", "pr-rem": "bell", bulktest: "clipboard" };
   var LISTS_ORDER = ["todo", "grocery"]; // fixed order for now
   var PROPS_ORDER = ["pr-overview", "pr-inst", "pr-tenancy", "pr-costs", "pr-cash", "pr-docs", "pr-rem"]; // the Properties space: fixed dial, one page per area
   var NAV_MIN_VISIBLE = 1;
@@ -3478,6 +3566,7 @@
     cards: { title: "Cards", sub: "Debit & credit accounts" },
     categories: { title: "Categories", sub: "Spending categories & budgets" },
     transfer: { title: "Transfer", sub: "Move funds between accounts" },
+    bulktest: { title: "Bulk Test", sub: "Paste bank messages (test area)" },
     grocery: { title: "Buy", note: "Groceries", sub: "Shopping lists" },
     "pr-overview": { title: "Overview", sub: "Property overview" },
     "pr-inst": { title: "Installments", sub: "Developer payment plan" },
@@ -3520,6 +3609,7 @@
     var nav = state.nav, pages = [];
     var fixed = fixedOrder(currentSpace);
     (fixed || nav.order).forEach(function (k) { if (fixed || !navIsHidden(k) || tempTabs.indexOf(k) !== -1) pages.push([k, NAV_ICONS[k]]); });
+    if (!fixed) pages.push(["bulktest", NAV_ICONS.bulktest]); // the test area always sits last on the Money dial; it is not part of state.nav
     DIAL_PAGES = pages; DIAL_N = pages.length; dialItems = []; trackEl.innerHTML = "";
     pages.forEach(function (p) {
       var b = document.createElement("button");
@@ -3616,7 +3706,7 @@
     // Cards and Forecast have nothing to add, so the + goes away and the calculator
     // takes its place (the .solo class centres it where the + was). Settings has its
     // own Quick Calculator button, so the floating one hides there too.
-    var noAdd = (to === "settings" || to === "forecast" || to === "cards" || to === "pr-cash" || to === "pr-rem");
+    var noAdd = (to === "settings" || to === "forecast" || to === "cards" || to === "pr-cash" || to === "pr-rem" || to === "bulktest");
     actionBtn.style.display = noAdd ? "none" : "";
     document.getElementById("calc-fab").style.visibility = to === "settings" ? "hidden" : "visible";
     document.getElementById("fab-stack").classList.toggle("solo", noAdd && to !== "settings");
@@ -3703,7 +3793,7 @@
   var SPACES = { money: { name: "Finances", sub: "Finance tracker", icon: "wallet" }, lists: { name: "Lists", sub: "Do and Buy", icon: "tasks" }, properties: { name: "Properties", sub: "Property manager", icon: "building" } };
   var SPACE_KEYS = ["money", "lists", "properties"];
   function fixedOrder(space) { return space === "lists" ? LISTS_ORDER : space === "properties" ? PROPS_ORDER : null; }
-  function spaceOfTab(tab) { return LISTS_ORDER.indexOf(tab) !== -1 ? "lists" : PROPS_ORDER.indexOf(tab) !== -1 ? "properties" : NAV_ORDER.indexOf(tab) !== -1 ? "money" : ""; }
+  function spaceOfTab(tab) { return LISTS_ORDER.indexOf(tab) !== -1 ? "lists" : PROPS_ORDER.indexOf(tab) !== -1 ? "properties" : NAV_ORDER.indexOf(tab) !== -1 || tab === "bulktest" ? "money" : ""; }
   function firstOfSpace(name) { return fixedOrder(name) ? fixedOrder(name)[0] : (state.nav.order.filter(function (k) { return !navIsHidden(k); })[0] || NAV_ORDER[0]); }
   var ssBtn = document.getElementById("space-switch"), ssMenu = document.getElementById("space-menu");
   function updateSpaceUI() {
@@ -10055,6 +10145,7 @@
     renderCardsPage();
     renderCategoriesPage();
     renderTransfer();
+    renderBulkTest();
     renderSettings();
     cursorSync();
     if (homeIsOpen()) renderHome();
@@ -10524,6 +10615,639 @@
     [mqFine, mqHover, mqRM, mqFC].forEach(function (m) { if (m.addEventListener) m.addEventListener("change", sync); });
     return { sync: sync };
   })();
+
+
+  /* ---------- Bulk Test tab: parser ----------
+     Pure functions (no DOM, no app state) so they can be unit-tested through window.__bulkParse.
+     Parsing is by label (Amount / At / By / Date ...) rather than per-bank code; the bank is only a guess shown as a badge. */
+  var BulkParse = (function () {
+    var BANKS = [["sab", "SAB"], ["snb", "SNB"], ["saib", "SAIB"], ["albilad", "Al Bilad"], ["rajhi", "Rajhi"], ["unknown", "Unknown"]];
+    var SAMPLES = [
+      "POS Purchase\nSAB Visa Advance Credit Card (4021) was used at Sanaa Mohammed bin Ibra for SAR 60.00 via Apple Pay\nDate: 2026-11-29 21:06:49\nBalance: SAR 57335.27",
+      "Online Purchase\nAmount 11.50 SAR\nAccount *6103\nAt Jawwy fro\nLAK-Apple pay *1512\non 28/08/26 at 01:25",
+      "Online Purchase\nBy: ***9590 mada(Apple Pay) \nFrom: ***5001 \nAmount: SAR 1,349 \nAt: barq R \nDate: 11-26 15:57",
+      "Debit transfer:Financing Instalment \nFrom:xx008 \nPaid amount:4,287.13 SAR \nRemaining Instalment:0 SAR \nOutstanding amount:107,829.94 SAR \nFor:Auto Lease \nDate:29/11/2026 01:00:08",
+      "PoS Purchase\nBy:0464;mada-Apple Pay\nAmount: SAR 15\nAt:MAJED ATI\n29/11/26 14:00",
+      "Incoming IPS local transfer\nTo:*6103\nAmount:3900 SAR\nRemitter:NAME\nBy:SAUDI INVESTMENT BANK\nOn:24/09/26 01:05"
+    ];
+    var HEADER_RES = [
+      /^(?:(?:pos|online|international|internet|contactless|mada|apple\s*pay)\s+)?purchase\b/i,
+      /^(?:debit|credit)\s+(?:transfer|alert|advice|notification)\b/i,
+      /^(?:incoming|outgoing)\b/i, /^atm\b/i, /^cash\s+(?:withdrawal|deposit)\b/i, /^(?:refund|reversal|salary|withdrawal)\b/i,
+      /^(?:local|ips|sarie|swift)\s+transfer\b/i, /^(?:sadad|bill)\s+payment\b/i
+    ];
+    function isHeader(line) { line = line.trim(); return HEADER_RES.some(function (re) { return re.test(line); }); }
+
+    // Arabic-Indic and Persian digits and separators to plain ASCII, so "١٬٣٤٩" reads as 1,349.
+    function toAscii(s) {
+      return String(s == null ? "" : s)
+        .replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 0x660); })
+        .replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 0x6F0); })
+        .replace(/٫/g, ".").replace(/[٬،]/g, ",")
+        .replace(/\r\n?/g, "\n").replace(/[ ‎‏‪-‮]/g, " ");
+    }
+
+    // Split pasted text into messages: blank lines separate them, and so does a new header line.
+    function split(text) {
+      var lines = toAscii(text).split("\n"), out = [], cur = [];
+      function flush() { while (cur.length && !cur[cur.length - 1].trim()) cur.pop(); if (cur.length) out.push(cur.join("\n")); cur = []; }
+      lines.forEach(function (raw) {
+        var t = raw.trim();
+        if (!t) { flush(); return; }
+        if (cur.length && isHeader(t) && !cur.every(function (l) { return isHeader(l); })) flush();
+        cur.push(raw.replace(/\s+$/, ""));
+      });
+      flush();
+      return out;
+    }
+
+    var CUR_RE = /(?:^|[^A-Za-z])(SAR|SR|USD|AED|EUR|GBP|KWD|BHD|QAR|OMR|EGP)(?![A-Za-z])|(ر\.?\s?س)/i;
+    function normCur(c) { c = (c || "").toUpperCase(); return !c || c === "SR" ? "SAR" : c; }
+    // "SAR 1,349" / "1,349 SAR" / "SAR1,349.50" / "11.50" -> { amount, currency } or null
+    function parseAmountText(v) {
+      v = toAscii(v);
+      var m = v.match(/(\d[\d,]*(?:\.\d+)?|\.\d+)/);
+      if (!m) return null;
+      var n = parseFloat(m[1].replace(/,/g, ""));
+      if (!isFinite(n)) return null;
+      var c = v.match(CUR_RE);
+      return { amount: Math.round(n * 100) / 100, currency: c ? (c[2] ? "SAR" : normCur(c[1])) : "SAR" };
+    }
+
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function validDate(y, m, d) { var t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d; }
+    function iso(y, m, d) { return y + "-" + pad(m) + "-" + pad(d); }
+    function applyAmPm(h, ap) { if (!ap) return h; ap = ap.toLowerCase(); if (ap === "pm" && h < 12) return h + 12; if (ap === "am" && h === 12) return 0; return h; }
+
+    // Finds a date (and time) in the message. Returns { date, time, yearAssumed } or null.
+    function findDate(text, now) {
+      var m, y, mo, d, hh = null, mi = null, yearAssumed = false, date = null;
+      var TIME = "(?:\\s*(?:at|@|,|-)?\\s*(\\d{1,2}):(\\d{2})(?::\\d{2})?\\s*([ap]m)?)?";
+      if ((m = text.match(new RegExp("(\\d{4})-(\\d{1,2})-(\\d{1,2})(?!\\d)(?:[ T]+(\\d{1,2}):(\\d{2})(?::\\d{2})?\\s*([ap]m)?)?", "i")))) {
+        y = +m[1]; mo = +m[2]; d = +m[3];
+        if (m[4] != null) { hh = applyAmPm(+m[4], m[6]); mi = +m[5]; }
+        if (validDate(y, mo, d)) date = iso(y, mo, d);
+      } else if ((m = text.match(new RegExp("(\\d{1,2})[\\/.](\\d{1,2})[\\/.](\\d{4}|\\d{2})(?!\\d)" + TIME, "i")))) {
+        d = +m[1]; mo = +m[2]; y = +m[3]; if (m[3].length === 2) y += 2000;
+        if (mo > 12 && d <= 12) { var t = d; d = mo; mo = t; }
+        if (m[4] != null) { hh = applyAmPm(+m[4], m[6]); mi = +m[5]; }
+        if (validDate(y, mo, d)) date = iso(y, mo, d);
+      } else if ((m = text.match(/(\d{1,2})-(\d{1,2})-(\d{4})(?!\d)/))) {
+        d = +m[1]; mo = +m[2]; y = +m[3];
+        if (mo > 12 && d <= 12) { var t2 = d; d = mo; mo = t2; }
+        if (validDate(y, mo, d)) date = iso(y, mo, d);
+      } else if ((m = text.match(/(^|[^\d\-\/.])(\d{1,2})-(\d{1,2})\s+(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap]m)?/i)) || (m = text.match(/\bdate\s*:?\s*()(\d{1,2})-(\d{1,2})(?![\d-])()()()/i))) {
+        // MM-DD with no year: assume this year, or last year if that would be in the future. A first number above 12 means DD-MM.
+        var a = +m[2], b = +m[3];
+        if (a > 12 && b <= 12) { d = a; mo = b; } else { mo = a; d = b; }
+        if (m[4] != null && m[4] !== "") { hh = applyAmPm(+m[4], m[6]); mi = +m[5]; }
+        y = now.getFullYear(); yearAssumed = true;
+        var cand = new Date(y, mo - 1, d, hh || 0, mi || 0);
+        if (cand.getTime() > now.getTime()) y -= 1;
+        if (validDate(y, mo, d)) date = iso(y, mo, d);
+      }
+      if (!date) return null;
+      if (hh == null) { var tm = text.match(/(?:^|[^\d:])(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap]m)?/i); if (tm) { hh = applyAmPm(+tm[1], tm[3]); mi = +tm[2]; } }
+      var time = (hh != null && hh < 24 && mi < 60) ? pad(hh) + ":" + pad(mi) : "";
+      return { date: date, time: time, yearAssumed: yearAssumed };
+    }
+
+    function digitsOf(v) { var m = String(v || "").match(/\d{3,}/); return m ? m[0].slice(-4) : ""; }
+    function clean(s) { return String(s || "").replace(/\s+/g, " ").replace(/^[\s:;,\-]+|[\s;,]+$/g, ""); }
+    function normKey(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9؀-ۿ ]+/g, " ").replace(/\s+/g, " ").trim(); }
+    function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+    var EXTRA_KW = {
+      utilities: ["jawwy", "stc", "mobily", "zain", "salam", "virgin mobile", "sec ", "nwc"],
+      groceries: ["barq", "panda", "tamimi", "othaim", "danube", "nana", "bin dawood"],
+      dining: ["hungerstation", "jahez", "mrsool", "kudu", "herfy", "albaik", "al baik", "dunkin", "tim hortons", "dr cafe", "pizza", "burger"],
+      transport: ["uber", "careem", "bolt", "aramco", "petromin", "sasco", "naft"],
+      shopping: ["jarir", "extra", "noon", "amazon", "ikea", "namshi"],
+      health: ["nahdi", "dawaa"],
+      subscriptions: ["apple.com", "itunes", "google play", "youtube"]
+    };
+    function hasWord(hay, kw) { kw = kw.toLowerCase().trim(); return !!kw && new RegExp("(^|[^a-z0-9])" + esc(kw)).test(hay); }
+    function guessCategory(row, opts) {
+      var cats = (opts && opts.categories) || [], learned = (opts && opts.learned) || {};
+      function has(id) { return cats.some(function (c) { return c.id === id; }); }
+      var key = normKey(row.merchant);
+      if (key && learned[key] && has(learned[key])) return { id: learned[key], src: "learned" };
+      if (row.kind === "instalment") {
+        var loan = cats.filter(function (c) { return /loan|instal|financ|lease/i.test(c.name + " " + c.id); })[0];
+        return { id: loan ? loan.id : (has("other") ? "other" : ""), src: "guess" };
+      }
+      if (row.type === "income") return { id: has("income") ? "income" : "", src: "guess" };
+      var hay = (row.merchant + " " + row.note).toLowerCase();
+      if (hay.trim()) {
+        for (var i = 0; i < cats.length; i++) {
+          var kws = (cats[i].keywords || []).concat(EXTRA_KW[cats[i].id] || []);
+          for (var j = 0; j < kws.length; j++) if (hasWord(hay, kws[j])) return { id: cats[i].id, src: "guess" };
+        }
+      }
+      return { id: "", src: "" };
+    }
+
+    function guessBank(text) {
+      if (/\bSAB\b|saudi\s+awwal|alawwal|\bSABB\b/i.test(text)) return "sab";
+      if (/\bSNB\b|alahli|\bNCB\b|saudi national bank/i.test(text)) return "snb";
+      if (/\bSAIB\b/i.test(text)) return "saib";
+      if (/al\s*bilad|albilad|financing instal|remaining instal|outstanding amount|paid amount/i.test(text)) return "albilad";
+      if (/rajhi/i.test(text) || /^\s*by\s*:\s*\d{4}\s*;/im.test(text)) return "rajhi";
+      if (/was used at .* for\s+(?:SAR|SR)/i.test(text) && /^\s*balance\s*:/im.test(text)) return "sab";
+      if (/^\s*account\s*\*\d+/im.test(text) || /incoming ips/i.test(text) && /^\s*on\s*:\s*\d/im.test(text)) return "snb";
+      if ((/^\s*from\s*:\s*\*+\d+/im.test(text) && /^\s*by\s*:\s*\*+\d+/im.test(text)) || /date\s*:\s*\d{1,2}-\d{1,2}\s+\d{1,2}:\d{2}/i.test(text)) return "saib";
+      return "unknown";
+    }
+
+    var seq = 0;
+    function parseMessage(raw, opts) {
+      opts = opts || {};
+      var now = opts.now || new Date();
+      raw = toAscii(raw);
+      var lines = raw.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+      var text = lines.join("\n");
+      function lm(re) { for (var i = 0; i < lines.length; i++) { var m = re.exec(lines[i]); if (m) return m; } return null; }
+      var flags = [];
+      var header = lines.length && isHeader(lines[0]) ? lines[0] : "";
+      var r = { id: "b" + (++seq) + "_" + Math.random().toString(36).slice(2, 6), raw: raw, kind: "purchase", type: "expense", amount: 0, currency: "SAR", date: "", time: "", yearAssumed: false,
+        merchant: "", note: "", categoryId: "", catSrc: "", cardDigits: "", accountDigits: "", method: "", bank: "unknown", bankGuess: "unknown",
+        balance: null, remaining: null, outstanding: null, confidence: "low", flags: flags, unreadable: false, header: header };
+
+      // amount
+      var am = lm(/^(?:paid\s+amount|amount|amt|purchase\s+amount|transaction\s+amount|total\s+amount)\s*[:\-]?\s*(.+)$/i), pa = am ? parseAmountText(am[1]) : null;
+      if (!pa || !(pa.amount > 0)) {
+        var rest = lines.filter(function (l) { return !/^(?:available\s+)?(?:balance|remaining|outstanding|limit|available)/i.test(l); }).join("\n");
+        var m1 = rest.match(/(?:^|[^A-Za-z])(?:SAR|SR)\s*\d[\d,]*(?:\.\d+)?/i), m2 = rest.match(/\d[\d,]*(?:\.\d+)?\s*(?:SAR|SR)(?![A-Za-z])/i);
+        var pick = m1 && m2 ? (m1.index <= m2.index ? m1 : m2) : (m1 || m2);
+        pa = pick ? parseAmountText(pick[0]) : null;
+      }
+      if (pa && pa.amount > 0) { r.amount = pa.amount; r.currency = pa.currency; } else flags.push("Missing amount");
+
+      // type and kind, from the header first
+      var INC = /\b(incoming|credit(?:ed)?|salary|refund(?:ed)?|reversal|deposit(?:ed)?|received|payroll)\b/i;
+      var head = header || (lines[0] || "");
+      var typeKnown = true;
+      if (header && /\b(debit|purchase|atm|withdrawal|outgoing|payment)\b/i.test(header)) r.type = "expense";
+      else if (header && INC.test(header)) r.type = "income";
+      else if (/\b(credited|refund|reversal|salary|received|incoming|deposited)\b/i.test(text)) r.type = "income";
+      else { r.type = "expense"; typeKnown = !!header; }
+      if (!typeKnown) flags.push("Type assumed");
+      var forM = lm(/^for\s*:\s*(.+)$/i);
+      if (/instal(?:l)?ment|financing|\blease\b/i.test(head + " " + (forM ? forM[1] : ""))) r.kind = "instalment";
+      else if (/\batm\b|withdrawal/i.test(head)) r.kind = "atm";
+      else if (r.type === "income") r.kind = /salary|payroll/i.test(head) ? "salary" : /refund|reversal/i.test(head) ? "refund" : "transfer-in";
+      else if (/transfer/i.test(head)) r.kind = "transfer-out";
+
+      // merchant
+      var mer = "", merSrc = "", m;
+      if ((m = /\bused\s+at\s+(.+?)\s+(?:for|on|via|using)\b/i.exec(text.replace(/\n/g, " "))) || (m = lm(/\bused\s+at\s+(.+)$/i))) { mer = m[1]; merSrc = "at"; }
+      else if ((m = lm(/^(?:at|merchant|store|shop)(?:\s*:\s*|\s+)(.+)$/i))) { mer = m[1]; merSrc = "at"; }
+      else if (r.type === "income" && (m = lm(/^(?:remitter|sender|from\s+name)\s*:\s*(.+)$/i))) { mer = m[1]; merSrc = "party"; }
+      else if (r.kind === "instalment" && forM) { mer = forM[1]; merSrc = "for"; }
+      else if ((m = lm(/^(?:beneficiary|remitter|sender)\s*:\s*(.+)$/i))) { mer = m[1]; merSrc = "party"; }
+      else {
+        for (var i = 0; i < lines.length && !mer; i++) {
+          if (/^[A-Za-z .]{2,24}\s*:/.test(lines[i]) || isHeader(lines[i])) continue;
+          var mm = /\bat\s+(.+?)(?:\s+(?:on|for|via)\s|$)/i.exec(lines[i]); if (mm) { mer = mm[1]; merSrc = "at"; }
+        }
+      }
+      r.merchant = clean(mer);
+      if (!r.merchant && r.kind === "atm") r.merchant = "ATM withdrawal";
+      if (!r.merchant && r.type === "income") r.merchant = r.kind === "salary" ? "Salary" : r.kind === "refund" ? "Refund" : "Incoming transfer";
+      if (merSrc === "at" && r.merchant) {
+        var toks = r.merchant.split(" "), last = toks[toks.length - 1];
+        if (r.merchant.length >= 18 || (toks.length >= 2 && last.length <= 3 && !/^(bin|al|abu|and|co|ltd|llc|the|of|ksa|sa)$/i.test(last))) flags.push("Merchant may be truncated");
+      }
+      if (!r.merchant) flags.push("No merchant");
+      if (r.kind === "instalment") r.note = "Financing instalment";
+      else if (r.type === "income") { var by = lm(/^by\s*:\s*([^\d*]*[A-Za-z][^\d*]*)$/i); if (by) r.note = "From " + clean(by[1]); }
+
+      // card, account, payment method
+      var byM = lm(/^by\s*[:\-]?\s*(.+)$/i), cm;
+      r.cardDigits = byM ? (/\d{4}/.test(byM[1]) ? digitsOf(byM[1]) : "") : "";
+      if (!r.cardDigits && (cm = /\((\d{4})\)/.exec(text))) r.cardDigits = cm[1];
+      if (!r.cardDigits && (cm = /(?:ending|card)\s*(?:in|with|no\.?)?\s*[*xX•.]*(\d{4})(?!\d)/i.exec(text))) r.cardDigits = cm[1];
+      if (!r.cardDigits) for (var k = 0; k < lines.length; k++) { if (/pay|card|visa|mada|master/i.test(lines[k]) && !/^(?:account|from|to)\b/i.test(lines[k]) && (cm = /[*xX•](\d{4})(?!\d)/.exec(lines[k]))) { r.cardDigits = cm[1]; break; } }
+      var ac = lm(/^(?:account|acct|a\/c|acc)\s*(?:no\.?|number)?\s*[:\-]?\s*(.+)$/i), fr = lm(/^from\s*(?:account)?\s*:\s*(.+)$/i), to = lm(/^to\s*(?:account)?\s*:\s*(.+)$/i);
+      var accSrc = ac ? ac[1] : (r.type === "income" ? (to && to[1]) || (fr && /\d{3}/.test(fr[1]) && fr[1]) : (fr && fr[1]) || (to && /^[*xX•]+\d/.test(to[1]) && to[1]));
+      r.accountDigits = accSrc ? digitsOf(accSrc) : "";
+      var meth = [];
+      if (/\bmada\b/i.test(text)) meth.push("mada"); else if (/\bvisa\b/i.test(text)) meth.push("Visa"); else if (/master\s*card/i.test(text)) meth.push("Mastercard");
+      if (/apple\s*pay/i.test(text)) meth.push("Apple Pay"); else if (/stc\s*pay/i.test(text)) meth.push("STC Pay"); else if (/google\s*pay/i.test(text)) meth.push("Google Pay");
+      r.method = meth.join(" · ");
+
+      // date and time
+      var dt = findDate(text, now);
+      if (dt) { r.date = dt.date; r.time = dt.time; r.yearAssumed = dt.yearAssumed; if (dt.yearAssumed) flags.push("Year assumed"); }
+      else flags.push("No date found");
+
+      // balance and instalment figures (shown, not transaction fields)
+      var b = lm(/^(?:available\s+)?balance\s*[:\-]?\s*(.+)$/i); if (b) r.balance = parseAmountText(b[1]);
+      var rem = lm(/^remaining\s+instal(?:l)?ments?\s*[:\-]?\s*(.+)$/i); if (rem) r.remaining = parseAmountText(rem[1]);
+      var out = lm(/^outstanding(?:\s+amount)?\s*[:\-]?\s*(.+)$/i); if (out) r.outstanding = parseAmountText(out[1]);
+
+      // bank
+      r.bankGuess = guessBank(text);
+      r.bank = opts.bank && opts.bank !== "auto" ? opts.bank : r.bankGuess;
+
+      // nothing recognisable at all: keep the row, mark it unreadable
+      if (!(r.amount > 0) && !header && !dt && r.bankGuess === "unknown") { r.unreadable = true; r.merchant = ""; r.flags = flags = ["Could not read"]; }
+      else if (r.bankGuess === "unknown" && !header) flags.push("Unknown format");
+
+      var cg = guessCategory(r, opts); r.categoryId = cg.id; r.catSrc = cg.src;
+      if (!(r.amount > 0)) r.confidence = "low";
+      else if (r.bankGuess === "unknown" && !header) r.confidence = "low";
+      else if (r.yearAssumed || r.bankGuess === "unknown" || !r.merchant || !dt || !typeKnown) r.confidence = "medium";
+      else r.confidence = "high";
+      return r;
+    }
+
+    function parseAll(text, opts) {
+      return split(text).map(function (m) { return parseMessage(m, opts); });
+    }
+
+    // Similar enough merchants (banks cut names short, so a prefix or a shared word counts).
+    function similar(a, b) {
+      a = normKey(a); b = normKey(b);
+      if (!a || !b) return !a && !b;
+      if (a === b || a.indexOf(b) !== -1 || b.indexOf(a) !== -1) return true;
+      if (a.slice(0, 5) === b.slice(0, 5)) return true;
+      var tb = b.split(" ");
+      return a.split(" ").some(function (t) { return t.length >= 4 && tb.indexOf(t) !== -1; });
+    }
+    // pool: [{ amount, date, merchant, type, src }]. Returns a reason string, or "".
+    function findDup(row, pool) {
+      if (!(row.amount > 0) || !row.date) return "";
+      for (var i = 0; i < pool.length; i++) {
+        var p = pool[i];
+        if (Math.abs((+p.amount || 0) - row.amount) < 0.005 && p.date === row.date && (!p.type || p.type === row.type) && similar(p.merchant, row.merchant)) return p.src || "existing";
+      }
+      return "";
+    }
+
+    return { BANKS: BANKS, SAMPLES: SAMPLES, split: split, isHeader: isHeader, parseMessage: parseMessage, parseAll: parseAll, parseAmountText: parseAmountText,
+      toAscii: toAscii, findDate: findDate, guessBank: guessBank, guessCategory: guessCategory, findDup: findDup, similar: similar, normKey: normKey };
+  })();
+  window.__bulkParse = BulkParse;
+
+
+  /* ---------- Bulk Test tab: UI ----------
+     A test area. Nothing here touches state.transactions, Firestore or save(): the only thing written is the
+     localStorage key below (test list, learned merchant -> category, last-4 -> account map). */
+  var BT_KEY = "ledger.bulkTest.v1";
+  var btStore = null, btStoreReady = true;
+  var bt = { rows: [], open: {}, editing: {}, confirmClear: false, msg: "", sig: "", built: false, wide: false, lastJson: "" };
+  var btMq = window.matchMedia ? window.matchMedia("(min-width: 760px)") : null;
+  var BT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function btLoad() {
+    var d = { v: 1, list: [], learned: {}, accounts: {}, last: null, bank: "auto" };
+    try {
+      var o = JSON.parse(localStorage.getItem(BT_KEY));
+      if (o && typeof o === "object") {
+        if (Array.isArray(o.list)) d.list = o.list.filter(function (x) { return x && typeof x === "object"; });
+        if (o.learned && typeof o.learned === "object") d.learned = o.learned;
+        if (o.accounts && typeof o.accounts === "object") d.accounts = o.accounts;
+        if (o.last && Array.isArray(o.last.ids)) d.last = o.last;
+        if (typeof o.bank === "string") d.bank = o.bank;
+      }
+    } catch (e) {}
+    return d;
+  }
+  function btS() { return btStore || (btStore = btLoad()); }
+  function btSave() { try { localStorage.setItem(BT_KEY, JSON.stringify(btS())); } catch (e) {} }
+
+  function btFmt(n) { return (+n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function btDate(d, t) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); if (!m) return "No date";
+    return (+m[3]) + " " + BT_MONTHS[+m[2] - 1] + " " + m[1] + (t ? ", " + t : "");
+  }
+  function btBankName(k) { var b = BulkParse.BANKS.filter(function (x) { return x[0] === k; })[0]; return b ? b[1] : "Unknown"; }
+  function btCatName(id) { var c = state.categories.filter(function (x) { return x.id === id; })[0]; return c ? c.name : "Uncategorized"; }
+  function btCanAdd(r) { return r.amount > 0 && /^\d{4}-\d{2}-\d{2}$/.test(r.date || ""); }
+  function btUid() { return "t" + uid().replace(/-/g, "").slice(0, 12); }
+
+  function btCatOptions(sel, blank) {
+    var h = '<option value="">' + escapeHtml(blank || "Uncategorized") + "</option>", found = !sel;
+    state.categories.forEach(function (c) { if (c.id === sel) found = true; h += '<option value="' + escapeAttr(c.id) + '"' + (c.id === sel ? " selected" : "") + ">" + escapeHtml(c.name) + "</option>"; });
+    if (!found) h += '<option value="' + escapeAttr(sel) + '" selected>' + escapeHtml(sel) + "</option>";
+    return h;
+  }
+  function btAcctOptions(sel, blank) {
+    var h = '<option value="">' + escapeHtml(blank || "Choose account") + "</option>", cards = allBankCards(), found = !sel;
+    cards.forEach(function (c) { if (c === sel) found = true; h += '<option value="' + escapeAttr(c) + '"' + (c === sel ? " selected" : "") + ">" + escapeHtml(c) + "</option>"; });
+    if (!found) h += '<option value="' + escapeAttr(sel) + '" selected>' + escapeHtml(sel) + "</option>";
+    return h;
+  }
+  function btBankOptions(sel) {
+    return BulkParse.BANKS.map(function (b) { return '<option value="' + b[0] + '"' + (b[0] === sel ? " selected" : "") + ">" + b[1] + "</option>"; }).join("");
+  }
+
+  // Which of the app's accounts a message belongs to: the remembered last-4 map first, then a label that ends in the same digits.
+  function btResolveAccount(r) {
+    var digits = [r.cardDigits, r.accountDigits].filter(Boolean), cards = allBankCards(), map = btS().accounts, i, j;
+    for (i = 0; i < digits.length; i++) if (map[digits[i]] && cards.indexOf(map[digits[i]]) !== -1) return map[digits[i]];
+    for (i = 0; i < digits.length; i++) {
+      var hit = cards.filter(function (c) { var m = /(\d{3,4})\s*$/.exec(c); return m && m[1] === digits[i]; });
+      if (hit.length === 1) return hit[0];
+    }
+    return "";
+  }
+
+  // Read-only look at what already exists, plus the test list and earlier rows in this paste.
+  function btRecheckDups() {
+    var pool = btS().list.map(function (t) { return { amount: t.amount, date: t.date, merchant: t.merchant, type: t.type, src: "test list" }; });
+    state.transactions.forEach(function (t) { pool.push({ amount: t.amount, date: t.date, merchant: t.merchant, type: t.type, src: "existing transaction" }); });
+    bt.rows.forEach(function (r) {
+      var was = r.dup, now = BulkParse.findDup(r, pool);
+      r.dup = now;
+      if (now && !was) r.tick = false; else if (!now && was && btCanAdd(r) && !r.unreadable) r.tick = true;
+      if (btCanAdd(r) && !r.unreadable) pool.push({ amount: r.amount, date: r.date, merchant: r.merchant, type: r.type, src: "earlier in this paste" });
+    });
+  }
+
+  function btBadges(r) {
+    var h = '<span class="bt-b bank">' + escapeHtml(btBankName(r.bank)) + "</span>";
+    h += '<span class="bt-b ' + (r.confidence === "high" ? "hi" : r.confidence === "medium" ? "med" : "low") + '">' + r.confidence + "</span>";
+    r.flags.forEach(function (f) { h += '<span class="bt-b ' + (f === "Could not read" || f === "Missing amount" ? "low" : "med") + '">' + escapeHtml(f) + "</span>"; });
+    if (r.dup) h += '<span class="bt-b med">Possible duplicate (' + escapeHtml(r.dup) + ")</span>";
+    return h;
+  }
+  function btAmtText(r) { return (r.type === "income" ? "+" : "−") + btFmt(r.amount) + " " + (r.currency || "SAR"); }
+
+  function btCardHtml(r) {
+    var ed = !!bt.editing[r.id], h = '<div class="bt-r bt-card' + (r.unreadable ? " bad" : "") + '" data-id="' + r.id + '">';
+    h += '<div class="bt-main"><input type="checkbox" class="bt-tick" data-f="tick" aria-label="Add this row to the test list"' + (r.tick ? " checked" : "") + (btCanAdd(r) ? "" : " disabled") + ">";
+    h += '<div class="bt-mid"><div class="bt-l1"><span class="bt-merch" data-b="merchant"></span><span class="bt-amt num" data-b="amount"></span></div>';
+    h += '<div class="bt-l2"><span data-b="date"></span><span class="bt-pill" data-b="pill"></span></div>';
+    h += '<div class="bt-l3"><span data-b="cat"></span><span class="bt-dot">·</span><span data-b="acct"></span></div>';
+    h += '<div class="bt-l4" data-b="badges"></div></div>';
+    h += '<button type="button" class="bt-ib" data-act="edit" aria-expanded="' + ed + '" aria-label="Edit this message">' + icon("pencil") + "</button></div>";
+    if (ed) {
+      h += '<div class="bt-grid">';
+      h += '<div class="field"><label>Date</label><input type="date" data-f="date" value="' + escapeAttr(r.date) + '"></div>';
+      h += '<div class="field"><label>Time</label><input type="time" data-f="time" value="' + escapeAttr(r.time) + '"></div>';
+      h += '<div class="field"><label>Amount</label><input type="text" inputmode="decimal" data-f="amount" value="' + escapeAttr(r.amount ? String(r.amount) : "") + '"></div>';
+      h += '<div class="field"><label>Type</label><select data-f="type"><option value="expense"' + (r.type === "expense" ? " selected" : "") + '>Expense (out)</option><option value="income"' + (r.type === "income" ? " selected" : "") + ">Income (in)</option></select></div>";
+      h += '<div class="field wide"><label>Merchant</label><input type="text" data-f="merchant" value="' + escapeAttr(r.merchant) + '"></div>';
+      h += '<div class="field wide"><label>Note</label><input type="text" data-f="note" value="' + escapeAttr(r.note) + '"></div>';
+      h += '<div class="field"><label>Category</label><select data-f="cat">' + btCatOptions(r.categoryId) + "</select></div>";
+      h += '<div class="field"><label>Account</label><select data-f="acct">' + btAcctOptions(r.bankCard) + "</select></div>";
+      h += '<div class="field"><label>Bank</label><select data-f="bank">' + btBankOptions(r.bank) + "</select></div>";
+      h += "</div>";
+    }
+    h += btOrigHtml(r) + "</div>";
+    return h;
+  }
+  function btExtra(r) {
+    var extra = [];
+    if (r.method) extra.push("Method: " + r.method);
+    if (r.cardDigits) extra.push("Card ..." + r.cardDigits);
+    if (r.accountDigits) extra.push("Account ..." + r.accountDigits);
+    if (r.balance) extra.push("Balance: " + btFmt(r.balance.amount));
+    if (r.remaining) extra.push("Remaining instalment: " + btFmt(r.remaining.amount));
+    if (r.outstanding) extra.push("Outstanding: " + btFmt(r.outstanding.amount));
+    return extra.join(" \u00b7 ");
+  }
+  function btOrigBody(r) { var x = btExtra(r); return (x ? '<div class="bt-extra">' + escapeHtml(x) + "</div>" : "") + '<pre class="bt-pre">' + escapeHtml(r.raw) + "</pre>"; }
+  function btOrigHtml(r) {
+    var o = !!bt.open[r.id], x = btExtra(r);
+    var h = '<div class="bt-origbar"><button type="button" class="bt-link" data-act="orig" aria-expanded="' + o + '">' + (o ? "Hide original" : "Original") + "</button>";
+    if (x && !o) h += '<span class="bt-extra">' + escapeHtml(x) + "</span>";
+    h += "</div>";
+    if (o) h += btOrigBody(r);
+    return h;
+  }
+
+  function btTableHtml(rows) {
+    var h = '<div class="bt-tablewrap"><table class="bt-table"><thead><tr><th></th><th>Date</th><th>Time</th><th>In/Out</th><th>Amount</th><th>Merchant</th><th>Note</th><th>Category</th><th>Account</th><th>Bank</th><th>Status</th><th></th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr class="bt-r' + (r.unreadable ? " bad" : "") + '" data-id="' + r.id + '">';
+      h += '<td><input type="checkbox" class="bt-tick" data-f="tick" aria-label="Add this row to the test list"' + (r.tick ? " checked" : "") + (btCanAdd(r) ? "" : " disabled") + "></td>";
+      h += '<td><input type="date" data-f="date" value="' + escapeAttr(r.date) + '"></td>';
+      h += '<td><input type="time" data-f="time" value="' + escapeAttr(r.time) + '"></td>';
+      h += '<td><select data-f="type"><option value="expense"' + (r.type === "expense" ? " selected" : "") + '>Out</option><option value="income"' + (r.type === "income" ? " selected" : "") + ">In</option></select></td>";
+      h += '<td><input type="text" inputmode="decimal" class="num bt-amt-in" data-f="amount" value="' + escapeAttr(r.amount ? String(r.amount) : "") + '"></td>';
+      h += '<td><input type="text" data-f="merchant" value="' + escapeAttr(r.merchant) + '"></td>';
+      h += '<td><input type="text" data-f="note" value="' + escapeAttr(r.note) + '"></td>';
+      h += '<td><select data-f="cat">' + btCatOptions(r.categoryId) + "</select></td>";
+      h += '<td><select data-f="acct">' + btAcctOptions(r.bankCard) + "</select></td>";
+      h += '<td><select data-f="bank">' + btBankOptions(r.bank) + "</select></td>";
+      h += '<td><div class="bt-l4" data-b="badges"></div></td>';
+      h += '<td><button type="button" class="bt-link" data-act="orig" aria-expanded="' + !!bt.open[r.id] + '">' + (bt.open[r.id] ? "Hide" : "Original") + "</button></td></tr>";
+      if (bt.open[r.id]) h += '<tr class="bt-or" data-for="' + r.id + '"><td></td><td colspan="11">' + btOrigBody(r) + "</td></tr>";
+    });
+    return h + "</tbody></table></div>";
+  }
+
+  // Update the live text of one row (summary, badges, amount colour) without rebuilding it, so typing and tabbing are not interrupted.
+  function btBind(r) {
+    var el = document.querySelector('#bt-review .bt-r[data-id="' + r.id + '"]'); if (!el) return;
+    function set(k, v, html) { var n = el.querySelector('[data-b="' + k + '"]'); if (n) { if (html) n.innerHTML = v; else n.textContent = v; } }
+    set("merchant", r.merchant || "(no merchant)");
+    var a = el.querySelector('[data-b="amount"]'); if (a) { a.textContent = r.amount > 0 ? btAmtText(r) : "No amount"; a.className = "bt-amt num " + (r.type === "income" ? "in" : "out"); }
+    set("date", btDate(r.date, r.time));
+    var p = el.querySelector('[data-b="pill"]'); if (p) { p.textContent = r.type === "income" ? "In" : "Out"; p.className = "bt-pill " + (r.type === "income" ? "in" : "out"); }
+    set("cat", btCatName(r.categoryId));
+    var ac = el.querySelector('[data-b="acct"]'); if (ac) { ac.textContent = r.bankCard || "Choose account"; ac.classList.toggle("todo", !r.bankCard); }
+    set("badges", btBadges(r), true);
+    var t = el.querySelector('[data-f="tick"]'); if (t) { t.checked = !!r.tick; t.disabled = !btCanAdd(r); }
+    el.classList.toggle("dup", !!r.dup);
+  }
+  function btRefresh() { bt.rows.forEach(btBind); btSummary(); }
+
+  function btSummary() {
+    var n = bt.rows.length, m = bt.rows.filter(function (r) { return r.tick && btCanAdd(r); }).length, k = bt.rows.filter(function (r) { return r.dup; }).length, j = bt.rows.filter(function (r) { return r.unreadable; }).length;
+    var s = document.getElementById("bt-sum"); if (s) s.textContent = n + " found, " + m + " to add, " + k + " possible duplicates, " + j + " could not be read";
+    var b = document.getElementById("bt-add"); if (b) { b.disabled = !m; b.querySelector("span").textContent = "Add ticked to test list" + (m ? " (" + m + ")" : ""); }
+  }
+
+  function btRenderReview() {
+    var host = document.getElementById("bt-review"); if (!host) return;
+    bt.wide = !!(btMq && btMq.matches);
+    var h = "";
+    if (!bt.rows.length) {
+      h = '<div class="bt-empty">' + (bt.msg ? escapeHtml(bt.msg) : "Paste bank messages above and tap Parse, or load the sample messages.") + "</div>";
+      host.innerHTML = h; return;
+    }
+    h += '<div class="section-title">Review</div><div class="bt-sum" id="bt-sum" role="status"></div>';
+    h += '<div class="bt-bar"><button type="button" class="bt-chip" data-act="selall">Select all</button><button type="button" class="bt-chip" data-act="selnone">Select none</button>';
+    h += '<select data-bulk="cat" aria-label="Set category for ticked rows">' + btCatOptions("", "Set category…") + "</select>";
+    h += '<select data-bulk="acct" aria-label="Set account for ticked rows">' + btAcctOptions("", "Set account…") + "</select></div>";
+    h += bt.wide ? btTableHtml(bt.rows) : bt.rows.map(btCardHtml).join("");
+    h += '<div class="bt-actions"><button type="button" class="btn primary" id="bt-add" data-act="add">' + icon("plus") + "<span>Add ticked to test list</span></button>";
+    h += '<button type="button" class="btn plain" data-act="copy">' + icon("copy") + "<span>Copy parsed result as JSON</span></button></div>";
+    host.innerHTML = h;
+    btRefresh();
+  }
+
+  function btSortedList() { return btS().list.slice().sort(function (a, b) { return (b.date + (b.time || "")) < (a.date + (a.time || "")) ? -1 : 1; }); }
+  function btRenderTest() {
+    var host = document.getElementById("bt-test"); if (!host) return;
+    var list = btSortedList(), st = btS(), h = '<div class="section-title">Test list</div><div class="card bt-testcard">';
+    if (!list.length) h += '<div class="bt-empty slim">Nothing in the test list yet. Tick rows above and add them.</div>';
+    else {
+      var tot = {};
+      list.forEach(function (t) { var c = t.currency || "SAR"; tot[c] = tot[c] || { out: 0, inn: 0 }; if (t.type === "income") tot[c].inn += t.amount; else tot[c].out += t.amount; });
+      h += '<div class="bt-totals"><span><b>' + list.length + "</b> item" + (list.length === 1 ? "" : "s") + "</span>";
+      Object.keys(tot).forEach(function (c) {
+        h += '<span class="out">Out <b class="num">' + btFmt(tot[c].out) + " " + c + '</b></span><span class="in">In <b class="num">' + btFmt(tot[c].inn) + " " + c + '</b></span><span>Net <b class="num">' + btFmt(tot[c].inn - tot[c].out) + " " + c + "</b></span>";
+      });
+      h += "</div><div id=\"bt-tlist\">";
+      list.forEach(function (t) {
+        h += '<div class="bt-trow" data-tid="' + escapeAttr(t.id) + '"><div class="bt-tmain"><div class="bt-tt">' + escapeHtml(t.merchant || "(no merchant)") + '</div><div class="bt-ts">' + escapeHtml(btDate(t.date, t.time)) + " · " + escapeHtml(btCatName(t.categoryId)) + " · " + escapeHtml(t.bankCard || "No account") + (t.note ? " · " + escapeHtml(t.note) : "") + "</div></div>";
+        h += '<div class="bt-amt num ' + (t.type === "income" ? "in" : "out") + '">' + (t.type === "income" ? "+" : "−") + btFmt(t.amount) + " " + escapeHtml(t.currency || "SAR") + "</div>";
+        h += '<button type="button" class="bt-ib" data-act="del" aria-label="Delete this test item">' + icon("trash") + "</button></div>";
+      });
+      h += "</div>";
+    }
+    h += '<div class="bt-tact">';
+    if (bt.confirmClear && list.length) h += '<div class="bt-confirm" role="alert"><span>Remove all ' + list.length + " test items?</span><button type=\"button\" class=\"btn danger\" data-act=\"clear-yes\">Yes, clear</button><button type=\"button\" class=\"btn plain\" data-act=\"clear-no\">Keep</button></div>";
+    else {
+      h += '<button type="button" class="btn plain" data-act="undo"' + (st.last && st.last.ids.length ? "" : " disabled") + ">" + icon("history") + "<span>Undo last batch" + (st.last && st.last.ids.length ? " (" + st.last.ids.length + ")" : "") + "</span></button>";
+      h += '<button type="button" class="btn danger" data-act="clear"' + (list.length ? "" : " disabled") + ">" + icon("trash") + "<span>Clear test list</span></button>";
+    }
+    h += "</div></div>";
+    host.innerHTML = h;
+  }
+  function btMsg(s) { bt.msg = s; var m = document.getElementById("bt-msg"); if (m) m.textContent = s; }
+
+  function btBuild() {
+    var el = document.getElementById("tab-bulktest"); if (!el) return;
+    var st = btS();
+    el.innerHTML = '<div class="card bt-top"><h2>Bulk Test</h2>' +
+      '<p class="bt-note">' + icon("alert") + '<span>Test area: nothing here is added to your real transactions.</span></p>' +
+      '<textarea id="bt-input" class="bt-input" rows="7" spellcheck="false" aria-label="Paste bank messages" placeholder="Paste many bank SMS messages here, one after another."></textarea>' +
+      '<div class="bt-actions"><select id="bt-bank" aria-label="Bank"><option value="auto">Bank: Auto</option>' + BulkParse.BANKS.filter(function (b) { return b[0] !== "unknown"; }).map(function (b) { return '<option value="' + b[0] + '"' + (st.bank === b[0] ? " selected" : "") + ">" + b[1] + "</option>"; }).join("") + "</select>" +
+      '<button type="button" class="btn primary" data-act="parse">' + icon("search") + "<span>Parse</span></button>" +
+      '<button type="button" class="btn plain" data-act="sample">' + icon("clipboard") + "<span>Load sample messages</span></button></div>" +
+      '<div class="bt-live" id="bt-msg" role="status" aria-live="polite"></div></div>' +
+      '<div id="bt-review"></div><div id="bt-test"></div>';
+    bt.built = true;
+    btRenderReview(); btRenderTest();
+  }
+
+  // Called from renderAll(): builds the page once, and redraws only when the app's categories or accounts changed.
+  function renderBulkTest() {
+    if (!bt || !btStoreReady) return; // not defined yet while the script is still starting up
+    if (!bt.built) { btBuild(); bt.sig = btSig(); return; }
+    var sig = btSig(); if (sig !== bt.sig) { bt.sig = sig; btRenderReview(); btRenderTest(); }
+  }
+  function btSig() { return JSON.stringify([state.categories.map(function (c) { return c.id + ":" + c.name; }), allBankCards()]); }
+
+  function btParse(text) {
+    var st = btS();
+    var rows = BulkParse.parseAll(text, { now: new Date(), categories: state.categories, learned: st.learned, bank: st.bank });
+    rows.forEach(function (r) { r.bankCard = btResolveAccount(r); r.tick = !r.unreadable && btCanAdd(r); r.dup = ""; });
+    bt.rows = rows; bt.open = {}; bt.editing = {}; bt.confirmClear = false;
+    btRecheckDups();
+    btMsg(rows.length ? "" : (text.trim() ? "No messages found." : "Nothing to parse yet. Paste some messages first."));
+    btRenderReview(); btRenderTest();
+  }
+
+  function btToItem(r) {
+    return { id: btUid(), date: r.date, time: r.time, amount: r.amount, currency: r.currency, type: r.type, merchant: r.merchant, note: r.note, categoryId: r.categoryId || null, bankCard: r.bankCard || null,
+      bank: r.bank, method: r.method, cardDigits: r.cardDigits, accountDigits: r.accountDigits, kind: r.kind, balance: r.balance ? r.balance.amount : null, raw: r.raw, addedAt: new Date().toISOString() };
+  }
+  function btAddTicked() {
+    var picked = bt.rows.filter(function (r) { return r.tick && btCanAdd(r); }), st = btS();
+    if (!picked.length) { btMsg("Nothing ticked."); return; }
+    var items = picked.map(btToItem);
+    st.list = st.list.concat(items);
+    st.last = { ids: items.map(function (i) { return i.id; }), rows: picked.map(function (r) { return JSON.parse(JSON.stringify(r)); }) };
+    bt.rows = bt.rows.filter(function (r) { return picked.indexOf(r) === -1; });
+    btSave(); btRecheckDups(); btMsg("Added " + items.length + " to the test list.");
+    btRenderReview(); btRenderTest();
+  }
+  function btUndo() {
+    var st = btS(); if (!st.last) return;
+    var ids = st.last.ids, back = st.last.rows || [];
+    st.list = st.list.filter(function (t) { return ids.indexOf(t.id) === -1; });
+    back.forEach(function (r) { r.tick = false; r.dup = ""; });
+    bt.rows = bt.rows.concat(back);
+    st.last = null; btSave(); btRecheckDups();
+    btMsg("Undid the last batch: " + ids.length + " row" + (ids.length === 1 ? "" : "s") + " back in the review sheet.");
+    btRenderReview(); btRenderTest();
+  }
+
+  function btSetCat(r, id) {
+    r.categoryId = id; r.catSrc = "you";
+    var k = BulkParse.normKey(r.merchant); if (k) { if (id) btS().learned[k] = id; else delete btS().learned[k]; btSave(); }
+  }
+  function btSetAcct(r, label) {
+    r.bankCard = label;
+    var map = btS().accounts; [r.cardDigits, r.accountDigits].filter(Boolean).forEach(function (d) { if (label) map[d] = label; else delete map[d]; });
+    btSave();
+  }
+  function btApply(r, f, el) {
+    var v = el.type === "checkbox" ? el.checked : el.value;
+    if (f === "tick") r.tick = !!v && btCanAdd(r);
+    else if (f === "date") { if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { r.date = v; r.yearAssumed = false; } }
+    else if (f === "time") r.time = v;
+    else if (f === "amount") { var p = BulkParse.parseAmountText(v); r.amount = p ? p.amount : 0; if (p && /[A-Za-z]/.test(v)) r.currency = p.currency; el.value = r.amount ? String(r.amount) : ""; }
+    else if (f === "type") r.type = v === "income" ? "income" : "expense";
+    else if (f === "merchant") r.merchant = String(v).trim();
+    else if (f === "note") r.note = String(v).trim();
+    else if (f === "cat") btSetCat(r, v);
+    else if (f === "acct") btSetAcct(r, v);
+    else if (f === "bank") r.bank = v;
+    if (f !== "tick") { if (!btCanAdd(r)) r.tick = false; btRecheckDups(); }
+    btRefresh();
+  }
+
+  function btBulk(kind, val) {
+    var picked = bt.rows.filter(function (r) { return r.tick && btCanAdd(r); });
+    if (!picked.length) { btMsg("Tick some rows first."); return; }
+    picked.forEach(function (r) { if (kind === "cat") btSetCat(r, val); else btSetAcct(r, val); });
+    btMsg((kind === "cat" ? "Category" : "Account") + " set on " + picked.length + " row" + (picked.length === 1 ? "" : "s") + ".");
+    btRenderReview();
+  }
+
+  function btJson() {
+    return JSON.stringify(bt.rows.map(function (r) {
+      return { date: r.date, time: r.time, type: r.type, kind: r.kind, amount: r.amount, currency: r.currency, merchant: r.merchant, note: r.note, categoryId: r.categoryId || null, bankCard: r.bankCard || null,
+        bank: r.bank, method: r.method, cardDigits: r.cardDigits, accountDigits: r.accountDigits, balance: r.balance ? r.balance.amount : null, confidence: r.confidence, flags: r.flags.concat(r.dup ? ["Possible duplicate"] : []), tick: !!r.tick, raw: r.raw };
+    }), null, 2);
+  }
+  function btCopy() {
+    var json = btJson(); bt.lastJson = json;
+    function ok() { btMsg("Copied " + bt.rows.length + " parsed row" + (bt.rows.length === 1 ? "" : "s") + " as JSON."); }
+    function fallback() {
+      try { var ta = document.createElement("textarea"); ta.value = json; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0"; document.body.appendChild(ta); ta.select(); var done = document.execCommand("copy"); document.body.removeChild(ta); if (done) { ok(); return; } } catch (e) {}
+      btMsg("Could not copy automatically. The JSON is in the box below."); var inp = document.getElementById("bt-input"); if (inp) inp.value = json;
+    }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json).then(ok, fallback); else fallback(); } catch (e) { fallback(); }
+  }
+
+  (function btWire() {
+    var el = document.getElementById("tab-bulktest"); if (!el) return;
+    function rowOf(t) { var n = t.closest("[data-id]"); var id = n && n.getAttribute("data-id"); return bt.rows.filter(function (r) { return r.id === id; })[0]; }
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+      var act = b.getAttribute("data-act");
+      if (act === "parse") btParse(document.getElementById("bt-input").value);
+      else if (act === "sample") { document.getElementById("bt-input").value = BulkParse.SAMPLES.join("\n\n"); btParse(document.getElementById("bt-input").value); }
+      else if (act === "selall" || act === "selnone") { bt.rows.forEach(function (r) { r.tick = act === "selall" && btCanAdd(r); }); btRefresh(); }
+      else if (act === "add") btAddTicked();
+      else if (act === "copy") btCopy();
+      else if (act === "edit") { var r1 = rowOf(b); if (r1) { bt.editing[r1.id] = !bt.editing[r1.id]; btRenderReview(); } }
+      else if (act === "orig") { var r2 = rowOf(b); if (r2) { bt.open[r2.id] = !bt.open[r2.id]; btRenderReview(); } }
+      else if (act === "del") { var tid = b.closest("[data-tid]").getAttribute("data-tid"), st = btS(); st.list = st.list.filter(function (t) { return t.id !== tid; }); if (st.last) st.last.ids = st.last.ids.filter(function (i) { return i !== tid; }); btSave(); btRecheckDups(); btRenderReview(); btRenderTest(); }
+      else if (act === "undo") btUndo();
+      else if (act === "clear") { bt.confirmClear = true; btRenderTest(); var y = el.querySelector('[data-act="clear-yes"]'); if (y) y.focus(); }
+      else if (act === "clear-no") { bt.confirmClear = false; btRenderTest(); }
+      else if (act === "clear-yes") { var s2 = btS(); s2.list = []; s2.last = null; bt.confirmClear = false; btSave(); btRecheckDups(); btMsg("Test list cleared."); btRenderReview(); btRenderTest(); }
+    });
+    el.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t.id === "bt-bank") { var st = btS(); st.bank = t.value; btSave(); bt.rows.forEach(function (r) { r.bank = t.value === "auto" ? r.bankGuess : t.value; }); btRefresh(); return; }
+      var bulk = t.getAttribute && t.getAttribute("data-bulk");
+      if (bulk) { var v = t.value; t.value = ""; if (v !== "") btBulk(bulk, v); return; }
+      var f = t.getAttribute && t.getAttribute("data-f"); if (!f) return;
+      var r = rowOf(t); if (r) btApply(r, f, t);
+    });
+  })();
+  if (btMq) { var btMqCb = function () { if (bt.built && bt.wide !== btMq.matches) btRenderReview(); }; if (btMq.addEventListener) btMq.addEventListener("change", btMqCb); else if (btMq.addListener) btMq.addListener(btMqCb); }
 
   cursorSync();
   initCloud();
