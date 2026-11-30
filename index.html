@@ -1741,7 +1741,7 @@
   /* ---------- Bulk Test tab (a test area; see the script block of the same name) ---------- */
   #tab-bulktest .bt-note { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--accent-soft); color: var(--ink-2); font-size: 12.5px; line-height: 1.4; font-weight: 600; }
   #tab-bulktest .bt-note svg { width: 16px; height: 16px; flex: none; margin-top: 1px; color: var(--accent); }
-  #tab-bulktest .bt-input { min-height: 150px; resize: vertical; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  #tab-bulktest .bt-input { min-height: 280px; resize: vertical; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   #tab-bulktest .bt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
   #tab-bulktest .bt-actions .btn { width: auto; flex: 1 1 150px; }
   #tab-bulktest .bt-actions select { width: auto; flex: 1 1 130px; }
@@ -1830,7 +1830,7 @@
   #tab-bulktest .bt-confirm span { flex: 1 1 100%; }
   #tab-bulktest .bt-confirm .btn { flex: 1 1 120px; }
   @media (min-width: 760px) {
-    #tab-bulktest .bt-top .bt-input { min-height: 180px; }
+    #tab-bulktest .bt-top .bt-input { min-height: 340px; }
     #tab-bulktest .bt-actions .btn { flex: 0 1 auto; min-width: 180px; }
     #tab-bulktest .bt-actions select { flex: 0 0 auto; min-width: 160px; }
     #tab-bulktest .bt-bar select { flex: 0 1 220px; }
@@ -11250,9 +11250,10 @@
     var st = btS();
     el.innerHTML = '<div class="card bt-top"><h2>Bulk Test</h2>' +
       '<p class="bt-note">' + icon("alert") + '<span>Test area: nothing here is added to your real transactions.</span></p>' +
-      '<textarea id="bt-input" class="bt-input" rows="7" spellcheck="false" aria-label="Paste bank messages" placeholder="Paste many bank SMS messages here, one after another."></textarea>' +
+      '<textarea id="bt-input" class="bt-input" rows="14" spellcheck="false" aria-label="Paste bank messages" placeholder="Paste many bank SMS messages here, one after another."></textarea>' +
       '<div class="bt-actions"><select id="bt-bank" aria-label="Bank"><option value="auto">Bank: Auto</option>' + BulkParse.BANKS.filter(function (b) { return b[0] !== "unknown"; }).map(function (b) { return '<option value="' + b[0] + '"' + (st.bank === b[0] ? " selected" : "") + ">" + b[1] + "</option>"; }).join("") + "</select>" +
       '<button type="button" class="btn primary" data-act="parse">' + icon("search") + "<span>Parse</span></button>" +
+      '<button type="button" class="btn plain" data-act="clear-input">' + icon("x") + "<span>Clear</span></button>" +
       '<button type="button" class="btn plain" data-act="sample">' + icon("clipboard") + "<span>Load sample messages</span></button></div>" +
       '<div class="field bt-names"><label for="bt-names">My name(s)</label><input type="text" id="bt-names" placeholder="Your name as banks print it (comma separated)" value="' + escapeAttr(st.names) + '"><small>Used at the next Parse to spot moves between your own accounts. Stays on this device.</small></div>' +
       '<div class="bt-live" id="bt-msg" role="status" aria-live="polite"></div></div>' +
@@ -11276,6 +11277,7 @@
     bt.rows = rows; bt.open = {}; bt.editing = {}; bt.confirmClear = false;
     btRecheckDups();
     btMsg(rows.length ? "" : (text.trim() ? "No messages found." : "Nothing to parse yet. Paste some messages first."));
+    if (rows.length) { var inp = document.getElementById("bt-input"); if (inp) inp.value = ""; } // parsed: clear the paste area, keep it when nothing was found so the text isn't lost
     btRenderReview(); btRenderTest();
   }
 
@@ -11372,6 +11374,7 @@
       var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
       var act = b.getAttribute("data-act");
       if (act === "parse") btParse(document.getElementById("bt-input").value);
+      else if (act === "clear-input") { var ci = document.getElementById("bt-input"); if (ci) { ci.value = ""; ci.focus(); } btMsg(""); }
       else if (act === "sample") { document.getElementById("bt-input").value = BulkParse.SAMPLES.join("\n\n"); btParse(document.getElementById("bt-input").value); }
       else if (act === "selall" || act === "selnone") { bt.rows.forEach(function (r) { r.tick = act === "selall" && btCanAdd(r); }); btRefresh(); }
       else if (act === "add") btAddTicked();
