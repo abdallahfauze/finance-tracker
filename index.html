@@ -1815,6 +1815,16 @@
   #tab-bulktest .bt-ts { font-size: 12px; color: var(--ink-muted); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #tab-bulktest .bt-tact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   #tab-bulktest .bt-tact .btn { width: auto; flex: 1 1 150px; }
+  #tab-bulktest .bt-amt.mv { color: var(--accent); }
+  #tab-bulktest .bt-pill.mv { color: var(--accent); }
+  #tab-bulktest .bt-sug { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; }
+  #tab-bulktest .bt-why { font-size: 11.5px; color: var(--ink-muted); flex: 1 1 100%; }
+  #tab-bulktest .bt-sugbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+  #tab-bulktest .bt-sugbtns .bt-chip { padding: 7px 12px; font-size: 12px; }
+  #tab-bulktest .bt-legs { font-size: 11.5px; color: var(--ink-muted); margin-top: 3px; line-height: 1.35; white-space: normal; }
+  #tab-bulktest .bt-names small { display: block; margin-top: 5px; font-size: 11.5px; color: var(--ink-muted); }
+  #tab-bulktest .bt-names { margin: 14px 0 0; }
+  #tab-bulktest .bt-dash { color: var(--ink-muted); text-align: center; }
   #tab-bulktest .bt-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; font-size: 13.5px; font-weight: 600; }
   #tab-bulktest .bt-confirm span { flex: 1 1 100%; }
   #tab-bulktest .bt-confirm .btn { flex: 1 1 120px; }
@@ -10628,7 +10638,8 @@
       "Online Purchase\nBy: ***9590 mada(Apple Pay) \nFrom: ***5001 \nAmount: SAR 1,349 \nAt: barq R \nDate: 11-26 15:57",
       "Debit transfer:Financing Instalment \nFrom:xx008 \nPaid amount:4,287.13 SAR \nRemaining Instalment:0 SAR \nOutstanding amount:107,829.94 SAR \nFor:Auto Lease \nDate:29/11/2026 01:00:08",
       "PoS Purchase\nBy:0464;mada-Apple Pay\nAmount: SAR 15\nAt:MAJED ATI\n29/11/26 14:00",
-      "Incoming IPS local transfer\nTo:*6103\nAmount:3900 SAR\nRemitter:NAME\nBy:SAUDI INVESTMENT BANK\nOn:24/09/26 01:05"
+      "Incoming IPS local transfer\nTo:*6103\nAmount:3900 SAR\nRemitter:NAME\nBy:SAUDI INVESTMENT BANK\nOn:24/09/26 01:05",
+      "Debit transfer: Local (Approved) \nVia: Saudi Awwal Bank \nAmount: SAR 2,115 \nFrom: ****5001 \nTo:NAME \nAcc: ****8001 \nFees:SAR 0.29 \nDate: 11-26 03:03"
     ];
     var HEADER_RES = [
       /^(?:(?:pos|online|international|internet|contactless|mada|apple\s*pay)\s+)?purchase\b/i,
@@ -10759,7 +10770,7 @@
       return "unknown";
     }
 
-    var seq = 0;
+    var seq = 0, MASKED = /^[*xX•\s]*\d/;
     function parseMessage(raw, opts) {
       opts = opts || {};
       var now = opts.now || new Date();
@@ -10771,7 +10782,8 @@
       var header = lines.length && isHeader(lines[0]) ? lines[0] : "";
       var r = { id: "b" + (++seq) + "_" + Math.random().toString(36).slice(2, 6), raw: raw, kind: "purchase", type: "expense", amount: 0, currency: "SAR", date: "", time: "", yearAssumed: false,
         merchant: "", note: "", categoryId: "", catSrc: "", cardDigits: "", accountDigits: "", method: "", bank: "unknown", bankGuess: "unknown",
-        balance: null, remaining: null, outstanding: null, confidence: "low", flags: flags, unreadable: false, header: header };
+        balance: null, remaining: null, outstanding: null, confidence: "low", flags: flags, unreadable: false, header: header,
+        beneName: "", beneAcct: "", via: "", fee: 0, own: "", ownWhy: "", linkId: "" };
 
       // amount
       var am = lm(/^(?:paid\s+amount|amount|amt|purchase\s+amount|transaction\s+amount|total\s+amount)\s*[:\-]?\s*(.+)$/i), pa = am ? parseAmountText(am[1]) : null;
@@ -10798,12 +10810,14 @@
       else if (r.type === "income") r.kind = /salary|payroll/i.test(head) ? "salary" : /refund|reversal/i.test(head) ? "refund" : "transfer-in";
       else if (/transfer/i.test(head)) r.kind = "transfer-out";
 
+      var toM = lm(/^(?:to|beneficiary)\s*:\s*(.+)$/i), viaM = lm(/^via\s*:\s*(.+)$/i), feeM = lm(/^fees?\s*[:\-]?\s*(.+)$/i);
       // merchant
       var mer = "", merSrc = "", m;
       if ((m = /\bused\s+at\s+(.+?)\s+(?:for|on|via|using)\b/i.exec(text.replace(/\n/g, " "))) || (m = lm(/\bused\s+at\s+(.+)$/i))) { mer = m[1]; merSrc = "at"; }
       else if ((m = lm(/^(?:at|merchant|store|shop)(?:\s*:\s*|\s+)(.+)$/i))) { mer = m[1]; merSrc = "at"; }
       else if (r.type === "income" && (m = lm(/^(?:remitter|sender|from\s+name)\s*:\s*(.+)$/i))) { mer = m[1]; merSrc = "party"; }
       else if (r.kind === "instalment" && forM) { mer = forM[1]; merSrc = "for"; }
+      else if (r.kind === "transfer-out" && toM && !MASKED.test(toM[1])) { mer = toM[1]; merSrc = "party"; r.beneName = clean(toM[1]); }
       else if ((m = lm(/^(?:beneficiary|remitter|sender)\s*:\s*(.+)$/i))) { mer = m[1]; merSrc = "party"; }
       else {
         for (var i = 0; i < lines.length && !mer; i++) {
@@ -10819,7 +10833,10 @@
         if (r.merchant.length >= 18 || (toks.length >= 2 && last.length <= 3 && !/^(bin|al|abu|and|co|ltd|llc|the|of|ksa|sa)$/i.test(last))) flags.push("Merchant may be truncated");
       }
       if (!r.merchant) flags.push("No merchant");
+      if (viaM) r.via = clean(viaM[1]);
+      if (feeM) { var fp = parseAmountText(feeM[1]); if (fp && fp.amount > 0) r.fee = fp.amount; }
       if (r.kind === "instalment") r.note = "Financing instalment";
+      else if (r.kind === "transfer-out") { var sub = clean(head.replace(/^.*?transfer\s*:?\s*/i, "").replace(/\(.*?\)/g, "")); r.note = (sub ? sub + " transfer" : "Transfer") + (r.via ? " via " + r.via : ""); }
       else if (r.type === "income") { var by = lm(/^by\s*:\s*([^\d*]*[A-Za-z][^\d*]*)$/i); if (by) r.note = "From " + clean(by[1]); }
 
       // card, account, payment method
@@ -10831,6 +10848,10 @@
       var ac = lm(/^(?:account|acct|a\/c|acc)\s*(?:no\.?|number)?\s*[:\-]?\s*(.+)$/i), fr = lm(/^from\s*(?:account)?\s*:\s*(.+)$/i), to = lm(/^to\s*(?:account)?\s*:\s*(.+)$/i);
       var accSrc = ac ? ac[1] : (r.type === "income" ? (to && to[1]) || (fr && /\d{3}/.test(fr[1]) && fr[1]) : (fr && fr[1]) || (to && /^[*xX•]+\d/.test(to[1]) && to[1]));
       r.accountDigits = accSrc ? digitsOf(accSrc) : "";
+      if (r.kind === "transfer-out" && fr) { // "From:" is our account; "Acc:" / a masked "To:" is the beneficiary's
+        r.accountDigits = digitsOf(fr[1]);
+        if (ac) r.beneAcct = digitsOf(ac[1]); else if (toM && MASKED.test(toM[1])) r.beneAcct = digitsOf(toM[1]);
+      }
       var meth = [];
       if (/\bmada\b/i.test(text)) meth.push("mada"); else if (/\bvisa\b/i.test(text)) meth.push("Visa"); else if (/master\s*card/i.test(text)) meth.push("Mastercard");
       if (/apple\s*pay/i.test(text)) meth.push("Apple Pay"); else if (/stc\s*pay/i.test(text)) meth.push("STC Pay"); else if (/google\s*pay/i.test(text)) meth.push("Google Pay");
@@ -10862,8 +10883,51 @@
       return r;
     }
 
+    function whenMs(r) { return r.date ? new Date(r.date + "T" + (r.time || "00:00") + ":00").getTime() : NaN; }
+    // Transfers: join the two legs of one own-account move, spot moves between the person's own accounts, add linked fee rows.
+    // opts.acctOf(last4) -> the app's account label or ""; opts.names -> the person's own name(s).
+    function applyTransfers(rows, opts) {
+      var acctOf = opts.acctOf || function () { return ""; }, names = (opts.names || []).map(normKey).filter(Boolean), used = {}, out = [];
+      rows.forEach(function (o, i) {
+        if (used[i] || o.kind !== "transfer-out" || !o.beneAcct || !(o.amount > 0)) return;
+        for (var j = 0; j < rows.length; j++) {
+          var n = rows[j];
+          if (j === i || used[j] || n.kind !== "transfer-in" || n.accountDigits !== o.beneAcct || Math.abs(n.amount - o.amount) >= 0.005) continue;
+          if (!(Math.abs(whenMs(n) - whenMs(o)) <= 864e5)) continue;
+          o.type = "transfer"; o.own = "pair"; o.ownWhy = "Matched with the incoming message"; o.flags.push("Matched pair"); o.raw += "\n\n" + n.raw; o.categoryId = ""; o.catSrc = "";
+          used[j] = true; break;
+        }
+      });
+      rows.forEach(function (r, i) {
+        if (used[i]) return;
+        if (r.type !== "transfer" && r.amount > 0) {
+          var nameHit = function (n) { return !!n && names.indexOf(normKey(n)) !== -1; };
+          if (r.kind === "transfer-out") {
+            var why = r.beneAcct && acctOf(r.beneAcct) ? "Beneficiary account matches one of your accounts" : nameHit(r.beneName) ? "Beneficiary name matches your name" : /own\s+account/i.test(r.header) ? "Header says own account" : "";
+            if (why) { r.type = "transfer"; r.own = "suggested"; r.ownWhy = why; r.categoryId = ""; r.catSrc = ""; }
+          } else if (r.kind === "transfer-in" && nameHit(r.merchant)) {
+            r.type = "transfer"; r.own = "suggested"; r.ownWhy = "Sender name matches your name"; r.categoryId = ""; r.catSrc = "";
+            r.beneAcct = r.accountDigits; r.accountDigits = ""; r.cardDigits = ""; // the digits we read were the receiving account
+          }
+        }
+        out.push(r);
+      });
+      var cats = opts.categories || [], feeCat = cats.filter(function (c) { return /\bfees?\b/i.test(c.name + " " + c.id); })[0] || cats.filter(function (c) { return c.id === "other"; })[0];
+      var res = [];
+      out.forEach(function (r) {
+        res.push(r);
+        if (r.fee > 0 && r.amount > 0) {
+          var f = JSON.parse(JSON.stringify(r));
+          f.id = r.id + "_fee"; f.kind = "fee"; f.type = "expense"; f.amount = r.fee; f.merchant = "Transfer fee"; f.note = "Fee for the " + r.amount + " transfer"; f.categoryId = feeCat ? feeCat.id : ""; f.catSrc = "guess";
+          f.fee = 0; f.beneName = ""; f.beneAcct = ""; f.via = ""; f.own = ""; f.ownWhy = ""; f.linkId = r.id; f.balance = null; f.method = ""; f.header = "";
+          f.flags = ["Linked fee"].concat(r.yearAssumed ? ["Year assumed"] : []);
+          res.push(f);
+        }
+      });
+      return res;
+    }
     function parseAll(text, opts) {
-      return split(text).map(function (m) { return parseMessage(m, opts); });
+      return applyTransfers(split(text).map(function (m) { return parseMessage(m, opts); }), opts || {});
     }
 
     // Similar enough merchants (banks cut names short, so a prefix or a shared word counts).
@@ -10886,7 +10950,7 @@
     }
 
     return { BANKS: BANKS, SAMPLES: SAMPLES, split: split, isHeader: isHeader, parseMessage: parseMessage, parseAll: parseAll, parseAmountText: parseAmountText,
-      toAscii: toAscii, findDate: findDate, guessBank: guessBank, guessCategory: guessCategory, findDup: findDup, similar: similar, normKey: normKey };
+      applyTransfers: applyTransfers, toAscii: toAscii, findDate: findDate, guessBank: guessBank, guessCategory: guessCategory, findDup: findDup, similar: similar, normKey: normKey };
   })();
   window.__bulkParse = BulkParse;
 
@@ -10901,7 +10965,7 @@
   var BT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   function btLoad() {
-    var d = { v: 1, list: [], learned: {}, accounts: {}, last: null, bank: "auto" };
+    var d = { v: 1, list: [], learned: {}, accounts: {}, last: null, bank: "auto", names: "" };
     try {
       var o = JSON.parse(localStorage.getItem(BT_KEY));
       if (o && typeof o === "object") {
@@ -10910,6 +10974,7 @@
         if (o.accounts && typeof o.accounts === "object") d.accounts = o.accounts;
         if (o.last && Array.isArray(o.last.ids)) d.last = o.last;
         if (typeof o.bank === "string") d.bank = o.bank;
+        if (typeof o.names === "string") d.names = o.names;
       }
     } catch (e) {}
     return d;
@@ -10924,7 +10989,19 @@
   }
   function btBankName(k) { var b = BulkParse.BANKS.filter(function (x) { return x[0] === k; })[0]; return b ? b[1] : "Unknown"; }
   function btCatName(id) { var c = state.categories.filter(function (x) { return x.id === id; })[0]; return c ? c.name : "Uncategorized"; }
-  function btCanAdd(r) { return r.amount > 0 && /^\d{4}-\d{2}-\d{2}$/.test(r.date || ""); }
+  function btCanAdd(r) {
+    if (!(r.amount > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(r.date || "")) return false;
+    return r.type !== "transfer" || !!(r.bankCard && r.toAcct && r.bankCard !== r.toAcct);
+  }
+  function btNames() { return (btS().names || "").split(/[,;\n]/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  // The app's account for a last-4: the remembered map first, then a label ending in the same digits.
+  function btAcctOfDigits(d) {
+    if (!d) return "";
+    var cards = allBankCards(), m = btS().accounts[d];
+    if (m && cards.indexOf(m) !== -1) return m;
+    var hit = cards.filter(function (c) { var x = /(\d{3,4})\s*$/.exec(c); return x && x[1] === d; });
+    return hit.length === 1 ? hit[0] : "";
+  }
   function btUid() { return "t" + uid().replace(/-/g, "").slice(0, 12); }
 
   function btCatOptions(sel, blank) {
@@ -10956,13 +11033,13 @@
 
   // Read-only look at what already exists, plus the test list and earlier rows in this paste.
   function btRecheckDups() {
-    var pool = btS().list.map(function (t) { return { amount: t.amount, date: t.date, merchant: t.merchant, type: t.type, src: "test list" }; });
+    var pool = btS().list.map(function (t) { return { amount: t.amount, date: t.date, merchant: t.type === "transfer" ? "" : t.merchant, type: t.type, src: "test list" }; });
     state.transactions.forEach(function (t) { pool.push({ amount: t.amount, date: t.date, merchant: t.merchant, type: t.type, src: "existing transaction" }); });
     bt.rows.forEach(function (r) {
-      var was = r.dup, now = BulkParse.findDup(r, pool);
+      var was = r.dup, now = BulkParse.findDup(r.type === "transfer" ? { amount: r.amount, date: r.date, merchant: "", type: "transfer" } : r, pool);
       r.dup = now;
       if (now && !was) r.tick = false; else if (!now && was && btCanAdd(r) && !r.unreadable) r.tick = true;
-      if (btCanAdd(r) && !r.unreadable) pool.push({ amount: r.amount, date: r.date, merchant: r.merchant, type: r.type, src: "earlier in this paste" });
+      if (btCanAdd(r) && !r.unreadable) pool.push({ amount: r.amount, date: r.date, merchant: r.type === "transfer" ? "" : r.merchant, type: r.type, src: "earlier in this paste" });
     });
   }
 
@@ -10970,10 +11047,18 @@
     var h = '<span class="bt-b bank">' + escapeHtml(btBankName(r.bank)) + "</span>";
     h += '<span class="bt-b ' + (r.confidence === "high" ? "hi" : r.confidence === "medium" ? "med" : "low") + '">' + r.confidence + "</span>";
     r.flags.forEach(function (f) { h += '<span class="bt-b ' + (f === "Could not read" || f === "Missing amount" ? "low" : "med") + '">' + escapeHtml(f) + "</span>"; });
+    if (r.type === "transfer" && (!r.bankCard || !r.toAcct)) h += '<span class="bt-b med">' + (r.bankCard || r.toAcct ? "Other leg missing: choose the other account" : "Choose both accounts") + "</span>";
     if (r.dup) h += '<span class="bt-b med">Possible duplicate (' + escapeHtml(r.dup) + ")</span>";
     return h;
   }
-  function btAmtText(r) { return (r.type === "income" ? "+" : "−") + btFmt(r.amount) + " " + (r.currency || "SAR"); }
+  function btAmtText(r) { return (r.type === "income" ? "+" : r.type === "transfer" ? "⇄ " : "−") + btFmt(r.amount) + " " + (r.currency || "SAR"); }
+  var BT_TYPES = [["expense", "Expense (out)", "Out"], ["income", "Income (in)", "In"], ["transfer", "Transfer (own accounts)", "Move"]];
+  function btTypeOptions(sel, short) { return BT_TYPES.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === sel ? " selected" : "") + ">" + (short ? t[2] : t[1]) + "</option>"; }).join(""); }
+  // The suggestion pill for a likely own-account move, with its two answers.
+  function btSugHtml(r) {
+    if (r.type !== "transfer" || r.own !== "suggested") return "";
+    return '<div class="bt-sug"><span class="bt-b bank">Looks like a move between your own accounts</span><span class="bt-why">' + escapeHtml(r.ownWhy) + '</span><span class="bt-sugbtns"><button type="button" class="bt-chip" data-act="own-yes">Yes, own accounts</button><button type="button" class="bt-chip" data-act="own-no">Payment to someone else</button></span></div>';
+  }
 
   function btCardHtml(r) {
     var ed = !!bt.editing[r.id], h = '<div class="bt-r bt-card' + (r.unreadable ? " bad" : "") + '" data-id="' + r.id + '">';
@@ -10981,6 +11066,7 @@
     h += '<div class="bt-mid"><div class="bt-l1"><span class="bt-merch" data-b="merchant"></span><span class="bt-amt num" data-b="amount"></span></div>';
     h += '<div class="bt-l2"><span data-b="date"></span><span class="bt-pill" data-b="pill"></span></div>';
     h += '<div class="bt-l3"><span data-b="cat"></span><span class="bt-dot">·</span><span data-b="acct"></span></div>';
+    h += btSugHtml(r);
     h += '<div class="bt-l4" data-b="badges"></div></div>';
     h += '<button type="button" class="bt-ib" data-act="edit" aria-expanded="' + ed + '" aria-label="Edit this message">' + icon("pencil") + "</button></div>";
     if (ed) {
@@ -10988,11 +11074,16 @@
       h += '<div class="field"><label>Date</label><input type="date" data-f="date" value="' + escapeAttr(r.date) + '"></div>';
       h += '<div class="field"><label>Time</label><input type="time" data-f="time" value="' + escapeAttr(r.time) + '"></div>';
       h += '<div class="field"><label>Amount</label><input type="text" inputmode="decimal" data-f="amount" value="' + escapeAttr(r.amount ? String(r.amount) : "") + '"></div>';
-      h += '<div class="field"><label>Type</label><select data-f="type"><option value="expense"' + (r.type === "expense" ? " selected" : "") + '>Expense (out)</option><option value="income"' + (r.type === "income" ? " selected" : "") + ">Income (in)</option></select></div>";
+      h += '<div class="field"><label>Type</label><select data-f="type">' + btTypeOptions(r.type) + "</select></div>";
       h += '<div class="field wide"><label>Merchant</label><input type="text" data-f="merchant" value="' + escapeAttr(r.merchant) + '"></div>';
       h += '<div class="field wide"><label>Note</label><input type="text" data-f="note" value="' + escapeAttr(r.note) + '"></div>';
-      h += '<div class="field"><label>Category</label><select data-f="cat">' + btCatOptions(r.categoryId) + "</select></div>";
-      h += '<div class="field"><label>Account</label><select data-f="acct">' + btAcctOptions(r.bankCard) + "</select></div>";
+      if (r.type === "transfer") {
+        h += '<div class="field"><label>From account</label><select data-f="acct">' + btAcctOptions(r.bankCard, "Choose account") + "</select></div>";
+        h += '<div class="field"><label>To account</label><select data-f="to">' + btAcctOptions(r.toAcct, "Choose account") + "</select></div>";
+      } else {
+        h += '<div class="field"><label>Category</label><select data-f="cat">' + btCatOptions(r.categoryId) + "</select></div>";
+        h += '<div class="field"><label>Account</label><select data-f="acct">' + btAcctOptions(r.bankCard) + "</select></div>";
+      }
       h += '<div class="field"><label>Bank</label><select data-f="bank">' + btBankOptions(r.bank) + "</select></div>";
       h += "</div>";
     }
@@ -11026,15 +11117,20 @@
       h += '<td><input type="checkbox" class="bt-tick" data-f="tick" aria-label="Add this row to the test list"' + (r.tick ? " checked" : "") + (btCanAdd(r) ? "" : " disabled") + "></td>";
       h += '<td><input type="date" data-f="date" value="' + escapeAttr(r.date) + '"></td>';
       h += '<td><input type="time" data-f="time" value="' + escapeAttr(r.time) + '"></td>';
-      h += '<td><select data-f="type"><option value="expense"' + (r.type === "expense" ? " selected" : "") + '>Out</option><option value="income"' + (r.type === "income" ? " selected" : "") + ">In</option></select></td>";
+      h += '<td><select data-f="type">' + btTypeOptions(r.type, true) + "</select></td>";
       h += '<td><input type="text" inputmode="decimal" class="num bt-amt-in" data-f="amount" value="' + escapeAttr(r.amount ? String(r.amount) : "") + '"></td>';
       h += '<td><input type="text" data-f="merchant" value="' + escapeAttr(r.merchant) + '"></td>';
       h += '<td><input type="text" data-f="note" value="' + escapeAttr(r.note) + '"></td>';
-      h += '<td><select data-f="cat">' + btCatOptions(r.categoryId) + "</select></td>";
-      h += '<td><select data-f="acct">' + btAcctOptions(r.bankCard) + "</select></td>";
+      if (r.type === "transfer") {
+        h += '<td class="bt-dash">—</td><td><select data-f="acct" aria-label="From account">' + btAcctOptions(r.bankCard, "From account") + '</select><select data-f="to" aria-label="To account" style="margin-top:4px">' + btAcctOptions(r.toAcct, "To account") + "</select></td>";
+      } else {
+        h += '<td><select data-f="cat">' + btCatOptions(r.categoryId) + "</select></td>";
+        h += '<td><select data-f="acct">' + btAcctOptions(r.bankCard) + "</select></td>";
+      }
       h += '<td><select data-f="bank">' + btBankOptions(r.bank) + "</select></td>";
       h += '<td><div class="bt-l4" data-b="badges"></div></td>';
       h += '<td><button type="button" class="bt-link" data-act="orig" aria-expanded="' + !!bt.open[r.id] + '">' + (bt.open[r.id] ? "Hide" : "Original") + "</button></td></tr>";
+      if (btSugHtml(r)) h += '<tr class="bt-or" data-id="' + r.id + '"><td></td><td colspan="11">' + btSugHtml(r) + "</td></tr>";
       if (bt.open[r.id]) h += '<tr class="bt-or" data-for="' + r.id + '"><td></td><td colspan="11">' + btOrigBody(r) + "</td></tr>";
     });
     return h + "</tbody></table></div>";
@@ -11045,11 +11141,15 @@
     var el = document.querySelector('#bt-review .bt-r[data-id="' + r.id + '"]'); if (!el) return;
     function set(k, v, html) { var n = el.querySelector('[data-b="' + k + '"]'); if (n) { if (html) n.innerHTML = v; else n.textContent = v; } }
     set("merchant", r.merchant || "(no merchant)");
-    var a = el.querySelector('[data-b="amount"]'); if (a) { a.textContent = r.amount > 0 ? btAmtText(r) : "No amount"; a.className = "bt-amt num " + (r.type === "income" ? "in" : "out"); }
+    var a = el.querySelector('[data-b="amount"]'); if (a) { a.textContent = r.amount > 0 ? btAmtText(r) : "No amount"; a.className = "bt-amt num " + (r.type === "income" ? "in" : r.type === "transfer" ? "mv" : "out"); }
     set("date", btDate(r.date, r.time));
-    var p = el.querySelector('[data-b="pill"]'); if (p) { p.textContent = r.type === "income" ? "In" : "Out"; p.className = "bt-pill " + (r.type === "income" ? "in" : "out"); }
-    set("cat", btCatName(r.categoryId));
-    var ac = el.querySelector('[data-b="acct"]'); if (ac) { ac.textContent = r.bankCard || "Choose account"; ac.classList.toggle("todo", !r.bankCard); }
+    var p = el.querySelector('[data-b="pill"]'); if (p) { p.textContent = r.type === "income" ? "In" : r.type === "transfer" ? "Transfer" : "Out"; p.className = "bt-pill " + (r.type === "income" ? "in" : r.type === "transfer" ? "mv" : "out"); }
+    set("cat", r.type === "transfer" ? "Transfer" : btCatName(r.categoryId));
+    var ac = el.querySelector('[data-b="acct"]');
+    if (ac) {
+      if (r.type === "transfer") { ac.textContent = (r.bankCard || "Choose account") + " → " + (r.toAcct || "Choose account"); ac.classList.toggle("todo", !r.bankCard || !r.toAcct); }
+      else { ac.textContent = r.bankCard || "Choose account"; ac.classList.toggle("todo", !r.bankCard); }
+    }
     set("badges", btBadges(r), true);
     var t = el.querySelector('[data-f="tick"]'); if (t) { t.checked = !!r.tick; t.disabled = !btCanAdd(r); }
     el.classList.toggle("dup", !!r.dup);
@@ -11087,16 +11187,20 @@
     var list = btSortedList(), st = btS(), h = '<div class="section-title">Test list</div><div class="card bt-testcard">';
     if (!list.length) h += '<div class="bt-empty slim">Nothing in the test list yet. Tick rows above and add them.</div>';
     else {
-      var tot = {};
-      list.forEach(function (t) { var c = t.currency || "SAR"; tot[c] = tot[c] || { out: 0, inn: 0 }; if (t.type === "income") tot[c].inn += t.amount; else tot[c].out += t.amount; });
+      var tot = {}, nTr = 0;
+      list.forEach(function (t) { if (t.type === "transfer") { nTr++; return; } var c = t.currency || "SAR"; tot[c] = tot[c] || { out: 0, inn: 0 }; if (t.type === "income") tot[c].inn += t.amount; else tot[c].out += t.amount; });
       h += '<div class="bt-totals"><span><b>' + list.length + "</b> item" + (list.length === 1 ? "" : "s") + "</span>";
       Object.keys(tot).forEach(function (c) {
         h += '<span class="out">Out <b class="num">' + btFmt(tot[c].out) + " " + c + '</b></span><span class="in">In <b class="num">' + btFmt(tot[c].inn) + " " + c + '</b></span><span>Net <b class="num">' + btFmt(tot[c].inn - tot[c].out) + " " + c + "</b></span>";
       });
+      if (nTr) h += "<span>Transfers <b>" + nTr + "</b></span>";
       h += "</div><div id=\"bt-tlist\">";
       list.forEach(function (t) {
-        h += '<div class="bt-trow" data-tid="' + escapeAttr(t.id) + '"><div class="bt-tmain"><div class="bt-tt">' + escapeHtml(t.merchant || "(no merchant)") + '</div><div class="bt-ts">' + escapeHtml(btDate(t.date, t.time)) + " · " + escapeHtml(btCatName(t.categoryId)) + " · " + escapeHtml(t.bankCard || "No account") + (t.note ? " · " + escapeHtml(t.note) : "") + "</div></div>";
-        h += '<div class="bt-amt num ' + (t.type === "income" ? "in" : "out") + '">' + (t.type === "income" ? "+" : "−") + btFmt(t.amount) + " " + escapeHtml(t.currency || "SAR") + "</div>";
+        var trf = t.type === "transfer";
+        h += '<div class="bt-trow" data-tid="' + escapeAttr(t.id) + '"><div class="bt-tmain"><div class="bt-tt">' + (trf ? "Transfer: " + escapeHtml((t.bankCard || "?") + " → " + (t.toAcct || "?")) : escapeHtml(t.merchant || "(no merchant)")) + '</div><div class="bt-ts">' + escapeHtml(btDate(t.date, t.time)) + " · " + (trf ? "Transfer" + (t.matchedPair ? " (matched pair)" : "") : escapeHtml(btCatName(t.categoryId)) + " · " + escapeHtml(t.bankCard || "No account")) + (t.note ? " · " + escapeHtml(t.note) : "") + (t.linkId ? " · linked fee" : "") + "</div>";
+        if (trf) h += '<div class="bt-legs">Would create 2 linked legs: <b>Out</b> ' + btFmt(t.amount) + " from " + escapeHtml(t.bankCard || "?") + " (Transfer to " + escapeHtml(t.toAcct || "?") + ") and <b>In</b> " + btFmt(t.amount) + " to " + escapeHtml(t.toAcct || "?") + " (Transfer from " + escapeHtml(t.bankCard || "?") + "), same transfer id.</div>";
+        h += "</div>";
+        h += '<div class="bt-amt num ' + (t.type === "income" ? "in" : trf ? "mv" : "out") + '">' + (t.type === "income" ? "+" : trf ? "⇄ " : "−") + btFmt(t.amount) + " " + escapeHtml(t.currency || "SAR") + "</div>";
         h += '<button type="button" class="bt-ib" data-act="del" aria-label="Delete this test item">' + icon("trash") + "</button></div>";
       });
       h += "</div>";
@@ -11121,6 +11225,7 @@
       '<div class="bt-actions"><select id="bt-bank" aria-label="Bank"><option value="auto">Bank: Auto</option>' + BulkParse.BANKS.filter(function (b) { return b[0] !== "unknown"; }).map(function (b) { return '<option value="' + b[0] + '"' + (st.bank === b[0] ? " selected" : "") + ">" + b[1] + "</option>"; }).join("") + "</select>" +
       '<button type="button" class="btn primary" data-act="parse">' + icon("search") + "<span>Parse</span></button>" +
       '<button type="button" class="btn plain" data-act="sample">' + icon("clipboard") + "<span>Load sample messages</span></button></div>" +
+      '<div class="field bt-names"><label for="bt-names">My name(s)</label><input type="text" id="bt-names" placeholder="Your name as banks print it (comma separated)" value="' + escapeAttr(st.names) + '"><small>Used at the next Parse to spot moves between your own accounts. Stays on this device.</small></div>' +
       '<div class="bt-live" id="bt-msg" role="status" aria-live="polite"></div></div>' +
       '<div id="bt-review"></div><div id="bt-test"></div>';
     bt.built = true;
@@ -11137,8 +11242,8 @@
 
   function btParse(text) {
     var st = btS();
-    var rows = BulkParse.parseAll(text, { now: new Date(), categories: state.categories, learned: st.learned, bank: st.bank });
-    rows.forEach(function (r) { r.bankCard = btResolveAccount(r); r.tick = !r.unreadable && btCanAdd(r); r.dup = ""; });
+    var rows = BulkParse.parseAll(text, { now: new Date(), categories: state.categories, learned: st.learned, bank: st.bank, acctOf: btAcctOfDigits, names: btNames() });
+    rows.forEach(function (r) { r.bankCard = btResolveAccount(r); r.toAcct = r.type === "transfer" ? btAcctOfDigits(r.beneAcct) : ""; r.tick = !r.unreadable && btCanAdd(r); r.dup = ""; });
     bt.rows = rows; bt.open = {}; bt.editing = {}; bt.confirmClear = false;
     btRecheckDups();
     btMsg(rows.length ? "" : (text.trim() ? "No messages found." : "Nothing to parse yet. Paste some messages first."));
@@ -11146,13 +11251,17 @@
   }
 
   function btToItem(r) {
-    return { id: btUid(), date: r.date, time: r.time, amount: r.amount, currency: r.currency, type: r.type, merchant: r.merchant, note: r.note, categoryId: r.categoryId || null, bankCard: r.bankCard || null,
+    var tr = r.type === "transfer";
+    return { id: btUid(), date: r.date, time: r.time, amount: r.amount, currency: r.currency, type: r.type, merchant: tr ? "Transfer to " + r.toAcct : r.merchant, note: r.note, categoryId: tr ? null : (r.categoryId || null), bankCard: r.bankCard || null,
+      toAcct: tr ? r.toAcct : null, beneName: r.beneName, beneAcct: r.beneAcct, via: r.via, fee: r.fee || 0, linkId: r.linkId || "", matchedPair: r.own === "pair",
       bank: r.bank, method: r.method, cardDigits: r.cardDigits, accountDigits: r.accountDigits, kind: r.kind, balance: r.balance ? r.balance.amount : null, raw: r.raw, addedAt: new Date().toISOString() };
   }
   function btAddTicked() {
     var picked = bt.rows.filter(function (r) { return r.tick && btCanAdd(r); }), st = btS();
     if (!picked.length) { btMsg("Nothing ticked."); return; }
-    var items = picked.map(btToItem);
+    var items = picked.map(btToItem), idMap = {};
+    picked.forEach(function (r, i) { idMap[r.id] = items[i].id; });
+    items.forEach(function (it) { if (it.linkId) it.linkId = idMap[it.linkId] || it.linkId; }); // a fee follows its transfer's new id
     st.list = st.list.concat(items);
     st.last = { ids: items.map(function (i) { return i.id; }), rows: picked.map(function (r) { return JSON.parse(JSON.stringify(r)); }) };
     bt.rows = bt.rows.filter(function (r) { return picked.indexOf(r) === -1; });
@@ -11185,7 +11294,14 @@
     else if (f === "date") { if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { r.date = v; r.yearAssumed = false; } }
     else if (f === "time") r.time = v;
     else if (f === "amount") { var p = BulkParse.parseAmountText(v); r.amount = p ? p.amount : 0; if (p && /[A-Za-z]/.test(v)) r.currency = p.currency; el.value = r.amount ? String(r.amount) : ""; }
-    else if (f === "type") r.type = v === "income" ? "income" : "expense";
+    else if (f === "type") {
+      var was = r.type; r.type = v === "income" || v === "transfer" ? v : "expense";
+      if (r.type === "transfer" && was !== "transfer") { r.own = r.own === "pair" ? "pair" : "confirmed"; r.toAcct = r.toAcct || btAcctOfDigits(r.beneAcct); r.categoryId = ""; }
+      if (r.type !== "transfer" && was === "transfer") { r.own = "no"; if (!r.merchant) r.merchant = r.beneName || ""; }
+      if (!btCanAdd(r)) r.tick = false;
+      btRecheckDups(); btRenderReview(); return;
+    }
+    else if (f === "to") { r.toAcct = v; if (r.beneAcct) { if (v) btS().accounts[r.beneAcct] = v; else delete btS().accounts[r.beneAcct]; btSave(); } }
     else if (f === "merchant") r.merchant = String(v).trim();
     else if (f === "note") r.note = String(v).trim();
     else if (f === "cat") btSetCat(r, v);
@@ -11206,6 +11322,7 @@
   function btJson() {
     return JSON.stringify(bt.rows.map(function (r) {
       return { date: r.date, time: r.time, type: r.type, kind: r.kind, amount: r.amount, currency: r.currency, merchant: r.merchant, note: r.note, categoryId: r.categoryId || null, bankCard: r.bankCard || null,
+        toAcct: r.toAcct || null, beneName: r.beneName, beneAcct: r.beneAcct, via: r.via, fee: r.fee || 0, own: r.own, linkId: r.linkId || "",
         bank: r.bank, method: r.method, cardDigits: r.cardDigits, accountDigits: r.accountDigits, balance: r.balance ? r.balance.amount : null, confidence: r.confidence, flags: r.flags.concat(r.dup ? ["Possible duplicate"] : []), tick: !!r.tick, raw: r.raw };
     }), null, 2);
   }
@@ -11231,6 +11348,8 @@
       else if (act === "add") btAddTicked();
       else if (act === "copy") btCopy();
       else if (act === "edit") { var r1 = rowOf(b); if (r1) { bt.editing[r1.id] = !bt.editing[r1.id]; btRenderReview(); } }
+      else if (act === "own-yes") { var r3 = rowOf(b); if (r3) { r3.own = "confirmed"; btRenderReview(); } }
+      else if (act === "own-no") { var r4 = rowOf(b); if (r4) { var tin = r4.kind === "transfer-in"; r4.type = tin ? "income" : "expense"; r4.own = "no"; r4.toAcct = ""; if (tin) { r4.accountDigits = r4.beneAcct; r4.bankCard = btResolveAccount(r4); } if (!r4.merchant) r4.merchant = r4.beneName || ""; if (!btCanAdd(r4)) r4.tick = false; btRecheckDups(); btRenderReview(); } }
       else if (act === "orig") { var r2 = rowOf(b); if (r2) { bt.open[r2.id] = !bt.open[r2.id]; btRenderReview(); } }
       else if (act === "del") { var tid = b.closest("[data-tid]").getAttribute("data-tid"), st = btS(); st.list = st.list.filter(function (t) { return t.id !== tid; }); if (st.last) st.last.ids = st.last.ids.filter(function (i) { return i !== tid; }); btSave(); btRecheckDups(); btRenderReview(); btRenderTest(); }
       else if (act === "undo") btUndo();
@@ -11240,6 +11359,7 @@
     });
     el.addEventListener("change", function (e) {
       var t = e.target;
+      if (t.id === "bt-names") { btS().names = t.value.trim(); btSave(); return; }
       if (t.id === "bt-bank") { var st = btS(); st.bank = t.value; btSave(); bt.rows.forEach(function (r) { r.bank = t.value === "auto" ? r.bankGuess : t.value; }); btRefresh(); return; }
       var bulk = t.getAttribute && t.getAttribute("data-bulk");
       if (bulk) { var v = t.value; t.value = ""; if (v !== "") btBulk(bulk, v); return; }
