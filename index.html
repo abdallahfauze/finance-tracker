@@ -1739,102 +1739,132 @@
   .cur-str.off { opacity: .55; }
 
   /* ---------- Bulk Test tab (a test area; see the script block of the same name) ---------- */
-  #tab-bulktest .bt-note { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--accent-soft); color: var(--ink-2); font-size: 12.5px; line-height: 1.4; font-weight: 600; }
-  #tab-bulktest .bt-note svg { width: 16px; height: 16px; flex: none; margin-top: 1px; color: var(--accent); }
-  #tab-bulktest .bt-input { min-height: 280px; resize: vertical; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  #tab-bulktest .bt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
-  #tab-bulktest .bt-actions .btn { width: auto; flex: 1 1 150px; }
-  #tab-bulktest .bt-actions select { width: auto; flex: 1 1 130px; }
-  #tab-bulktest .btn:disabled { opacity: 0.4; cursor: default; }
-  #tab-bulktest .bt-live { min-height: 18px; margin-top: 8px; font-size: 12.5px; color: var(--ink-2); }
-  #tab-bulktest .bt-empty { text-align: center; padding: 26px 16px; color: var(--ink-muted); font-size: 13.5px; }
-  #tab-bulktest .bt-empty.slim { padding: 14px 8px; }
-  #tab-bulktest .bt-sum { font-size: 13px; font-weight: 700; color: var(--ink-2); margin: 0 2px 10px; }
-  #tab-bulktest .bt-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
-  #tab-bulktest .bt-bar select { width: auto; flex: 1 1 170px; font-size: 13px; padding: 9px 12px; }
-  #tab-bulktest .bt-chip { border: none; background: var(--page); box-shadow: var(--soft-raise-sm, var(--shadow-1)); color: var(--ink-2); font: inherit; font-size: 12.5px; font-weight: 700; border-radius: 99px; padding: 9px 14px; cursor: pointer; }
-  #tab-bulktest .bt-chip:active { box-shadow: var(--soft-inset, none); }
-  #tab-bulktest .bt-card { background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--soft-raise-sm, var(--shadow-1)); padding: 12px 14px; margin-bottom: 14px; }
-  #tab-bulktest .bt-card.dup { box-shadow: var(--soft-raise-sm, var(--shadow-1)), inset 3px 0 0 var(--warning); }
-  #tab-bulktest .bt-card.bad { box-shadow: var(--soft-raise-sm, var(--shadow-1)), inset 3px 0 0 var(--critical); }
-  #tab-bulktest .bt-main { display: flex; align-items: flex-start; gap: 12px; }
-  #tab-bulktest .bt-tick { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--accent); cursor: pointer; }
-  #tab-bulktest .bt-mid { flex: 1; min-width: 0; }
-  #tab-bulktest .bt-l1 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  #tab-bulktest .bt-merch { font-size: 15.5px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
-  #tab-bulktest .bt-amt { font-size: 16px; font-weight: 700; flex: none; }
-  #tab-bulktest .bt-amt.out { color: var(--ink); }
-  #tab-bulktest .bt-amt.in { color: var(--good); }
-  #tab-bulktest .bt-l2, #tab-bulktest .bt-l3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 12.5px; color: var(--ink-muted); }
-  #tab-bulktest .bt-l3 .todo { color: var(--warning); font-weight: 600; }
-  #tab-bulktest .bt-dot { opacity: 0.6; }
-  #tab-bulktest .bt-pill { padding: 1px 9px; border-radius: 99px; font-size: 11px; font-weight: 800; background: var(--page); box-shadow: var(--soft-inset, none); }
-  #tab-bulktest .bt-pill.in { color: var(--good); }
-  #tab-bulktest .bt-pill.out { color: var(--critical); }
-  #tab-bulktest .bt-l4 { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-  #tab-bulktest .bt-b { padding: 2px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
-  #tab-bulktest .bt-b.bank { background: var(--accent-soft); color: var(--accent); }
-  #tab-bulktest .bt-b.hi { color: var(--good); }
-  #tab-bulktest .bt-b.med { color: var(--warning); }
-  #tab-bulktest .bt-b.low { color: var(--critical); }
-  #tab-bulktest .bt-ib { flex: none; width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--page); color: var(--ink-2); box-shadow: var(--soft-raise-sm, var(--shadow-1)); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-  #tab-bulktest .bt-ib:active { box-shadow: var(--soft-inset, none); }
-  #tab-bulktest .bt-ib svg { width: 16px; height: 16px; }
-  #tab-bulktest .bt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-top: 14px; }
-  #tab-bulktest .bt-grid .field.wide { grid-column: 1 / -1; }
-  #tab-bulktest .bt-origbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
-  #tab-bulktest .bt-link { border: none; background: none; padding: 4px 0; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--accent); cursor: pointer; }
-  #tab-bulktest .bt-extra { font-size: 11.5px; color: var(--ink-muted); margin-top: 6px; }
-  #tab-bulktest .bt-origbar .bt-extra { margin: 0; }
-  #tab-bulktest .bt-pre { margin: 8px 0 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--page); box-shadow: var(--soft-inset, none); font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); }
-  #tab-bulktest .bt-tablewrap { overflow-x: auto; margin-bottom: 14px; padding-bottom: 6px; }
-  #tab-bulktest .bt-table { border-collapse: separate; border-spacing: 0 8px; width: 100%; min-width: 1120px; font-size: 13px; }
-  #tab-bulktest .bt-table th { text-align: left; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); padding: 0 6px 2px; white-space: nowrap; }
-  #tab-bulktest .bt-table td { padding: 6px 5px; background: var(--surface); vertical-align: middle; }
-  #tab-bulktest .bt-table td:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); padding-left: 10px; }
-  #tab-bulktest .bt-table td:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; padding-right: 10px; }
-  #tab-bulktest .bt-table tr.dup td { background: color-mix(in srgb, var(--warning) 9%, var(--surface)); }
-  #tab-bulktest .bt-table tr.bad td { background: color-mix(in srgb, var(--critical) 8%, var(--surface)); }
-  #tab-bulktest .bt-table input[type="text"], #tab-bulktest .bt-table input[type="date"], #tab-bulktest .bt-table input[type="time"], #tab-bulktest .bt-table select { padding: 7px 9px; font-size: 12.5px; min-width: 0; }
-  #tab-bulktest .bt-table input[type="date"] { min-width: 128px; }
-  #tab-bulktest .bt-table input[type="time"] { min-width: 86px; }
-  #tab-bulktest .bt-table .bt-amt-in { width: 92px; text-align: right; font-weight: 700; }
-  #tab-bulktest .bt-table td:nth-child(4) select { min-width: 78px; }
-  #tab-bulktest .bt-table td:nth-child(6) input { min-width: 150px; }
-  #tab-bulktest .bt-table td:nth-child(7) input { min-width: 120px; }
-  #tab-bulktest .bt-table td:nth-child(8) select, #tab-bulktest .bt-table td:nth-child(9) select { min-width: 118px; }
-  #tab-bulktest .bt-table .bt-l4 { margin-top: 0; max-width: 190px; }
-  #tab-bulktest .bt-table tr.bt-or td { background: transparent; padding-top: 0; }
-  #tab-bulktest .bt-testcard { padding-bottom: 14px; }
-  #tab-bulktest .bt-totals { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 6px; }
-  #tab-bulktest .bt-totals .out b { color: var(--critical); }
-  #tab-bulktest .bt-totals .in b { color: var(--good); }
-  #tab-bulktest .bt-trow { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--soft-groove, var(--line)); }
-  #tab-bulktest .bt-tmain { flex: 1; min-width: 0; }
-  #tab-bulktest .bt-tt { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #tab-bulktest .bt-tt.wrap { white-space: normal; overflow-wrap: anywhere; }
-  #tab-bulktest .bt-ts { font-size: 12px; color: var(--ink-muted); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #tab-bulktest .bt-tact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-  #tab-bulktest .bt-tact .btn { width: auto; flex: 1 1 150px; }
-  #tab-bulktest .bt-amt.mv { color: var(--accent); }
-  #tab-bulktest .bt-pill.mv { color: var(--accent); }
-  #tab-bulktest .bt-sug { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; }
-  #tab-bulktest .bt-why { font-size: 11.5px; color: var(--ink-muted); flex: 1 1 100%; }
-  #tab-bulktest .bt-sugbtns { display: flex; flex-wrap: wrap; gap: 8px; }
-  #tab-bulktest .bt-sugbtns .bt-chip { padding: 7px 12px; font-size: 12px; }
-  #tab-bulktest .bt-legs { font-size: 11.5px; color: var(--ink-muted); margin-top: 3px; line-height: 1.35; white-space: normal; }
-  #tab-bulktest .bt-names small { display: block; margin-top: 5px; font-size: 11.5px; color: var(--ink-muted); }
-  #tab-bulktest .bt-names { margin: 14px 0 0; }
-  #tab-bulktest .bt-dash { color: var(--ink-muted); text-align: center; }
-  #tab-bulktest .bt-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; font-size: 13.5px; font-weight: 600; }
-  #tab-bulktest .bt-confirm span { flex: 1 1 100%; }
-  #tab-bulktest .bt-confirm .btn { flex: 1 1 120px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-note { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--accent-soft); color: var(--ink-2); font-size: 12.5px; line-height: 1.4; font-weight: 600; }
+  :is(#tab-bulktest, #imp-overlay) .bt-note svg { width: 16px; height: 16px; flex: none; margin-top: 1px; color: var(--accent); }
+  :is(#tab-bulktest, #imp-overlay) .bt-input { min-height: 280px; resize: vertical; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  :is(#tab-bulktest, #imp-overlay) .bt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+  :is(#tab-bulktest, #imp-overlay) .bt-actions .btn { width: auto; flex: 1 1 150px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-actions select { width: auto; flex: 1 1 130px; }
+  :is(#tab-bulktest, #imp-overlay) .btn:disabled { opacity: 0.4; cursor: default; }
+  :is(#tab-bulktest, #imp-overlay) .bt-live { min-height: 18px; margin-top: 8px; font-size: 12.5px; color: var(--ink-2); }
+  :is(#tab-bulktest, #imp-overlay) .bt-empty { text-align: center; padding: 26px 16px; color: var(--ink-muted); font-size: 13.5px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-empty.slim { padding: 14px 8px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-sum { font-size: 13px; font-weight: 700; color: var(--ink-2); margin: 0 2px 10px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+  :is(#tab-bulktest, #imp-overlay) .bt-bar select { width: auto; flex: 1 1 170px; font-size: 13px; padding: 9px 12px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-chip { border: none; background: var(--page); box-shadow: var(--soft-raise-sm, var(--shadow-1)); color: var(--ink-2); font: inherit; font-size: 12.5px; font-weight: 700; border-radius: 99px; padding: 9px 14px; cursor: pointer; }
+  :is(#tab-bulktest, #imp-overlay) .bt-chip:active { box-shadow: var(--soft-inset, none); }
+  :is(#tab-bulktest, #imp-overlay) .bt-card { background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--soft-raise-sm, var(--shadow-1)); padding: 12px 14px; margin-bottom: 14px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-card.dup { box-shadow: var(--soft-raise-sm, var(--shadow-1)), inset 3px 0 0 var(--warning); }
+  :is(#tab-bulktest, #imp-overlay) .bt-card.bad { box-shadow: var(--soft-raise-sm, var(--shadow-1)), inset 3px 0 0 var(--critical); }
+  :is(#tab-bulktest, #imp-overlay) .bt-main { display: flex; align-items: flex-start; gap: 12px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-tick { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+  :is(#tab-bulktest, #imp-overlay) .bt-mid { flex: 1; min-width: 0; }
+  :is(#tab-bulktest, #imp-overlay) .bt-l1 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-merch { font-size: 15.5px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+  :is(#tab-bulktest, #imp-overlay) .bt-amt { font-size: 16px; font-weight: 700; flex: none; }
+  :is(#tab-bulktest, #imp-overlay) .bt-amt.out { color: var(--ink); }
+  :is(#tab-bulktest, #imp-overlay) .bt-amt.in { color: var(--good); }
+  :is(#tab-bulktest, #imp-overlay) .bt-l2, :is(#tab-bulktest, #imp-overlay) .bt-l3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 12.5px; color: var(--ink-muted); }
+  :is(#tab-bulktest, #imp-overlay) .bt-l3 .todo { color: var(--warning); font-weight: 600; }
+  :is(#tab-bulktest, #imp-overlay) .bt-dot { opacity: 0.6; }
+  :is(#tab-bulktest, #imp-overlay) .bt-pill { padding: 1px 9px; border-radius: 99px; font-size: 11px; font-weight: 800; background: var(--page); box-shadow: var(--soft-inset, none); }
+  :is(#tab-bulktest, #imp-overlay) .bt-pill.in { color: var(--good); }
+  :is(#tab-bulktest, #imp-overlay) .bt-pill.out { color: var(--critical); }
+  :is(#tab-bulktest, #imp-overlay) .bt-l4 { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-b { padding: 2px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+  :is(#tab-bulktest, #imp-overlay) .bt-b.bank { background: var(--accent-soft); color: var(--accent); }
+  :is(#tab-bulktest, #imp-overlay) .bt-b.hi { color: var(--good); }
+  :is(#tab-bulktest, #imp-overlay) .bt-b.med { color: var(--warning); }
+  :is(#tab-bulktest, #imp-overlay) .bt-b.low { color: var(--critical); }
+  :is(#tab-bulktest, #imp-overlay) .bt-ib { flex: none; width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--page); color: var(--ink-2); box-shadow: var(--soft-raise-sm, var(--shadow-1)); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  :is(#tab-bulktest, #imp-overlay) .bt-ib:active { box-shadow: var(--soft-inset, none); }
+  :is(#tab-bulktest, #imp-overlay) .bt-ib svg { width: 16px; height: 16px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-top: 14px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-grid .field.wide { grid-column: 1 / -1; }
+  :is(#tab-bulktest, #imp-overlay) .bt-origbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-link { border: none; background: none; padding: 4px 0; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--accent); cursor: pointer; }
+  :is(#tab-bulktest, #imp-overlay) .bt-extra { font-size: 11.5px; color: var(--ink-muted); margin-top: 6px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-origbar .bt-extra { margin: 0; }
+  :is(#tab-bulktest, #imp-overlay) .bt-pre { margin: 8px 0 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--page); box-shadow: var(--soft-inset, none); font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); }
+  :is(#tab-bulktest, #imp-overlay) .bt-tablewrap { overflow-x: auto; margin-bottom: 14px; padding-bottom: 6px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table { border-collapse: separate; border-spacing: 0 8px; width: 100%; min-width: 1120px; font-size: 13px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table th { text-align: left; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); padding: 0 6px 2px; white-space: nowrap; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table td { padding: 6px 5px; background: var(--surface); vertical-align: middle; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table td:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); padding-left: 10px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table td:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; padding-right: 10px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table tr.dup td { background: color-mix(in srgb, var(--warning) 9%, var(--surface)); }
+  :is(#tab-bulktest, #imp-overlay) .bt-table tr.bad td { background: color-mix(in srgb, var(--critical) 8%, var(--surface)); }
+  :is(#tab-bulktest, #imp-overlay) .bt-table input[type="text"], :is(#tab-bulktest, #imp-overlay) .bt-table input[type="date"], :is(#tab-bulktest, #imp-overlay) .bt-table input[type="time"], :is(#tab-bulktest, #imp-overlay) .bt-table select { padding: 7px 9px; font-size: 12.5px; min-width: 0; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table input[type="date"] { min-width: 128px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table input[type="time"] { min-width: 86px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table .bt-amt-in { width: 92px; text-align: right; font-weight: 700; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table td:nth-child(4) select { min-width: 78px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table td:nth-child(6) input { min-width: 150px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table td:nth-child(7) input { min-width: 120px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table td:nth-child(8) select, :is(#tab-bulktest, #imp-overlay) .bt-table td:nth-child(9) select { min-width: 118px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table .bt-l4 { margin-top: 0; max-width: 190px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-table tr.bt-or td { background: transparent; padding-top: 0; }
+  :is(#tab-bulktest, #imp-overlay) .bt-testcard { padding-bottom: 14px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-totals { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 6px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-totals .out b { color: var(--critical); }
+  :is(#tab-bulktest, #imp-overlay) .bt-totals .in b { color: var(--good); }
+  :is(#tab-bulktest, #imp-overlay) .bt-trow { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--soft-groove, var(--line)); }
+  :is(#tab-bulktest, #imp-overlay) .bt-tmain { flex: 1; min-width: 0; }
+  :is(#tab-bulktest, #imp-overlay) .bt-tt { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :is(#tab-bulktest, #imp-overlay) .bt-tt.wrap { white-space: normal; overflow-wrap: anywhere; }
+  :is(#tab-bulktest, #imp-overlay) .bt-ts { font-size: 12px; color: var(--ink-muted); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :is(#tab-bulktest, #imp-overlay) .bt-tact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-tact .btn { width: auto; flex: 1 1 150px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-amt.mv { color: var(--accent); }
+  :is(#tab-bulktest, #imp-overlay) .bt-pill.mv { color: var(--accent); }
+  :is(#tab-bulktest, #imp-overlay) .bt-sug { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-why { font-size: 11.5px; color: var(--ink-muted); flex: 1 1 100%; }
+  :is(#tab-bulktest, #imp-overlay) .bt-sugbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-sugbtns .bt-chip { padding: 7px 12px; font-size: 12px; }
+  :is(#tab-bulktest, #imp-overlay) .bt-legs { font-size: 11.5px; color: var(--ink-muted); margin-top: 3px; line-height: 1.35; white-space: normal; }
+  :is(#tab-bulktest, #imp-overlay) .bt-names small { display: block; margin-top: 5px; font-size: 11.5px; color: var(--ink-muted); }
+  :is(#tab-bulktest, #imp-overlay) .bt-names { margin: 14px 0 0; }
+  :is(#tab-bulktest, #imp-overlay) .bt-dash { color: var(--ink-muted); text-align: center; }
+  :is(#tab-bulktest, #imp-overlay) .bt-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; font-size: 13.5px; font-weight: 600; }
+  :is(#tab-bulktest, #imp-overlay) .bt-confirm span { flex: 1 1 100%; }
+  :is(#tab-bulktest, #imp-overlay) .bt-confirm .btn { flex: 1 1 120px; }
   @media (min-width: 760px) {
-    #tab-bulktest .bt-top .bt-input { min-height: 340px; }
-    #tab-bulktest .bt-actions .btn { flex: 0 1 auto; min-width: 180px; }
-    #tab-bulktest .bt-actions select { flex: 0 0 auto; min-width: 160px; }
-    #tab-bulktest .bt-bar select { flex: 0 1 220px; }
+    :is(#tab-bulktest, #imp-overlay) .bt-top .bt-input { min-height: 340px; }
+    :is(#tab-bulktest, #imp-overlay) .bt-actions .btn { flex: 0 1 auto; min-width: 180px; }
+    :is(#tab-bulktest, #imp-overlay) .bt-actions select { flex: 0 0 auto; min-width: 160px; }
+    :is(#tab-bulktest, #imp-overlay) .bt-bar select { flex: 0 1 220px; }
   }
+
+  /* ---------- Import transactions sheet (beta) ---------- */
+  .imp-overlay { position: fixed; inset: 0; z-index: 48; display: none; flex-direction: column; background: var(--page); }
+  .imp-overlay.open { display: flex; }
+  .imp-overlay [hidden] { display: none !important; }
+  .imp-card { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; background: var(--page); }
+  .imp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; flex: none; }
+  .imp-head h3 { margin: 0; font-size: 17px; }
+  .imp-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 16px 10px; flex: none; }
+  .imp-actions:empty { display: none; }
+  .imp-body { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px calc(40px + env(safe-area-inset-bottom)); }
+  .imp-pp h3 { margin: 4px 0 10px; font-size: 17px; }
+  .imp-ph { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .imp-ph h3 { margin: 0; }
+  .imp-sum { margin: 0 0 4px; padding-left: 18px; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+  .imp-hrow { background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--soft-raise-sm, var(--shadow-1)); padding: 12px 14px; margin-bottom: 12px; }
+  .imp-ht { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 14px; }
+  .imp-hbtns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .imp-tx { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: none; background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--soft-raise-sm, var(--shadow-1)); padding: 11px 14px; margin-bottom: 10px; font: inherit; color: var(--ink); cursor: pointer; }
+  .imp-tx .bt-tmain { flex: 1; min-width: 0; display: block; }
+  .imp-tx .bt-tt, .imp-tx .bt-ts { display: block; }
+  @media (min-width: 760px) {
+    .imp-overlay { align-items: center; justify-content: center; padding: 24px; background: var(--soft-overlay, rgba(0,0,0,0.42)); }
+    .imp-card { width: min(1120px, 100%); height: auto; max-height: 94vh; border-radius: 28px; box-shadow: var(--soft-sheet-shadow, 0 20px 60px rgba(0,0,0,0.35)); overflow: hidden; }
+    .imp-head { padding: 18px 24px 12px; }
+    .imp-actions { padding: 0 24px 12px; }
+    .imp-body { padding: 4px 24px 28px; }
+  }
+  :root[data-skin="soft"] #tx-import-bank-btn { background: var(--page) !important; border: none !important; box-shadow: var(--soft-raise-sm) !important; color: var(--accent) !important; border-radius: 999px !important; }
+  :root[data-skin="soft"] #tx-import-bank-btn:active { box-shadow: var(--soft-inset) !important; }
 </style>
 
 <svg width="0" height="0" style="position:absolute">
@@ -2339,6 +2369,7 @@
   function normalizeState(parsed) {
     if (!parsed.categories || !parsed.categories.length) parsed.categories = defaultState().categories;
     if (!parsed.transactions) parsed.transactions = [];
+    if (parsed.importHistory !== undefined && !Array.isArray(parsed.importHistory)) delete parsed.importHistory; // optional: only present once something was imported
     if (!parsed.recurring) parsed.recurring = [];
     if (!parsed.loans) parsed.loans = [];
     if (!parsed.goals) parsed.goals = [];
@@ -2827,7 +2858,7 @@
   }
 
   /* ---------- Settings > Version history (sub-page, same pattern as Navigation) ---------- */
-  var HIST_KIND_TEXT = { daily: "First open today", synced: "Cloud copy when opened", auto: "Hourly while editing", conflict: "Kept after a sync conflict", blocked: "Held back: far fewer records", "last-synced": "Last synced copy", "before-restore": "Before a restore", "before-reset": "Before a reset", "before-sync": "Before a smaller version arrived", cloud: "Cloud daily snapshot" };
+  var HIST_KIND_TEXT = { daily: "First open today", synced: "Cloud copy when opened", auto: "Hourly while editing", conflict: "Kept after a sync conflict", blocked: "Held back: far fewer records", "last-synced": "Last synced copy", "before-restore": "Before a restore", "before-reset": "Before a reset", "before-sync": "Before a smaller version arrived", "before-import": "Before a bank-message import", "before-import-undo": "Before undoing an import", cloud: "Cloud daily snapshot" };
   function fmtWhen(iso) {
     var d = new Date(iso); if (isNaN(d)) return String(iso);
     return d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
@@ -3503,6 +3534,8 @@
   // Matches the server's MAX_TEXT_CHARS - checked here too so a too-long
   // paste gets a clear message instead of a round trip that's guaranteed
   // to fail.
+  // The two older import entry points (screenshot, pasted text) are hidden in the Transactions tab. The code stays; set this to true to bring the buttons back.
+  var LEGACY_IMPORT_BUTTONS = false;
   var IMPORT_TEXT_MAX_CHARS = 20000;
   var IMPORT_TEXT_TOO_LONG = "Too long - paste fewer messages at a time (roughly 40 at once).";
 
@@ -5506,14 +5539,16 @@
     if (txFilterBank) list = list.filter(function (t) { return t.bankCard === txFilterBank; });
     if (txFilterMonth) list = list.filter(function (t) { return monthKeyOf(t.date) === txFilterMonth; });
 
-    var html = '<div class="search-wrap">' + icon("search") + '<input type="text" id="tx-search" placeholder="Search merchant or note" value="' + escapeAttr(txSearch) + '" /></div>';
+    var html = (impOn() ? '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"><button type="button" id="tx-import-bank-btn" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:none;border-radius:var(--radius-md);background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;cursor:pointer">' + icon("clipboard", "import-icon") + '<span>Import transactions</span></button></div>' : "") + '<div class="search-wrap">' + icon("search") + '<input type="text" id="tx-search" placeholder="Search merchant or note" value="' + escapeAttr(txSearch) + '" /></div>';
 
-    var importBtnStyle = "display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:none;border-radius:var(--radius-md);background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;cursor:pointer";
-    html += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">';
-    html += '<button type="button" id="tx-import-btn" style="' + importBtnStyle + '">' + icon("image", "import-icon") + '<span>Import from Screenshot</span></button>';
-    html += '<button type="button" id="tx-import-text-btn" style="' + importBtnStyle + '">' + icon("clipboard", "import-icon") + '<span>Import from Text</span></button>';
-    html += '</div>';
-    html += '<input type="file" id="tx-import-input" accept="image/*" style="display:none" />';
+    if (LEGACY_IMPORT_BUTTONS) {
+      var importBtnStyle = "display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:none;border-radius:var(--radius-md);background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;cursor:pointer";
+      html += '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">';
+      html += '<button type="button" id="tx-import-btn" style="' + importBtnStyle + '">' + icon("image", "import-icon") + '<span>Import from Screenshot</span></button>';
+      html += '<button type="button" id="tx-import-text-btn" style="' + importBtnStyle + '">' + icon("clipboard", "import-icon") + '<span>Import from Text</span></button>';
+      html += '</div>';
+      html += '<input type="file" id="tx-import-input" accept="image/*" style="display:none" />';
+    }
 
     html += '<select id="tx-filter-cat" style="margin-bottom:10px">';
     html += '<option value="">All categories</option>';
@@ -5611,15 +5646,15 @@
     document.getElementById("tx-filter-cat").addEventListener("change", function (e) { txFilterCat = e.target.value; renderTransactions(); });
     document.getElementById("tx-filter-bank").addEventListener("change", function (e) { txFilterBank = e.target.value; renderTransactions(); });
     document.getElementById("tx-filter-month").addEventListener("change", function (e) { txFilterMonth = e.target.value; renderTransactions(); });
-    document.getElementById("tx-import-btn").addEventListener("click", function () {
-      document.getElementById("tx-import-input").click();
-    });
-    document.getElementById("tx-import-input").addEventListener("change", function (e) {
+    var legacyShot = document.getElementById("tx-import-btn"), legacyFile = document.getElementById("tx-import-input"), legacyText = document.getElementById("tx-import-text-btn"), bankImp = document.getElementById("tx-import-bank-btn");
+    if (legacyShot && legacyFile) legacyShot.addEventListener("click", function () { legacyFile.click(); });
+    if (legacyFile) legacyFile.addEventListener("change", function (e) {
       var file = e.target.files && e.target.files[0];
       e.target.value = ""; // allow re-selecting the same file next time
       if (file) importTransactionsFromScreenshot(file);
     });
-    document.getElementById("tx-import-text-btn").addEventListener("click", openTextImportForm);
+    if (legacyText) legacyText.addEventListener("click", openTextImportForm);
+    if (bankImp) bankImp.addEventListener("click", openImportSheet);
     document.querySelectorAll("#tab-transactions [data-open-tx]").forEach(function (el) {
       el.addEventListener("click", function () { openTransactionForm(el.getAttribute("data-open-tx")); });
     });
@@ -6633,6 +6668,7 @@
         isGoalContribution: !!goalId,
         goalId: goalId
       };
+      if (existing && existing.importKey) { record.importKey = existing.importKey; record.importBatch = existing.importBatch; } // an edited imported transaction stays recognisable
       if (isNaN(record.amount) || !record.merchant) return false;
       if (existing) {
         var idx = state.transactions.findIndex(function (t) { return t.id === existing.id; });
@@ -7122,6 +7158,11 @@
     html += '<p class="footnote" style="margin-top:0">Get a notification when a fixed bill or subscription is due within 2 days. Only fires while this tab or app is open on this device — it won\'t wake your phone in the background.</p>';
     html += '</div>';
 
+    html += '<div class="card"><h2>Labs (beta)</h2>';
+    html += '<div class="toggle-row"><span id="imp-beta-lbl">Import transactions from bank messages (beta)</span><label class="switch"><input type="checkbox" id="imp-beta" aria-labelledby="imp-beta-lbl" ' + (state.settings.importTransactions ? "checked" : "") + ' /><span class="track"></span><span class="thumb"></span></label></div>';
+    html += '<p class="footnote" style="margin-top:0">Adds an Import transactions button at the top of the Transactions page. Paste bank messages, review them, then add them. A copy of your data goes into Version history first, and every import can be undone.</p>';
+    html += '</div>';
+
     html += '<div class="card"><h2>Version history</h2>';
     html += '<button type="button" class="nav-open" id="hist-open"><span class="nav-open-text"><span class="nav-open-title">Version history</span><span class="nav-open-hint">' + histMem.length + ' saved on this device. Restore an earlier copy of your data.</span></span>' + icon("chevron") + '</button>';
     html += '</div>';
@@ -7207,6 +7248,8 @@
         }
       });
     });
+    var impBeta = document.getElementById("imp-beta");
+    if (impBeta) impBeta.addEventListener("change", function (e) { state.settings.importTransactions = !!e.target.checked; save(); renderAll(); });
     document.getElementById("export-backup").addEventListener("click", exportBackup);
     document.getElementById("import-backup").addEventListener("click", function () {
       document.getElementById("import-backup-file").click();
@@ -10990,8 +11033,6 @@
      localStorage key below (test list, learned merchant -> category, last-4 -> account map). */
   var BT_KEY = "ledger.bulkTest.v1";
   var btStore = null, btStoreReady = true;
-  var bt = { rows: [], open: {}, editing: {}, confirmClear: false, msg: "", sig: "", built: false, wide: false, lastJson: "" };
-  var btMq = window.matchMedia ? window.matchMedia("(min-width: 760px)") : null;
   var BT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   function btLoad() {
@@ -11012,6 +11053,17 @@
   function btS() { return btStore || (btStore = btLoad()); }
   function btSave() { try { localStorage.setItem(BT_KEY, JSON.stringify(btS())); } catch (e) {} }
 
+
+  // A short stable fingerprint of one parsed message (text + date + time); the raw SMS itself is never stored in the synced state.
+  function btHash(str) {
+    var h1 = 0x811c9dc5, h2 = 0x9e3779b9, i, c;
+    for (i = 0; i < str.length; i++) { c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619); h2 = Math.imul(h2 ^ c, 2246822519); h2 ^= h2 >>> 13; }
+    return ("00000000" + (h1 >>> 0).toString(16)).slice(-8) + ("00000000" + (h2 >>> 0).toString(16)).slice(-8);
+  }
+  function btMakeKey(r) { return "ik" + btHash(String(r.raw || "").toLowerCase().replace(/\s+/g, " ").trim() + "|" + (r.date || "") + "|" + (r.time || "")); }
+  function btRowKey(r) { return (r.importKey || "") + (r.type === "transfer" ? ":out" : r.kind === "fee" ? ":fee" : ""); }
+
+
   function btFmt(n) { return (+n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function btDate(d, t) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); if (!m) return "No date";
@@ -11019,8 +11071,22 @@
   }
   function btBankName(k) { var b = BulkParse.BANKS.filter(function (x) { return x[0] === k; })[0]; return b ? b[1] : "Unknown"; }
   function btCatName(id) { var c = state.categories.filter(function (x) { return x.id === id; })[0]; return c ? c.name : "Uncategorized"; }
+
+  // The review component: paste area, parser call, editable review sheet, bulk bar. It mounts into any container.
+  //   cfg.mode "test" (Bulk Test tab: ends in the localStorage test list) or "import" (the real import sheet: ends in cfg.onAdd).
+  function btCreate(cfg) {
+    var P = cfg.prefix || "bt";
+    var bt = { rows: [], open: {}, editing: {}, confirmClear: false, msg: "", sig: "", built: false, wide: false, lastJson: "" };
+    var btMq = window.matchMedia ? window.matchMedia("(min-width: 760px)") : null;
+    function R() { return typeof cfg.root === "function" ? cfg.root() : cfg.root; }
+    function $(n) { return document.getElementById(P + "-" + n); }
   function btCanAdd(r) {
     if (!(r.amount > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(r.date || "")) return false;
+    if (cfg.mode === "import") { // the real import is stricter: an account is required, the amount must be in the app's currency, and nothing already imported
+      if (r.imported) return false;
+      if (r.currency && r.currency !== ((state.settings && state.settings.currency) || "SAR")) return false;
+      if (r.type !== "transfer" && !r.bankCard) return false;
+    }
     return r.type !== "transfer" || !!(r.bankCard && r.toAcct && r.bankCard !== r.toAcct);
   }
   function btNames() { return (btS().names || "").split(/[,;\n]/).map(function (x) { return x.trim(); }).filter(Boolean); }
@@ -11060,9 +11126,11 @@
 
   // Read-only look at what already exists, plus the test list and earlier rows in this paste.
   function btRecheckDups() {
-    var pool = btS().list.map(function (t) { return { amount: t.amount, date: t.date, merchant: t.type === "transfer" ? "" : t.merchant, type: t.type, time: t.time, src: "test list" }; });
+    var keys = {}; if (cfg.mode === "import") state.transactions.forEach(function (t) { if (t.importKey) keys[t.importKey] = 1; });
+    var pool = (cfg.mode === "import" ? [] : btS().list).map(function (t) { return { amount: t.amount, date: t.date, merchant: t.type === "transfer" ? "" : t.merchant, type: t.type, time: t.time, src: "test list" }; });
     state.transactions.forEach(function (t) { pool.push({ amount: t.amount, date: t.date, merchant: t.merchant, type: t.type, src: "existing transaction" }); });
     bt.rows.forEach(function (r) {
+      if (cfg.mode === "import") { r.imported = !!(r.importKey && keys[btRowKey(r)]); if (r.imported) { r.tick = false; r.dup = ""; return; } }
       var was = r.dup, now = BulkParse.findDup(r.type === "transfer" ? { amount: r.amount, date: r.date, time: r.time, merchant: "", type: "transfer" } : r, pool);
       r.dup = now;
       if (now && !was) r.tick = false; else if (!now && was && btCanAdd(r) && !r.unreadable) r.tick = true;
@@ -11075,6 +11143,8 @@
     h += '<span class="bt-b ' + (r.confidence === "high" ? "hi" : r.confidence === "medium" ? "med" : "low") + '">' + r.confidence + "</span>";
     r.flags.forEach(function (f) { h += '<span class="bt-b ' + (f === "Could not read" || f === "Missing amount" ? "low" : "med") + '">' + escapeHtml(f) + "</span>"; });
     if (r.type === "transfer" && r.own !== "pair" && (!r.bankCard || !r.toAcct)) h += '<span class="bt-b med">' + (r.bankCard || r.toAcct ? "Other leg missing: choose the other account" : "Other leg missing: choose both accounts") + "</span>";
+    if (r.imported) h += '<span class="bt-b low">Already imported</span>';
+    if (cfg.mode === "import" && !r.imported && r.amount > 0 && !btCanAdd(r) && r.type !== "transfer") h += '<span class="bt-b med">' + (r.currency && r.currency !== ((state.settings && state.settings.currency) || "SAR") ? "Not in " + ((state.settings && state.settings.currency) || "SAR") + ": enter the amount" : "Choose an account to add") + "</span>";
     if (r.dup) h += '<span class="bt-b med">Possible duplicate (' + escapeHtml(r.dup) + ")</span>";
     return h;
   }
@@ -11089,7 +11159,7 @@
 
   function btCardHtml(r) {
     var ed = !!bt.editing[r.id], h = '<div class="bt-r bt-card' + (r.unreadable ? " bad" : "") + '" data-id="' + r.id + '">';
-    h += '<div class="bt-main"><input type="checkbox" class="bt-tick" data-f="tick" aria-label="Add this row to the test list"' + (r.tick ? " checked" : "") + (btCanAdd(r) ? "" : " disabled") + ">";
+    h += '<div class="bt-main"><input type="checkbox" class="bt-tick" data-f="tick" aria-label="Tick to add this row"' + (r.tick ? " checked" : "") + (btCanAdd(r) ? "" : " disabled") + ">";
     h += '<div class="bt-mid"><div class="bt-l1"><span class="bt-merch" data-b="merchant"></span><span class="bt-amt num" data-b="amount"></span></div>';
     h += '<div class="bt-l2"><span data-b="date"></span><span class="bt-pill" data-b="pill"></span></div>';
     h += '<div class="bt-l3"><span data-b="cat"></span><span class="bt-dot">·</span><span data-b="acct"></span></div>';
@@ -11143,7 +11213,7 @@
     var h = '<div class="bt-tablewrap"><table class="bt-table"><thead><tr><th></th><th>Date</th><th>Time</th><th>In/Out</th><th>Amount</th><th>Merchant</th><th>Note</th><th>Category</th><th>Account</th><th>Bank</th><th>Status</th><th></th></tr></thead><tbody>';
     rows.forEach(function (r) {
       h += '<tr class="bt-r' + (r.unreadable ? " bad" : "") + '" data-id="' + r.id + '">';
-      h += '<td><input type="checkbox" class="bt-tick" data-f="tick" aria-label="Add this row to the test list"' + (r.tick ? " checked" : "") + (btCanAdd(r) ? "" : " disabled") + "></td>";
+      h += '<td><input type="checkbox" class="bt-tick" data-f="tick" aria-label="Tick to add this row"' + (r.tick ? " checked" : "") + (btCanAdd(r) ? "" : " disabled") + "></td>";
       h += '<td><input type="date" data-f="date" value="' + escapeAttr(r.date) + '"></td>';
       h += '<td><input type="time" data-f="time" value="' + escapeAttr(r.time) + '"></td>';
       h += '<td><select data-f="type">' + btTypeOptions(r.type, true) + "</select></td>";
@@ -11167,7 +11237,7 @@
 
   // Update the live text of one row (summary, badges, amount colour) without rebuilding it, so typing and tabbing are not interrupted.
   function btBind(r) {
-    var el = document.querySelector('#bt-review .bt-r[data-id="' + r.id + '"]'); if (!el) return;
+    var host = $("review"), el = host && host.querySelector('.bt-r[data-id="' + r.id + '"]'); if (!el) return;
     function set(k, v, html) { var n = el.querySelector('[data-b="' + k + '"]'); if (n) { if (html) n.innerHTML = v; else n.textContent = v; } }
     set("merchant", r.merchant || "(no merchant)");
     var a = el.querySelector('[data-b="amount"]'); if (a) { a.textContent = r.amount > 0 ? btAmtText(r) : "No amount"; a.className = "bt-amt num " + (r.type === "income" ? "in" : r.type === "transfer" ? "mv" : "out"); }
@@ -11187,24 +11257,24 @@
 
   function btSummary() {
     var n = bt.rows.length, m = bt.rows.filter(function (r) { return r.tick && btCanAdd(r); }).length, k = bt.rows.filter(function (r) { return r.dup; }).length, j = bt.rows.filter(function (r) { return r.unreadable; }).length;
-    var s = document.getElementById("bt-sum"); if (s) s.textContent = n + " found, " + m + " to add, " + k + " possible duplicates, " + j + " could not be read";
-    var b = document.getElementById("bt-add"); if (b) { b.disabled = !m; b.querySelector("span").textContent = "Add ticked to test list" + (m ? " (" + m + ")" : ""); }
+    var s = $("sum"); if (s) s.textContent = n + " found, " + m + " to add, " + k + " possible duplicates, " + j + " could not be read";
+    var b = $("add"); if (b) { b.disabled = !m; b.querySelector("span").textContent = (cfg.addLabel ? cfg.addLabel(m) : "Add ticked to test list" + (m ? " (" + m + ")" : "")); }
   }
 
   function btRenderReview() {
-    var host = document.getElementById("bt-review"); if (!host) return;
+    var host = $("review"); if (!host) return;
     bt.wide = !!(btMq && btMq.matches);
     var h = "";
     if (!bt.rows.length) {
       h = '<div class="bt-empty">' + (bt.msg ? escapeHtml(bt.msg) : "Paste bank messages above and tap Parse, or load the sample messages.") + "</div>";
       host.innerHTML = h; return;
     }
-    h += '<div class="section-title">Review</div><div class="bt-sum" id="bt-sum" role="status"></div>';
+    h += '<div class="section-title">Review</div><div class="bt-sum" id="' + P + '-sum" role="status"></div>';
     h += '<div class="bt-bar"><button type="button" class="bt-chip" data-act="selall">Select all</button><button type="button" class="bt-chip" data-act="selnone">Select none</button>';
     h += '<select data-bulk="cat" aria-label="Set category for ticked rows">' + btCatOptions("", "Set category…") + "</select>";
     h += '<select data-bulk="acct" aria-label="Set account for ticked rows">' + btAcctOptions("", "Set account…") + "</select></div>";
     h += bt.wide ? btTableHtml(bt.rows) : bt.rows.map(btCardHtml).join("");
-    h += '<div class="bt-actions"><button type="button" class="btn primary" id="bt-add" data-act="add">' + icon("plus") + "<span>Add ticked to test list</span></button>";
+    h += '<div class="bt-actions"><button type="button" class="btn primary" id="' + P + '-add" data-act="add">' + icon("plus") + "<span>" + (cfg.addLabel ? cfg.addLabel(0) : "Add ticked to test list") + "</span></button>";
     h += '<button type="button" class="btn plain" data-act="copy">' + icon("copy") + "<span>Copy parsed result as JSON</span></button></div>";
     host.innerHTML = h;
     btRefresh();
@@ -11212,7 +11282,7 @@
 
   function btSortedList() { return btS().list.slice().sort(function (a, b) { return (b.date + (b.time || "")) < (a.date + (a.time || "")) ? -1 : 1; }); }
   function btRenderTest() {
-    var host = document.getElementById("bt-test"); if (!host) return;
+    var host = $("test"); if (!host) return;
     var list = btSortedList(), st = btS(), h = '<div class="section-title">Test list</div><div class="card bt-testcard">';
     if (!list.length) h += '<div class="bt-empty slim">Nothing in the test list yet. Tick rows above and add them.</div>';
     else {
@@ -11243,28 +11313,26 @@
     h += "</div></div>";
     host.innerHTML = h;
   }
-  function btMsg(s) { bt.msg = s; var m = document.getElementById("bt-msg"); if (m) m.textContent = s; }
+  function btMsg(s) { bt.msg = s; var m = $("msg"); if (m) m.textContent = s; }
 
   function btBuild() {
-    var el = document.getElementById("tab-bulktest"); if (!el) return;
+    var el = R(); if (!el) return;
     var st = btS();
-    el.innerHTML = '<div class="card bt-top"><h2>Bulk Test</h2>' +
-      '<p class="bt-note">' + icon("alert") + '<span>Test area: nothing here is added to your real transactions.</span></p>' +
-      '<textarea id="bt-input" class="bt-input" rows="14" spellcheck="false" aria-label="Paste bank messages" placeholder="Paste many bank SMS messages here, one after another."></textarea>' +
-      '<div class="bt-actions"><select id="bt-bank" aria-label="Bank"><option value="auto">Bank: Auto</option>' + BulkParse.BANKS.filter(function (b) { return b[0] !== "unknown"; }).map(function (b) { return '<option value="' + b[0] + '"' + (st.bank === b[0] ? " selected" : "") + ">" + b[1] + "</option>"; }).join("") + "</select>" +
+    el.innerHTML = '<div class="card bt-top">' + (cfg.head || ('<h2>Bulk Test</h2>' + '<p class="bt-note">' + icon("alert") + '<span>Test area: nothing here is added to your real transactions.</span></p>')) +
+      '<textarea id="' + P + '-input" class="bt-input" rows="14" spellcheck="false" aria-label="Paste bank messages" placeholder="Paste many bank SMS messages here, one after another."></textarea>' +
+      '<div class="bt-actions"><select id="' + P + '-bank" aria-label="Bank"><option value="auto">Bank: Auto</option>' + BulkParse.BANKS.filter(function (b) { return b[0] !== "unknown"; }).map(function (b) { return '<option value="' + b[0] + '"' + (st.bank === b[0] ? " selected" : "") + ">" + b[1] + "</option>"; }).join("") + "</select>" +
       '<button type="button" class="btn primary" data-act="parse">' + icon("search") + "<span>Parse</span></button>" +
       '<button type="button" class="btn plain" data-act="clear-input">' + icon("x") + "<span>Clear</span></button>" +
-      '<button type="button" class="btn plain" data-act="sample">' + icon("clipboard") + "<span>Load sample messages</span></button></div>" +
-      '<div class="field bt-names"><label for="bt-names">My name(s)</label><input type="text" id="bt-names" placeholder="Your name as banks print it (comma separated)" value="' + escapeAttr(st.names) + '"><small>Used at the next Parse to spot moves between your own accounts. Stays on this device.</small></div>' +
-      '<div class="bt-live" id="bt-msg" role="status" aria-live="polite"></div></div>' +
-      '<div id="bt-review"></div><div id="bt-test"></div>';
+      (cfg.noSample ? "" : '<button type="button" class="btn plain" data-act="sample">' + icon("clipboard") + "<span>Load sample messages</span></button>") + "</div>" +
+      '<div class="field bt-names"><label for="' + P + '-names">My name(s)</label><input type="text" id="' + P + '-names" placeholder="Your name as banks print it (comma separated)" value="' + escapeAttr(st.names) + '"><small>Used at the next Parse to spot moves between your own accounts. Stays on this device.</small></div>' +
+      '<div class="bt-live" id="' + P + '-msg" role="status" aria-live="polite"></div></div>' +
+      '<div id="' + P + '-review"></div>' + (cfg.mode === "import" ? "" : '<div id="' + P + '-test"></div>');
     bt.built = true;
     btRenderReview(); btRenderTest();
   }
 
   // Called from renderAll(): builds the page once, and redraws only when the app's categories or accounts changed.
-  function renderBulkTest() {
-    if (!bt || !btStoreReady) return; // not defined yet while the script is still starting up
+  function render() {
     if (!bt.built) { btBuild(); bt.sig = btSig(); return; }
     var sig = btSig(); if (sig !== bt.sig) { bt.sig = sig; btRenderReview(); btRenderTest(); }
   }
@@ -11273,11 +11341,12 @@
   function btParse(text) {
     var st = btS();
     var rows = BulkParse.parseAll(text, { now: new Date(), categories: state.categories, learned: st.learned, bank: st.bank, acctOf: btAcctOfDigits, names: btNames() });
+    if (cfg.mode === "import") rows.forEach(function (r) { r.importKey = btMakeKey(r); if (r.kind === "fee" && !/fee/i.test(btCatName(r.categoryId) + " " + r.categoryId)) r.categoryId = ""; });
     rows.forEach(function (r) { r.bankCard = btResolveAccount(r); r.toAcct = r.type === "transfer" ? btAcctOfDigits(r.beneAcct) : ""; r.tick = !r.unreadable && btCanAdd(r); r.dup = ""; });
     bt.rows = rows; bt.open = {}; bt.editing = {}; bt.confirmClear = false;
     btRecheckDups();
     btMsg(rows.length ? "" : (text.trim() ? "No messages found." : "Nothing to parse yet. Paste some messages first."));
-    if (rows.length) { var inp = document.getElementById("bt-input"); if (inp) inp.value = ""; } // parsed: clear the paste area, keep it when nothing was found so the text isn't lost
+    if (rows.length) { var inp = $("input"); if (inp) inp.value = ""; } // parsed: clear the paste area, keep it when nothing was found so the text isn't lost
     btRenderReview(); btRenderTest();
   }
 
@@ -11324,7 +11393,7 @@
     if (f === "tick") r.tick = !!v && btCanAdd(r);
     else if (f === "date") { if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { r.date = v; r.yearAssumed = false; } }
     else if (f === "time") r.time = v;
-    else if (f === "amount") { var p = BulkParse.parseAmountText(v); r.amount = p ? p.amount : 0; if (p && /[A-Za-z]/.test(v)) r.currency = p.currency; el.value = r.amount ? String(r.amount) : ""; }
+    else if (f === "amount") { var p = BulkParse.parseAmountText(v); r.amount = p ? p.amount : 0; if (p && /[A-Za-z]/.test(v)) r.currency = p.currency; else if (p && cfg.mode === "import") r.currency = (state.settings && state.settings.currency) || "SAR"; el.value = r.amount ? String(r.amount) : ""; }
     else if (f === "type") {
       var was = r.type; r.type = v === "income" || v === "transfer" ? v : "expense";
       if (r.type === "transfer" && was !== "transfer") { r.own = r.own === "pair" ? "pair" : "confirmed"; r.toAcct = r.toAcct || btAcctOfDigits(r.beneAcct); r.categoryId = ""; }
@@ -11362,22 +11431,22 @@
     function ok() { btMsg("Copied " + bt.rows.length + " parsed row" + (bt.rows.length === 1 ? "" : "s") + " as JSON."); }
     function fallback() {
       try { var ta = document.createElement("textarea"); ta.value = json; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0"; document.body.appendChild(ta); ta.select(); var done = document.execCommand("copy"); document.body.removeChild(ta); if (done) { ok(); return; } } catch (e) {}
-      btMsg("Could not copy automatically. The JSON is in the box below."); var inp = document.getElementById("bt-input"); if (inp) inp.value = json;
+      btMsg("Could not copy automatically. The JSON is in the box below."); var inp = $("input"); if (inp) inp.value = json;
     }
     try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json).then(ok, fallback); else fallback(); } catch (e) { fallback(); }
   }
 
   (function btWire() {
-    var el = document.getElementById("tab-bulktest"); if (!el) return;
+    var el = R(); if (!el) return;
     function rowOf(t) { var n = t.closest("[data-id]"); var id = n && n.getAttribute("data-id"); return bt.rows.filter(function (r) { return r.id === id; })[0]; }
     el.addEventListener("click", function (e) {
       var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
       var act = b.getAttribute("data-act");
-      if (act === "parse") btParse(document.getElementById("bt-input").value);
-      else if (act === "clear-input") { var ci = document.getElementById("bt-input"); if (ci) { ci.value = ""; ci.focus(); } btMsg(""); }
-      else if (act === "sample") { document.getElementById("bt-input").value = BulkParse.SAMPLES.join("\n\n"); btParse(document.getElementById("bt-input").value); }
+      if (act === "parse") btParse($("input").value);
+      else if (act === "clear-input") { var ci = $("input"); if (ci) { ci.value = ""; ci.focus(); } btMsg(""); }
+      else if (act === "sample") { $("input").value = BulkParse.SAMPLES.join("\n\n"); btParse($("input").value); }
       else if (act === "selall" || act === "selnone") { bt.rows.forEach(function (r) { r.tick = act === "selall" && btCanAdd(r); }); btRefresh(); }
-      else if (act === "add") btAddTicked();
+      else if (act === "add") { if (cfg.onAdd) cfg.onAdd(api); else btAddTicked(); }
       else if (act === "copy") btCopy();
       else if (act === "edit") { var r1 = rowOf(b); if (r1) { bt.editing[r1.id] = !bt.editing[r1.id]; btRenderReview(); } }
       else if (act === "own-yes") { var r3 = rowOf(b); if (r3) { r3.own = "confirmed"; btRenderReview(); } }
@@ -11391,8 +11460,8 @@
     });
     el.addEventListener("change", function (e) {
       var t = e.target;
-      if (t.id === "bt-names") { btS().names = t.value.trim(); btSave(); return; }
-      if (t.id === "bt-bank") { var st = btS(); st.bank = t.value; btSave(); bt.rows.forEach(function (r) { r.bank = t.value === "auto" ? r.bankGuess : t.value; }); btRefresh(); return; }
+      if (t.id === P + "-names") { btS().names = t.value.trim(); btSave(); return; }
+      if (t.id === P + "-bank") { var st = btS(); st.bank = t.value; btSave(); bt.rows.forEach(function (r) { r.bank = t.value === "auto" ? r.bankGuess : t.value; }); btRefresh(); return; }
       var bulk = t.getAttribute && t.getAttribute("data-bulk");
       if (bulk) { var v = t.value; t.value = ""; if (v !== "") btBulk(bulk, v); return; }
       var f = t.getAttribute && t.getAttribute("data-f"); if (!f) return;
@@ -11400,6 +11469,221 @@
     });
   })();
   if (btMq) { var btMqCb = function () { if (bt.built && bt.wide !== btMq.matches) btRenderReview(); }; if (btMq.addEventListener) btMq.addEventListener("change", btMqCb); else if (btMq.addListener) btMq.addListener(btMqCb); }
+
+    var api = {
+      bt: bt, render: render, root: R,
+      rows: function () { return bt.rows; },
+      picked: function () { return bt.rows.filter(function (r) { return r.tick && btCanAdd(r); }); },
+      msg: btMsg, refresh: btRefresh,
+      recheck: function () { btRecheckDups(); btRenderReview(); },
+      remove: function (rows) { bt.rows = bt.rows.filter(function (r) { return rows.indexOf(r) === -1; }); btRecheckDups(); btRenderReview(); }
+    };
+    return api;
+  }
+  var btTab = null;
+  function renderBulkTest() {
+    if (!btStoreReady) return; // not defined yet while the script is still starting up
+    if (!btTab) { var el = document.getElementById("tab-bulktest"); if (!el) return; btTab = btCreate({ prefix: "bt", mode: "test", root: el }); }
+    btTab.render();
+  }
+
+  /* ---------- Import transactions (beta): the real import ----------
+     Shares the parser and the review component with the Bulk Test tab (btCreate, mode "import"), but its final action writes
+     real transactions: after an in-page confirmation, a Version history snapshot, and ONE normal save() for the whole batch.
+     Every created transaction carries importBatch and importKey; state.importHistory keeps the last 10 batches (metadata only). */
+  var IMPORT_HISTORY_MAX = 10;
+  function impOn() { return !!(state.settings && state.settings.importTransactions); }
+  function impR2(n) { return Math.round(n * 100) / 100; }
+  function impSig(t) { return btHash([t.amount, t.merchant, t.note || "", t.date, t.type, t.categoryId || "", t.bankCard || ""].join("|")).slice(0, 8); }
+  function impHistory() { return Array.isArray(state.importHistory) ? state.importHistory : []; }
+  function impFmtWhen(iso) { try { return new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return iso; } }
+
+  // The transactions a set of reviewed rows would create (same field names as the Add Transaction form and the Transfer form).
+  function impBuildTx(rows, batch) {
+    var txs = [], st = { expenses: 0, income: 0, transfers: 0, fees: 0, totalOut: 0, totalIn: 0, banks: {} };
+    rows.forEach(function (r) {
+      var note = r.note || "";
+      if (r.foreign) { var f = r.foreign.currency + " " + r.foreign.amount.toFixed(2) + (r.foreign.rate ? " @ " + r.foreign.rate : "") + (r.foreign.country ? ", " + r.foreign.country : ""); note = note ? note + " · " + f : f; }
+      var key = btRowKey(r);
+      if (r.type === "transfer") {
+        var tid = uid();
+        txs.push({ id: uid(), amount: r.amount, merchant: "Transfer to " + r.toAcct, note: note, date: r.date, type: "expense", categoryId: null, bankCard: r.bankCard, isTransfer: true, transferId: tid, importBatch: batch, importKey: key });
+        txs.push({ id: uid(), amount: r.amount, merchant: "Transfer from " + r.bankCard, note: note, date: r.date, type: "income", categoryId: null, bankCard: r.toAcct, isTransfer: true, transferId: tid, importBatch: batch, importKey: r.importKey + ":in" });
+        st.transfers++;
+      } else {
+        txs.push({ id: uid(), amount: r.amount, merchant: r.merchant || "Unknown merchant", note: note, date: r.date, type: r.type, categoryId: r.categoryId || null, bankCard: r.bankCard || null, isGoalContribution: false, goalId: null, importBatch: batch, importKey: key });
+        if (r.kind === "fee") { st.fees++; st.totalOut += r.amount; }
+        else if (r.type === "income") { st.income++; st.totalIn += r.amount; }
+        else { st.expenses++; st.totalOut += r.amount; }
+      }
+      st.banks[btBankName(r.bank)] = 1;
+    });
+    st.totalOut = impR2(st.totalOut); st.totalIn = impR2(st.totalIn);
+    return { txs: txs, stats: st };
+  }
+
+  // The one write. Snapshot first, mutate, then a single save().
+  function impCommit(rows) {
+    var snap = histSnap("before-import", state);
+    if (!snap) return { error: "Could not save a safety copy of your data first, so nothing was added." };
+    var batch = "imp-" + Date.now().toString(36) + "-" + uid().replace(/-/g, "").slice(0, 4);
+    var b = impBuildTx(rows, batch);
+    b.txs.forEach(function (t) { state.transactions.push(t); });
+    var s = b.stats;
+    var rec = { id: batch, at: new Date().toISOString(), count: b.txs.length, expenses: s.expenses, income: s.income, transfers: s.transfers, fees: s.fees, totalOut: s.totalOut, totalIn: s.totalIn,
+      bankLabels: Object.keys(s.banks), items: b.txs.map(function (t) { return [t.id, impSig(t)]; }), undone: false };
+    state.importHistory = [rec].concat(impHistory()).slice(0, IMPORT_HISTORY_MAX); // trimming drops history rows only, never transactions
+    assignCategorySlots();
+    save();
+    renderAll();
+    return { batch: batch, count: b.txs.length };
+  }
+
+  function impCounts(rec) {
+    var byId = {}; state.transactions.forEach(function (t) { byId[t.id] = t; });
+    var items = rec.items || [], exist = 0, edited = 0;
+    items.forEach(function (it) { var t = byId[it[0]]; if (t) { exist++; if (impSig(t) !== it[1]) edited++; } });
+    return { exist: exist, edited: edited, total: items.length || rec.count };
+  }
+  function impStatus(rec) { if (rec.undone) return "Undone"; var c = impCounts(rec); return c.exist === c.total ? "Active" : "Partly removed"; }
+  function impLastActive() { var h = impHistory(); for (var i = 0; i < h.length; i++) if (!h[i].undone && impCounts(h[i]).exist > 0) return h[i]; return null; }
+
+  function impUndo(batchId) {
+    var rec = impHistory().filter(function (r) { return r.id === batchId; })[0];
+    if (!rec || rec.undone) return { error: "That import was already undone." };
+    var snap = histSnap("before-import-undo", state);
+    if (!snap) return { error: "Could not save a safety copy of your data first, so nothing was removed." };
+    var before = state.transactions.length;
+    state.transactions = state.transactions.filter(function (t) { return t.importBatch !== batchId; });
+    var removed = before - state.transactions.length;
+    rec.undone = true; rec.undoneAt = new Date().toISOString(); rec.items = [];
+    save({ explicit: true }); // a deliberate removal: the shrink guard lets it through, like a restore
+    renderAll();
+    return { removed: removed };
+  }
+
+  var impEl = null, impUI = null, impPending = null, impView = "", impViewArg = "", impBusy = false, impLastBatch = "";
+  function impById(id) { return document.getElementById(id); }
+  function impPane(html, view, arg) {
+    impView = view || ""; impViewArg = arg || "";
+    var p = impById("imp-pane"); p.innerHTML = html; p.hidden = false; impById("imp-root").hidden = true; p.scrollTop = 0;
+  }
+  function impBack() { impView = ""; impById("imp-pane").hidden = true; impById("imp-root").hidden = false; impHead(); }
+  function impHead() {
+    var a = impById("imp-actions"); if (!a) return;
+    var last = impLastActive(), h = '<button type="button" class="bt-chip" data-imp="history">History</button>';
+    if (last) h += '<button type="button" class="bt-chip" data-imp="undo-last" title="Remove the transactions added by the newest import">Undo last import</button>';
+    a.innerHTML = h;
+  }
+  function impClose() { if (impEl) impEl.classList.remove("open"); impView = ""; }
+
+  function impAddClicked(api) {
+    var rows = api.picked();
+    if (!rows.length) { api.msg("Nothing ticked."); return; }
+    impPending = rows;
+    var b = impBuildTx(rows, "preview"), s = b.stats, all = api.rows();
+    var dups = rows.filter(function (r) { return r.dup; }).length;
+    var noAcct = all.filter(function (r) { return !r.tick && r.amount > 0 && !r.imported && r.type !== "transfer" && !r.bankCard; }).length;
+    var h = '<div class="imp-pp"><h3>Confirm before adding</h3><p class="bt-why" style="margin:0 0 12px">This writes to your real transactions. A copy of your data is saved to Version history first, and you can undo the import afterwards.</p><ul class="imp-sum">';
+    h += "<li><b>" + s.expenses + "</b> expense" + (s.expenses === 1 ? "" : "s") + "</li><li><b>" + s.income + "</b> income</li><li><b>" + s.transfers + "</b> transfer" + (s.transfers === 1 ? "" : "s") + " (2 linked transactions each)</li><li><b>" + s.fees + "</b> fee" + (s.fees === 1 ? "" : "s") + " (separate expenses)</li>";
+    h += "<li>Total out: <b class=\"num\">" + btFmt(s.totalOut) + "</b> · Total in: <b class=\"num\">" + btFmt(s.totalIn) + "</b></li>";
+    h += "<li>Possible duplicates ticked: <b>" + dups + "</b>" + (dups ? " (check them again)" : "") + "</li>";
+    h += "<li>Rows without an account (left out): <b>" + noAcct + "</b></li></ul>";
+    h += '<p style="margin:12px 0"><b>' + b.txs.length + "</b> transaction" + (b.txs.length === 1 ? "" : "s") + " will be created.</p>";
+    h += '<div class="bt-actions"><button type="button" class="btn primary" data-imp="confirm-yes">Add ' + b.txs.length + ' transactions</button><button type="button" class="btn plain" data-imp="back">Back to review</button></div></div>';
+    impPane(h, "confirm");
+  }
+  function impConfirmYes() {
+    if (impBusy || !impPending) return;
+    impBusy = true;
+    var res = impCommit(impPending);
+    impBusy = false;
+    if (res.error) { impPane('<div class="imp-pp"><h3>Nothing was added</h3><p>' + escapeHtml(res.error) + '</p><div class="bt-actions"><button type="button" class="btn plain" data-imp="back">Back to review</button></div></div>', "error"); return; }
+    impLastBatch = res.batch;
+    var done = impPending; impPending = null;
+    if (impUI) { impUI.remove(done); }
+    impPane('<div class="imp-pp"><h3>Added ' + res.count + ' transactions</h3><p class="bt-why">They are in your Transactions list now. Not right? You can undo this import.</p><div class="bt-actions"><button type="button" class="btn danger" data-imp="undo-now">Undo this import</button><button type="button" class="btn primary" data-imp="back">Done</button></div></div>', "success");
+    impHead();
+  }
+
+  function impShowHistory() {
+    var h = '<div class="imp-pp"><div class="imp-ph"><h3>Import history</h3><button type="button" class="bt-chip" data-imp="back">Back</button></div>';
+    var hist = impHistory();
+    if (!hist.length) h += '<div class="bt-empty slim">No imports yet.</div>';
+    hist.forEach(function (rec) {
+      var st = impStatus(rec), c = impCounts(rec);
+      h += '<div class="imp-hrow" data-batch="' + escapeAttr(rec.id) + '"><div class="imp-ht"><b>' + escapeHtml(impFmtWhen(rec.at)) + '</b><span class="bt-b ' + (st === "Active" ? "hi" : st === "Undone" ? "" : "med") + '">' + st + "</span></div>";
+      h += '<div class="bt-ts">' + rec.count + " transactions · " + rec.expenses + " expense" + (rec.expenses === 1 ? "" : "s") + ", " + rec.income + " income, " + rec.transfers + " transfer" + (rec.transfers === 1 ? "" : "s") + ", " + rec.fees + " fee" + (rec.fees === 1 ? "" : "s") + "</div>";
+      h += '<div class="bt-ts">Out ' + btFmt(rec.totalOut) + " · In " + btFmt(rec.totalIn) + (rec.bankLabels && rec.bankLabels.length ? " · " + escapeHtml(rec.bankLabels.join(", ")) : "") + "</div>";
+      if (rec.undone) h += '<div class="bt-why">Undone. Those messages can be imported again.</div>';
+      else h += '<div class="bt-ts">' + c.exist + " of " + c.total + " still in your transactions" + (c.edited ? ", " + c.edited + " edited since" : "") + "</div>";
+      h += '<div class="imp-hbtns">' + (rec.undone ? "" : '<button type="button" class="bt-chip" data-imp="view" data-id="' + escapeAttr(rec.id) + '">View</button>') + (!rec.undone && c.exist ? '<button type="button" class="bt-chip" data-imp="undo-batch" data-id="' + escapeAttr(rec.id) + '">Undo this batch</button>' : "") + "</div></div>";
+    });
+    impPane(h + "</div>", "history");
+  }
+  function impShowView(id) {
+    var rec = impHistory().filter(function (r) { return r.id === id; })[0];
+    var list = state.transactions.filter(function (t) { return t.importBatch === id; }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    var h = '<div class="imp-pp"><div class="imp-ph"><h3>' + (rec ? escapeHtml(impFmtWhen(rec.at)) : "Import") + '</h3><button type="button" class="bt-chip" data-imp="history">Back</button></div>';
+    if (!list.length) h += '<div class="bt-empty slim">None of this import\'s transactions are left.</div>';
+    list.forEach(function (t) {
+      h += '<button type="button" class="imp-tx" data-imp="open-tx" data-id="' + escapeAttr(t.id) + '"' + (t.transferId ? ' data-tid="' + escapeAttr(t.transferId) + '"' : "") + '><span class="bt-tmain"><span class="bt-tt wrap">' + escapeHtml(t.merchant) + '</span><span class="bt-ts">' + escapeHtml(btDate(t.date, "")) + " · " + escapeHtml(t.bankCard || "No account") + (t.note ? " · " + escapeHtml(t.note) : "") + '</span></span><span class="bt-amt num ' + (t.isTransfer ? "mv" : t.type === "income" ? "in" : "out") + '">' + (t.type === "income" ? "+" : "−") + btFmt(t.amount) + "</span></button>";
+    });
+    impPane(h + "</div>", "view", id);
+  }
+  function impShowUndoConfirm(id) {
+    var rec = impHistory().filter(function (r) { return r.id === id; })[0]; if (!rec) return;
+    var c = impCounts(rec), gone = c.total - c.exist, now = state.transactions.filter(function (t) { return t.importBatch === id; }).length;
+    var h = '<div class="imp-pp"><h3>Undo this batch?</h3><p><b>' + c.exist + " of " + c.total + "</b> transactions from this import still exist.</p><ul class=\"imp-sum\">";
+    if (c.edited) h += "<li><b>" + c.edited + "</b> " + (c.edited === 1 ? "was" : "were") + " edited since the import (they will be removed too)</li>";
+    if (gone) h += "<li><b>" + gone + "</b> " + (gone === 1 ? "was" : "were") + " already deleted</li>";
+    h += "<li>Both sides of each transfer are removed together</li></ul>";
+    h += '<p class="bt-why">A copy of your data is saved to Version history first. The same messages can be imported again afterwards.</p>';
+    h += '<div class="bt-actions"><button type="button" class="btn danger" data-imp="undo-yes" data-id="' + escapeAttr(id) + '">Remove ' + now + ' transaction' + (now === 1 ? "" : "s") + '</button><button type="button" class="btn plain" data-imp="history">Cancel</button></div></div>';
+    impPane(h, "undoconfirm", id);
+  }
+  function impUndoRun(id) {
+    var res = impUndo(id);
+    if (impUI) { impUI.recheck(); }
+    if (res.error) { impPane('<div class="imp-pp"><h3>Nothing was removed</h3><p>' + escapeHtml(res.error) + '</p><div class="bt-actions"><button type="button" class="btn plain" data-imp="history">Back to history</button></div></div>', "error"); impHead(); return; }
+    impPane('<div class="imp-pp"><h3>Removed ' + res.removed + ' transaction' + (res.removed === 1 ? "" : "s") + '</h3><p class="bt-why">Undone. These messages can be imported again.</p><div class="bt-actions"><button type="button" class="btn primary" data-imp="history">Back to history</button></div></div>', "undone");
+    impHead();
+  }
+  function impRefreshView() {
+    if (impView === "history") impShowHistory();
+    else if (impView === "view") impShowView(impViewArg);
+  }
+
+  function openImportSheet() {
+    if (!impOn()) return;
+    if (!impEl) {
+      impEl = document.createElement("div"); impEl.id = "imp-overlay"; impEl.className = "imp-overlay"; impEl.setAttribute("role", "dialog"); impEl.setAttribute("aria-modal", "true"); impEl.setAttribute("aria-label", "Import transactions");
+      document.body.appendChild(impEl);
+      impEl.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-imp]"); if (!b) return;
+        var a = b.getAttribute("data-imp"), id = b.getAttribute("data-id");
+        if (a === "close") impClose();
+        else if (a === "back") impBack();
+        else if (a === "history") impShowHistory();
+        else if (a === "view") impShowView(id);
+        else if (a === "confirm-yes") impConfirmYes();
+        else if (a === "undo-last") { var l = impLastActive(); if (l) impShowUndoConfirm(l.id); }
+        else if (a === "undo-batch") impShowUndoConfirm(id);
+        else if (a === "undo-yes") impUndoRun(id);
+        else if (a === "undo-now") impUndoRun(impLastBatch);
+        else if (a === "open-tx") { var tid = b.getAttribute("data-tid"); if (tid) openTransferDetail(tid); else openTransactionForm(id); }
+      });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && impEl.classList.contains("open") && !document.getElementById("modal-overlay").classList.contains("open")) impClose(); }, true); // capture: decided before the modal's own Escape handler closes it
+      new MutationObserver(function () { if (impEl.classList.contains("open") && !document.getElementById("modal-overlay").classList.contains("open")) impRefreshView(); }).observe(document.getElementById("modal-overlay"), { attributes: true, attributeFilter: ["class"] });
+    }
+    impEl.innerHTML = '<div class="imp-card"><div class="imp-head"><h3>Import transactions</h3><button type="button" class="icon-btn ghost" data-imp="close" aria-label="Close" style="width:34px;height:34px">' + icon("x") + '</button></div><div class="imp-actions" id="imp-actions"></div><div class="imp-body bt-scope" id="imp-root"></div><div class="imp-body" id="imp-pane" hidden></div></div>';
+    impPending = null; impView = ""; impLastBatch = "";
+    impUI = btCreate({ prefix: "imp", mode: "import", root: impById("imp-root"), noSample: true, addLabel: function (m) { return "Add " + m + " to transactions"; }, onAdd: impAddClicked,
+      head: '<p class="bt-note">' + icon("alert") + "<span>Review the parsed messages first. Nothing is added until you confirm, and every import can be undone from History.</span></p>" });
+    impUI.render(); impHead();
+    impEl.classList.add("open");
+    var ta = impById("imp-input"); if (ta) ta.focus();
+  }
 
   cursorSync();
   initCloud();
