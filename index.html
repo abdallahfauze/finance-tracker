@@ -1836,6 +1836,9 @@
     :is(#tab-bulktest, #imp-overlay) .bt-bar select { flex: 0 1 220px; }
   }
 
+  :is(#tab-bulktest, #imp-overlay) .bt-paste { min-height: 52px; font-size: 15px; }
+  @media (max-width: 759px) { :is(#tab-bulktest, #imp-overlay) .bt-top .bt-actions select { flex: 1 1 100%; } }
+  :is(#tab-bulktest, #imp-overlay) .imp-raw { max-height: 55vh; overflow: auto; user-select: text; -webkit-user-select: text; margin-bottom: 12px; }
   /* ---------- Import transactions sheet (beta) ---------- */
   .imp-overlay { position: fixed; inset: 0; z-index: 48; display: none; flex-direction: column; background: var(--page); }
   .imp-overlay.open { display: flex; }
@@ -7160,7 +7163,7 @@
 
     html += '<div class="card"><h2>Labs (beta)</h2>';
     html += '<div class="toggle-row"><span id="imp-beta-lbl">Import transactions from bank messages (beta)</span><label class="switch"><input type="checkbox" id="imp-beta" aria-labelledby="imp-beta-lbl" ' + (state.settings.importTransactions ? "checked" : "") + ' /><span class="track"></span><span class="thumb"></span></label></div>';
-    html += '<p class="footnote" style="margin-top:0">Adds an Import transactions button at the top of the Transactions page. Paste bank messages, review them, then add them. A copy of your data goes into Version history first, and every import can be undone.</p>';
+    html += '<p class="footnote" style="margin-top:0">Adds an Import transactions button at the top of the Transactions page. Paste bank messages, review them, then add them. A copy of your data goes into Version history first, and every import can be undone. The pasted text is kept with each import (in History) until you delete it.</p>';
     html += '</div>';
 
     html += '<div class="card"><h2>Version history</h2>';
@@ -11036,7 +11039,7 @@
   var BT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   function btLoad() {
-    var d = { v: 1, list: [], learned: {}, accounts: {}, last: null, bank: "auto", names: "" };
+    var d = { v: 1, list: [], learned: {}, accounts: {}, last: null, bank: "auto", names: "", draft: "" };
     try {
       var o = JSON.parse(localStorage.getItem(BT_KEY));
       if (o && typeof o === "object") {
@@ -11046,6 +11049,7 @@
         if (o.last && Array.isArray(o.last.ids)) d.last = o.last;
         if (typeof o.bank === "string") d.bank = o.bank;
         if (typeof o.names === "string") d.names = o.names;
+        if (typeof o.draft === "string") d.draft = o.draft;
       }
     } catch (e) {}
     return d;
@@ -11321,6 +11325,7 @@
     el.innerHTML = '<div class="card bt-top">' + (cfg.head || ('<h2>Bulk Test</h2>' + '<p class="bt-note">' + icon("alert") + '<span>Test area: nothing here is added to your real transactions.</span></p>')) +
       '<textarea id="' + P + '-input" class="bt-input" rows="14" spellcheck="false" aria-label="Paste bank messages" placeholder="Paste many bank SMS messages here, one after another."></textarea>' +
       '<div class="bt-actions"><select id="' + P + '-bank" aria-label="Bank"><option value="auto">Bank: Auto</option>' + BulkParse.BANKS.filter(function (b) { return b[0] !== "unknown"; }).map(function (b) { return '<option value="' + b[0] + '"' + (st.bank === b[0] ? " selected" : "") + ">" + b[1] + "</option>"; }).join("") + "</select>" +
+      '<button type="button" class="btn primary bt-paste" data-act="paste">' + icon("clipboard") + "<span>Paste</span></button>" +
       '<button type="button" class="btn primary" data-act="parse">' + icon("search") + "<span>Parse</span></button>" +
       '<button type="button" class="btn plain" data-act="clear-input">' + icon("x") + "<span>Clear</span></button>" +
       (cfg.noSample ? "" : '<button type="button" class="btn plain" data-act="sample">' + icon("clipboard") + "<span>Load sample messages</span></button>") + "</div>" +
@@ -11328,6 +11333,7 @@
       '<div class="bt-live" id="' + P + '-msg" role="status" aria-live="polite"></div></div>' +
       '<div id="' + P + '-review"></div>' + (cfg.mode === "import" ? "" : '<div id="' + P + '-test"></div>');
     bt.built = true;
+    var ta0 = $("input"); if (ta0) ta0.value = draftGet(); // an unparsed draft survives closing the sheet and an app switch
     btRenderReview(); btRenderTest();
   }
 
@@ -11346,7 +11352,8 @@
     bt.rows = rows; bt.open = {}; bt.editing = {}; bt.confirmClear = false;
     btRecheckDups();
     btMsg(rows.length ? "" : (text.trim() ? "No messages found." : "Nothing to parse yet. Paste some messages first."));
-    if (rows.length) { var inp = $("input"); if (inp) inp.value = ""; } // parsed: clear the paste area, keep it when nothing was found so the text isn't lost
+    rows.forEach(function (r) { r.parseText = text; });
+    if (rows.length) { var inp = $("input"); if (inp) inp.value = ""; draftSet(""); } // parsed: clear the paste area, keep it when nothing was found so the text isn't lost
     btRenderReview(); btRenderTest();
   }
 
@@ -11426,6 +11433,37 @@
         bank: r.bank, method: r.method, cardDigits: r.cardDigits, accountDigits: r.accountDigits, balance: r.balance ? r.balance.amount : null, confidence: r.confidence, flags: r.flags.concat(r.dup ? ["Possible duplicate"] : []), tick: !!r.tick, raw: r.raw };
     }), null, 2);
   }
+  // ----- quick paste: append clipboard text to the paste area (one blank line between messages), never auto-parse -----
+  function draftGet() { try { return cfg.draftKey ? (localStorage.getItem(cfg.draftKey) || "") : (btS().draft || ""); } catch (e) { return ""; } }
+  function draftSet(v) { try { if (cfg.draftKey) { if (v) localStorage.setItem(cfg.draftKey, v); else localStorage.removeItem(cfg.draftKey); } else { btS().draft = v; btSave(); } } catch (e) {} }
+  // Returns { empty: true } or { added, total } (message counts from the same splitter the parser uses).
+  function btAppend(text) {
+    var ta = $("input"); if (!ta) return null;
+    text = String(text == null ? "" : text).replace(/\r\n?/g, "\n").replace(/^(?:[ \t]*\n)+/, "").replace(/\s+$/, "");
+    if (!text.trim()) return { empty: true };
+    var cur = ta.value.replace(/\r\n?/g, "\n").replace(/\s+$/, "");
+    var v = (cur ? cur + "\n\n" + text : text).replace(/\n[ \t]*(?:\n[ \t]*){2,}/g, "\n\n"); // never more than one blank line
+    ta.value = v;
+    try { ta.setSelectionRange(v.length, v.length); } catch (e) {}
+    ta.scrollTop = ta.scrollHeight;
+    draftSet(v);
+    return { added: BulkParse.split(text).length, total: BulkParse.split(v).length };
+  }
+  function btPasteBlocked() {
+    var ta = $("input"); if (ta) { ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }
+    btMsg("Clipboard access was blocked. Long-press in the box and choose Paste");
+  }
+  function btPaste() {
+    if (!navigator.clipboard || !navigator.clipboard.readText) { btPasteBlocked(); return; }
+    var p; try { p = navigator.clipboard.readText(); } catch (e) { btPasteBlocked(); return; } // read inside the tap, as browsers require
+    p.then(function (text) {
+      var res = btAppend(text);
+      if (!res) return;
+      if (res.empty) { btMsg("Clipboard is empty"); return; }
+      btMsg("Pasted " + res.added + " message" + (res.added === 1 ? "" : "s") + " (" + res.total + " in the box)");
+    }, btPasteBlocked);
+  }
+
   function btCopy() {
     var json = btJson(); bt.lastJson = json;
     function ok() { btMsg("Copied " + bt.rows.length + " parsed row" + (bt.rows.length === 1 ? "" : "s") + " as JSON."); }
@@ -11443,7 +11481,8 @@
       var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
       var act = b.getAttribute("data-act");
       if (act === "parse") btParse($("input").value);
-      else if (act === "clear-input") { var ci = $("input"); if (ci) { ci.value = ""; ci.focus(); } btMsg(""); }
+      else if (act === "clear-input") { var ci = $("input"); if (ci) { ci.value = ""; ci.focus(); } draftSet(""); btMsg(""); }
+      else if (act === "paste") btPaste();
       else if (act === "sample") { $("input").value = BulkParse.SAMPLES.join("\n\n"); btParse($("input").value); }
       else if (act === "selall" || act === "selnone") { bt.rows.forEach(function (r) { r.tick = act === "selall" && btCanAdd(r); }); btRefresh(); }
       else if (act === "add") { if (cfg.onAdd) cfg.onAdd(api); else btAddTicked(); }
@@ -11458,6 +11497,7 @@
       else if (act === "clear-no") { bt.confirmClear = false; btRenderTest(); }
       else if (act === "clear-yes") { var s2 = btS(); s2.list = []; s2.last = null; bt.confirmClear = false; btSave(); btRecheckDups(); btMsg("Test list cleared."); btRenderReview(); btRenderTest(); }
     });
+    el.addEventListener("input", function (e) { if (e.target.id === P + "-input") draftSet(e.target.value); });
     el.addEventListener("change", function (e) {
       var t = e.target;
       if (t.id === P + "-names") { btS().names = t.value.trim(); btSave(); return; }
@@ -11474,7 +11514,7 @@
       bt: bt, render: render, root: R,
       rows: function () { return bt.rows; },
       picked: function () { return bt.rows.filter(function (r) { return r.tick && btCanAdd(r); }); },
-      msg: btMsg, refresh: btRefresh,
+      msg: btMsg, refresh: btRefresh, append: btAppend,
       recheck: function () { btRecheckDups(); btRenderReview(); },
       remove: function (rows) { bt.rows = bt.rows.filter(function (r) { return rows.indexOf(r) === -1; }); btRecheckDups(); btRenderReview(); }
     };
@@ -11491,7 +11531,13 @@
      Shares the parser and the review component with the Bulk Test tab (btCreate, mode "import"), but its final action writes
      real transactions: after an in-page confirmation, a Version history snapshot, and ONE normal save() for the whole batch.
      Every created transaction carries importBatch and importKey; state.importHistory keeps the last 10 batches (metadata only). */
-  var IMPORT_HISTORY_MAX = 10;
+  var IMPORT_HISTORY_MAX = 10, IMPORT_RAW_MAX = 60000, IMPORT_RAW_TOTAL = 200000; // pasted text kept per batch / across the whole history
+  // Keeps the document small: when the saved texts add up to more than the cap, the OLDEST batches lose their text first (their metadata stays).
+  function impCapRaw() {
+    var h = impHistory(), total = 0, i;
+    h.forEach(function (r) { total += (r.rawText || "").length; });
+    for (i = h.length - 1; i > 0 && total > IMPORT_RAW_TOTAL; i--) if (h[i].rawText) { total -= h[i].rawText.length; h[i].rawText = ""; h[i].rawDropped = true; }
+  }
   function impOn() { return !!(state.settings && state.settings.importTransactions); }
   function impR2(n) { return Math.round(n * 100) / 100; }
   function impSig(t) { return btHash([t.amount, t.merchant, t.note || "", t.date, t.type, t.categoryId || "", t.bankCard || ""].join("|")).slice(0, 8); }
@@ -11529,10 +11575,15 @@
     var batch = "imp-" + Date.now().toString(36) + "-" + uid().replace(/-/g, "").slice(0, 4);
     var b = impBuildTx(rows, batch);
     b.txs.forEach(function (t) { state.transactions.push(t); });
+    var texts = []; rows.forEach(function (r) { if (r.parseText && texts.indexOf(r.parseText) === -1) texts.push(r.parseText); });
+    var raw = texts.join("\n\n"), rawTruncated = raw.length > IMPORT_RAW_MAX;
+    if (rawTruncated) raw = raw.slice(0, IMPORT_RAW_MAX);
     var s = b.stats;
     var rec = { id: batch, at: new Date().toISOString(), count: b.txs.length, expenses: s.expenses, income: s.income, transfers: s.transfers, fees: s.fees, totalOut: s.totalOut, totalIn: s.totalIn,
-      bankLabels: Object.keys(s.banks), items: b.txs.map(function (t) { return [t.id, impSig(t)]; }), undone: false };
+      bankLabels: Object.keys(s.banks), items: b.txs.map(function (t) { return [t.id, impSig(t)]; }), undone: false, rawText: raw };
+    if (rawTruncated) rec.rawTruncated = true;
     state.importHistory = [rec].concat(impHistory()).slice(0, IMPORT_HISTORY_MAX); // trimming drops history rows only, never transactions
+    impCapRaw();
     assignCategorySlots();
     save();
     renderAll();
@@ -11584,7 +11635,7 @@
     var b = impBuildTx(rows, "preview"), s = b.stats, all = api.rows();
     var dups = rows.filter(function (r) { return r.dup; }).length;
     var noAcct = all.filter(function (r) { return !r.tick && r.amount > 0 && !r.imported && r.type !== "transfer" && !r.bankCard; }).length;
-    var h = '<div class="imp-pp"><h3>Confirm before adding</h3><p class="bt-why" style="margin:0 0 12px">This writes to your real transactions. A copy of your data is saved to Version history first, and you can undo the import afterwards.</p><ul class="imp-sum">';
+    var h = '<div class="imp-pp"><h3>Confirm before adding</h3><p class="bt-why" style="margin:0 0 12px">This writes to your real transactions. A copy of your data is saved to Version history first, and you can undo the import afterwards. The pasted text is kept with this batch in History so you can recall it.</p><ul class="imp-sum">';
     h += "<li><b>" + s.expenses + "</b> expense" + (s.expenses === 1 ? "" : "s") + "</li><li><b>" + s.income + "</b> income</li><li><b>" + s.transfers + "</b> transfer" + (s.transfers === 1 ? "" : "s") + " (2 linked transactions each)</li><li><b>" + s.fees + "</b> fee" + (s.fees === 1 ? "" : "s") + " (separate expenses)</li>";
     h += "<li>Total out: <b class=\"num\">" + btFmt(s.totalOut) + "</b> · Total in: <b class=\"num\">" + btFmt(s.totalIn) + "</b></li>";
     h += "<li>Possible duplicates ticked: <b>" + dups + "</b>" + (dups ? " (check them again)" : "") + "</li>";
@@ -11608,7 +11659,8 @@
 
   function impShowHistory() {
     var h = '<div class="imp-pp"><div class="imp-ph"><h3>Import history</h3><button type="button" class="bt-chip" data-imp="back">Back</button></div>';
-    var hist = impHistory();
+    var hist = impHistory(), anyText = hist.some(function (r) { return r.rawText; });
+    h += "<p class=\"bt-why\" style=\"margin:0 0 12px\">Original messages are saved with your data so you can recall them. Delete a batch's text with 'Delete text'." + (anyText ? ' <button type="button" class="bt-link" data-imp="del-all">Delete all saved texts</button>' : "") + "</p>";
     if (!hist.length) h += '<div class="bt-empty slim">No imports yet.</div>';
     hist.forEach(function (rec) {
       var st = impStatus(rec), c = impCounts(rec);
@@ -11617,9 +11669,56 @@
       h += '<div class="bt-ts">Out ' + btFmt(rec.totalOut) + " · In " + btFmt(rec.totalIn) + (rec.bankLabels && rec.bankLabels.length ? " · " + escapeHtml(rec.bankLabels.join(", ")) : "") + "</div>";
       if (rec.undone) h += '<div class="bt-why">Undone. Those messages can be imported again.</div>';
       else h += '<div class="bt-ts">' + c.exist + " of " + c.total + " still in your transactions" + (c.edited ? ", " + c.edited + " edited since" : "") + "</div>";
-      h += '<div class="imp-hbtns">' + (rec.undone ? "" : '<button type="button" class="bt-chip" data-imp="view" data-id="' + escapeAttr(rec.id) + '">View</button>') + (!rec.undone && c.exist ? '<button type="button" class="bt-chip" data-imp="undo-batch" data-id="' + escapeAttr(rec.id) + '">Undo this batch</button>' : "") + "</div></div>";
+      var bid = escapeAttr(rec.id);
+      h += '<div class="imp-hbtns">' + (rec.undone ? "" : '<button type="button" class="bt-chip" data-imp="view" data-id="' + bid + '">View</button>') + (!rec.undone && c.exist ? '<button type="button" class="bt-chip" data-imp="undo-batch" data-id="' + bid + '">Undo this batch</button>' : "");
+      if (rec.rawText) h += '<button type="button" class="bt-chip" data-imp="show-text" data-id="' + bid + '">View original text</button><button type="button" class="bt-chip" data-imp="load-text" data-id="' + bid + '">Load into paste box</button><button type="button" class="bt-chip" data-imp="del-text" data-id="' + bid + '">Delete text</button>';
+      h += "</div>";
+      if (!rec.rawText) h += '<div class="bt-ts">' + (rec.rawDropped ? "Original text removed to keep your data small." : rec.rawDeleted ? "Original text deleted." : "Original text not saved.") + "</div>";
+      else if (rec.rawTruncated) h += '<div class="bt-ts">Original text was cut at ' + IMPORT_RAW_MAX.toLocaleString("en-US") + " characters.</div>";
+      h += "</div>";
     });
     impPane(h + "</div>", "history");
+  }
+  function impRec(id) { return impHistory().filter(function (r) { return r.id === id; })[0]; }
+  function impShowText(id, note) {
+    var rec = impRec(id); if (!rec || !rec.rawText) { impShowHistory(); return; }
+    var n = BulkParse.split(rec.rawText).length;
+    var h = '<div class="imp-pp"><div class="imp-ph"><h3>Original text</h3><button type="button" class="bt-chip" data-imp="history">Back</button></div>';
+    h += '<p class="bt-why" style="margin:0 0 8px">' + escapeHtml(impFmtWhen(rec.at)) + " · " + n + " message" + (n === 1 ? "" : "s") + (rec.undone ? " · Undone" : "") + "</p>";
+    h += '<pre class="bt-pre imp-raw" id="imp-rawpre" tabindex="0">' + escapeHtml(rec.rawText) + "</pre>";
+    h += '<div class="bt-actions"><button type="button" class="btn plain" data-imp="copy-text" data-id="' + escapeAttr(id) + '">' + icon("copy") + "<span>Copy</span></button><button type=\"button\" class=\"btn primary\" data-imp=\"load-text\" data-id=\"" + escapeAttr(id) + "\">Load into paste box</button></div>";
+    h += '<div class="bt-live" id="imp-textnote" role="status" aria-live="polite">' + escapeHtml(note || "") + "</div></div>";
+    impPane(h, "text", id);
+  }
+  function impCopyText(id) {
+    var rec = impRec(id); if (!rec || !rec.rawText) return;
+    function done(okc) { var n = impById("imp-textnote"); if (n) n.textContent = okc ? "Copied." : "Could not copy automatically. Select the text and copy it."; }
+    function fallback() { try { var ta = document.createElement("textarea"); ta.value = rec.rawText; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0"; document.body.appendChild(ta); ta.select(); var okc = document.execCommand("copy"); document.body.removeChild(ta); done(okc); } catch (e) { done(false); } }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(rec.rawText).then(function () { done(true); }, fallback); else fallback(); } catch (e) { fallback(); }
+  }
+  function impLoadText(id) {
+    var rec = impRec(id); if (!rec || !rec.rawText || !impUI) return;
+    impBack();
+    var res = impUI.append(rec.rawText);
+    if (res && !res.empty) impUI.msg("Loaded " + res.added + " message" + (res.added === 1 ? "" : "s") + " from the history (" + res.total + " in the box). Tap Parse to review them.");
+  }
+  function impShowDeleteText(id) {
+    var rec = impRec(id); if (!rec) return;
+    var h = '<div class="imp-pp"><h3>Delete the saved text?</h3><p>The original messages of this batch (' + escapeHtml(impFmtWhen(rec.at)) + ') will be removed from your data. The transactions and the history row stay. This cannot be undone.</p>';
+    h += '<div class="bt-actions"><button type="button" class="btn danger" data-imp="del-text-yes" data-id="' + escapeAttr(id) + '">Delete text</button><button type="button" class="btn plain" data-imp="history">Cancel</button></div></div>';
+    impPane(h, "deltext", id);
+  }
+  function impShowDeleteAll() {
+    var n = impHistory().filter(function (r) { return r.rawText; }).length;
+    var h = '<div class="imp-pp"><h3>Delete all saved texts?</h3><p>The original messages of ' + n + " batch" + (n === 1 ? "" : "es") + ' will be removed from your data. The transactions and the history rows stay. This cannot be undone.</p>';
+    h += '<div class="bt-actions"><button type="button" class="btn danger" data-imp="del-all-yes">Delete all texts</button><button type="button" class="btn plain" data-imp="history">Cancel</button></div></div>';
+    impPane(h, "delall");
+  }
+  function impDeleteTexts(id) { // one normal save(); only rawText goes, never metadata or transactions
+    var any = false;
+    impHistory().forEach(function (r) { if ((!id || r.id === id) && r.rawText) { r.rawText = ""; r.rawDeleted = true; delete r.rawTruncated; any = true; } });
+    if (any) save();
+    impShowHistory();
   }
   function impShowView(id) {
     var rec = impHistory().filter(function (r) { return r.id === id; })[0];
@@ -11667,6 +11766,13 @@
         else if (a === "history") impShowHistory();
         else if (a === "view") impShowView(id);
         else if (a === "confirm-yes") impConfirmYes();
+        else if (a === "show-text") impShowText(id);
+        else if (a === "copy-text") impCopyText(id);
+        else if (a === "load-text") impLoadText(id);
+        else if (a === "del-text") impShowDeleteText(id);
+        else if (a === "del-text-yes") impDeleteTexts(id);
+        else if (a === "del-all") impShowDeleteAll();
+        else if (a === "del-all-yes") impDeleteTexts("");
         else if (a === "undo-last") { var l = impLastActive(); if (l) impShowUndoConfirm(l.id); }
         else if (a === "undo-batch") impShowUndoConfirm(id);
         else if (a === "undo-yes") impUndoRun(id);
@@ -11674,11 +11780,15 @@
         else if (a === "open-tx") { var tid = b.getAttribute("data-tid"); if (tid) openTransferDetail(tid); else openTransactionForm(id); }
       });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && impEl.classList.contains("open") && !document.getElementById("modal-overlay").classList.contains("open")) impClose(); }, true); // capture: decided before the modal's own Escape handler closes it
+      document.addEventListener("visibilitychange", function () { // back from Messages: keep Paste ready, never steal focus or open the keyboard
+        if (document.visibilityState !== "visible" || !impEl.classList.contains("open") || !impUI || impById("imp-root").hidden) return;
+        if (!impUI.bt.msg) impUI.msg("Back from Messages? Tap Paste to add what you copied.");
+      });
       new MutationObserver(function () { if (impEl.classList.contains("open") && !document.getElementById("modal-overlay").classList.contains("open")) impRefreshView(); }).observe(document.getElementById("modal-overlay"), { attributes: true, attributeFilter: ["class"] });
     }
     impEl.innerHTML = '<div class="imp-card"><div class="imp-head"><h3>Import transactions</h3><button type="button" class="icon-btn ghost" data-imp="close" aria-label="Close" style="width:34px;height:34px">' + icon("x") + '</button></div><div class="imp-actions" id="imp-actions"></div><div class="imp-body bt-scope" id="imp-root"></div><div class="imp-body" id="imp-pane" hidden></div></div>';
     impPending = null; impView = ""; impLastBatch = "";
-    impUI = btCreate({ prefix: "imp", mode: "import", root: impById("imp-root"), noSample: true, addLabel: function (m) { return "Add " + m + " to transactions"; }, onAdd: impAddClicked,
+    impUI = btCreate({ prefix: "imp", mode: "import", root: impById("imp-root"), noSample: true, draftKey: "ledger.importDraft.v1", addLabel: function (m) { return "Add " + m + " to transactions"; }, onAdd: impAddClicked,
       head: '<p class="bt-note">' + icon("alert") + "<span>Review the parsed messages first. Nothing is added until you confirm, and every import can be undone from History.</span></p>" });
     impUI.render(); impHead();
     impEl.classList.add("open");
