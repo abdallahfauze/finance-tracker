@@ -2341,6 +2341,7 @@
      state.nav = { order: [page ids], hidden: [page ids] } is saved per user in
      the synced state, so it follows the account and rides along in Backup. */
   var NAV_ORDER = ["dashboard", "transactions", "recurring", "loans", "cards", "categories", "goals", "transfer", "forecast"]; // the Money space; To-Do and Grocery live in Lists
+  var BULK_TEST_TAB = false; // Bulk Test dial tab hidden (user request); the shared review component stays for the Import sheet
   var NAV_ICONS = { dashboard: "pie", transactions: "list", recurring: "refresh", loans: "trend-down", cards: "card", categories: "tag", goals: "target", todo: "todo", grocery: "grocery", transfer: "swap", forecast: "grid", "pr-overview": "building", "pr-inst": "cal", "pr-tenancy": "key", "pr-costs": "receipt", "pr-cash": "chart", "pr-docs": "file", "pr-rem": "bell", bulktest: "clipboard" };
   var LISTS_ORDER = ["todo", "grocery"]; // fixed order for now
   var PROPS_ORDER = ["pr-overview", "pr-inst", "pr-tenancy", "pr-costs", "pr-cash", "pr-docs", "pr-rem"]; // the Properties space: fixed dial, one page per area
@@ -3712,7 +3713,7 @@
     var nav = state.nav, pages = [];
     var fixed = fixedOrder(currentSpace);
     (fixed || nav.order).forEach(function (k) { if (fixed || !navIsHidden(k) || tempTabs.indexOf(k) !== -1) pages.push([k, NAV_ICONS[k]]); });
-    if (!fixed) pages.push(["bulktest", NAV_ICONS.bulktest]); // the test area always sits last on the Money dial; it is not part of state.nav
+    if (!fixed && BULK_TEST_TAB) pages.push(["bulktest", NAV_ICONS.bulktest]); // the test area sits last on the Money dial when enabled; hidden now that Import transactions exists (set BULK_TEST_TAB = true to bring it back)
     DIAL_PAGES = pages; DIAL_N = pages.length; dialItems = []; trackEl.innerHTML = "";
     pages.forEach(function (p) {
       var b = document.createElement("button");
