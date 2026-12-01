@@ -1269,6 +1269,52 @@
   .gro-cmp:active { box-shadow: var(--soft-inset), var(--soft-ring-flat); }
   .gro-cmp svg { width: 22px; height: 22px; }
   .gro-seg { grid-template-columns: repeat(2, 1fr); }
+  .gro-hact { display: flex; align-items: center; gap: 10px; flex: none; }
+  .gro-hchip { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: none; border-radius: 99px; cursor: pointer; background: var(--page); color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 800; box-shadow: var(--soft-raise-sm), var(--soft-ring-flat); }
+  .gro-hchip:active { box-shadow: var(--soft-inset), var(--soft-ring-flat); }
+  .gro-hchip svg { width: 17px; height: 17px; }
+  .gro-hchip b { font-size: 11px; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .gro-hchip b:empty { display: none; }
+  .gro-cc.st { max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+  .gro-by { display: flex; align-items: center; gap: 8px; margin: 0 4px 12px; flex-wrap: wrap; }
+  .gro-by .gro-lbl { margin-right: 2px; }
+  .gro-gh .gsub { font-size: 12px; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gro-gh .gt { overflow-wrap: anywhere; }
+  .gro-sub { border-top: 1px solid var(--soft-groove); }
+  .gro-sub > .gro-gh { padding: 9px 16px 9px 26px; }
+  .gro-sub > .gro-gh .gt { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .gro-sub > .gro-gh .dotc { width: 7px; height: 7px; }
+  .gro-sub.shut .gro-gbody { display: none; }
+  .gro-sub .gro-itw { border-top: 1px solid var(--soft-groove); }
+  .gro-sh .gt { font-size: 14.5px; }
+  .gro-trst { display: block; margin-top: 4px; }
+  .gro-stpick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .gro-chip.st { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+  .gro-chip.st i, .gro-dotbtn i, .gro-sw i { width: 9px; height: 9px; border-radius: 50%; display: block; flex: none; }
+  .gro-chip.st span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+  .gro-chip.plus { color: var(--accent); }
+  .gro-newst { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+  :root[data-skin="soft"] .gro-newst input, :root[data-skin="soft"] .gro-stname, :root[data-skin="soft"] .gro-stadd input { border: none; box-shadow: var(--soft-inset); background: var(--page); border-radius: 99px; padding: 8px 14px; font-size: 13px; font-weight: 700; color: var(--ink); font-family: inherit; min-width: 0; }
+  .gro-newst input { width: 140px; }
+  .gro-err { color: var(--critical); font-size: 12px; font-weight: 700; margin: 4px 4px 0; flex-basis: 100%; }
+  .gro-stlist { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+  .gro-strow-main { display: flex; align-items: center; gap: 6px; }
+  .gro-stname { flex: 1; min-width: 0; width: 100%; }
+  .gro-dotbtn { flex: none; width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--page); box-shadow: var(--soft-raise-sm); cursor: pointer; display: grid; place-items: center; padding: 0; }
+  .gro-dotbtn[aria-expanded="true"] { box-shadow: var(--soft-inset); }
+  .gro-dotbtn i { width: 14px; height: 14px; }
+  .gro-stcnt { flex: none; font-size: 11px; font-weight: 800; color: var(--ink-muted); min-width: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+  .gro-x:disabled { opacity: .35; cursor: default; }
+  .gro-x.del { color: var(--critical); }
+  .gro-pal { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 4px 2px 40px; }
+  .gro-sw { width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--page); box-shadow: var(--soft-raise-sm); cursor: pointer; display: grid; place-items: center; padding: 0; }
+  .gro-sw[aria-pressed="true"] { box-shadow: var(--soft-inset), 0 0 0 1.5px var(--accent); }
+  .gro-sw i { width: 14px; height: 14px; }
+  .gro-stadd { display: flex; gap: 8px; align-items: center; }
+  .gro-stadd input { flex: 1; min-width: 0; }
+  .gro-stadd .btn { width: auto; padding: 10px 20px; }
+  .gro-stconf p { font-size: 14.5px; color: var(--ink-2); margin: 0 0 18px; overflow-wrap: anywhere; }
+  .gro-opt-st { display: grid; gap: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); }
   .gro-sugg { margin-top: 10px; background: var(--page); border-radius: 22px; box-shadow: var(--soft-raise-sm); padding: 6px; max-height: 330px; overflow-y: auto; }
   .gro-sugg[hidden], .gro-draft[hidden], #gro-quick[hidden] { display: none; }
   .gro-sg { width: 100%; display: flex; align-items: center; gap: 8px; border: none; background: none; text-align: left; padding: 9px 10px; border-radius: 16px; cursor: pointer; font-family: inherit; color: var(--ink); min-height: 44px; }
@@ -2009,6 +2055,9 @@
   <symbol id="i-grocery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M3 10h18l-1.8 9a2 2 0 0 1-2 1.6H6.8a2 2 0 0 1-2-1.6z"/><path d="M8 10l3-6M16 10l-3-6"/>
   </symbol>
+  <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 9.5 5.6 4h12.8L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.6V20h13v-7.4"/><path d="M10 20v-4.5h4V20"/>
+  </symbol>
   <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/>
   </symbol>
@@ -2311,7 +2360,7 @@
 
   /* state.ui = { homeSeen, space }: homeSeen is false until the person has picked a space on the
      Home screen (so it shows once on a first launch); space is the one the app last used. */
-  function defaultUi() { return { homeSeen: false, space: "money", guide: normalizeGuide(null), prop: normalizePropUi(null) }; }
+  function defaultUi() { return { homeSeen: false, space: "money", guide: normalizeGuide(null), prop: normalizePropUi(null), groBy: "" }; }
   /* guide = the first-run "How to use" flag (once per person, synced): step 0 = never shown, 1-7 = where they got to. */
   function normalizeGuide(raw) {
     raw = raw && typeof raw === "object" ? raw : {};
@@ -2320,7 +2369,7 @@
   }
   function normalizeUi(raw) {
     raw = raw && typeof raw === "object" ? raw : {};
-    return { homeSeen: !!raw.homeSeen, space: raw.space === "lists" || raw.space === "properties" ? raw.space : "money", guide: normalizeGuide(raw.guide), prop: normalizePropUi(raw.prop) };
+    return { homeSeen: !!raw.homeSeen, space: raw.space === "lists" || raw.space === "properties" ? raw.space : "money", guide: normalizeGuide(raw.guide), prop: normalizePropUi(raw.prop), groBy: raw.groBy === "store" || raw.groBy === "aisle" ? raw.groBy : "" };
   }
 
   function defaultState() {
@@ -7145,6 +7194,8 @@
     html += '<button type="button" class="nav-open" id="nav-open"><span class="nav-open-text"><span class="nav-open-title">Customise navigation</span><span class="nav-open-hint">Reorder the pages and choose which ones appear on the dial. ' + navShownCount() + ' of ' + NAV_ORDER.length + ' shown.</span></span>' + icon("chevron") + '</button>';
     html += '</div>';
 
+    html += '<div class="card"><h2>Grocery</h2><button type="button" class="nav-open" id="gro-stores-open"><span class="nav-open-text"><span class="nav-open-title">Stores</span><span class="nav-open-hint">The shops you buy from (Panda, Lulu, Danube...). Add, rename, reorder or remove them. Items keep working if a store goes.</span></span>' + icon("chevron") + '</button></div>';
+
     html += '<div class="card"><h2>Help</h2><button type="button" class="nav-open" id="guide-open"><span class="nav-open-text"><span class="nav-open-title">How to use</span><span class="nav-open-hint">' + guideStatus() + '</span></span>' + icon("chevron") + '</button></div>';
 
     html += '<div class="card"><h2>Account</h2>';
@@ -7186,7 +7237,7 @@
     html += '</div>';
 
     html += '<div class="card"><h2>Data</h2>';
-    html += '<p class="footnote" style="margin-top:0">Download a multi-sheet Excel report: summary, forecast, transactions, bills, loans, goals, tasks and grocery trips.</p>';
+    html += '<p class="footnote" style="margin-top:0">Download a multi-sheet Excel report: summary, forecast, transactions, bills, loans, goals, tasks, grocery trips and the grocery list with its stores.</p>';
     html += '<div class="field"><label for="report-period">Period (transactions and summary)</label><select id="report-period"><option value="month">This month</option><option value="year">This year</option><option value="all">All time</option></select></div>';
     html += '<button class="btn plain" id="export-report" style="margin-bottom:10px">' + icon("download", "") + ' Download Full Report (.xlsx)</button>';
     html += '<p class="footnote" id="report-status" style="margin-top:0;margin-bottom:12px"></p>';
@@ -7201,6 +7252,7 @@
     document.getElementById("open-calc").addEventListener("click", function () { openCalculator(); });
     document.getElementById("nav-open").addEventListener("click", openNavPage);
     document.getElementById("hist-open").addEventListener("click", openHistoryPage);
+    document.getElementById("gro-stores-open").addEventListener("click", function () { openGroStores(); });
     document.getElementById("currency-select").addEventListener("change", function (e) {
       state.settings.currency = e.target.value;
       save(); renderAll();
@@ -7644,8 +7696,11 @@
 
     // Grocery trips
     var trips = ((state.grocery && state.grocery.trips) || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
-    xlTable(wb, "Grocery", [{ h: "Date", f: STAMP }, { h: "Items", f: "0" }, { h: "Total", f: money }, { h: "What was bought", wrap: true }],
-      trips.map(function (p) { return [xlStamp(p.date), p.items.length, p.total == null ? null : Number(p.total), p.items.map(function (i) { return i.name; }).join(", ")]; }));
+    xlTable(wb, "Grocery", [{ h: "Date", f: STAMP }, { h: "Store" }, { h: "Items", f: "0" }, { h: "Total", f: money }, { h: "What was bought", wrap: true }],
+      trips.map(function (p) { return [xlStamp(p.date), groTripStore(p), p.items.length, p.total == null ? null : Number(p.total), p.items.map(function (i) { return i.name; }).join(", ")]; }));
+    var gst = ((state.grocery && state.grocery.stores) || []);
+    xlTable(wb, "Grocery list", [{ h: "Item" }, { h: "Brand" }, { h: "Store" }, { h: "Qty", f: "0.##" }, { h: "Unit" }, { h: "Price", f: money }, { h: "Status" }],
+      ((state.grocery && state.grocery.items) || []).map(function (i) { var s = byId(gst, i.store); return [i.name, i.brand || "", s ? s.name : "", i.qty, i.unit, i.price == null ? null : Number(i.price), i.status]; }));
     return wb;
   }
 
@@ -7708,11 +7763,16 @@
 
   /* ---------- Lists: Grocery, tasks shortcut, Home screen ---------- */
   /* ---------- grocery ----------
-     state.grocery = { items, trips, learned }:
-       items:   [{ id, name, brand, cat, qty, unit, price (per unit) | null, status "pending"|"got"|"unavailable", addedAt }]
-       trips:   [{ id, date "YYYY-MM-DDTHH:MM", items [{ name, brand, cat, qty, unit, price }], total | null, expenseTxId }]  newest first
-       learned: { "<lower-case name>": { name, cat, unit, price, brand, brands[], bp {brand: price}, uses, last } }
-                what the person's own list taught the autofill: last unit, brand, aisle and price per item.
+     state.grocery = { items, trips, learned, stores }:
+       stores:  [{ id, name (<= 40 chars, unique ignoring case), color "" | rose|orange|amber|green|teal|blue|violet|grey }]  in the person's own order
+       items:   [{ id, name, brand, cat, qty, unit, price (per unit) | null, store (store id | ""), status "pending"|"got"|"unavailable", addedAt }]
+       trips:   [{ id, date "YYYY-MM-DDTHH:MM", items [{ name, brand, cat, qty, unit, price, store }], total | null, expenseTxId,
+                   store (store id | ""), storeName ("" | name snapshot | "Mixed") }]  newest first
+       learned: { "<lower-case name>": { name, cat, unit, price, brand, brands[], bp {brand: price}, store (last store id | ""), sp {storeId: last price there}, uses, last } }
+                what the person's own list taught the autofill: last unit, brand, aisle, store and price per item (and per store).
+     Items, trips and learned entries reference a store by id, never by name: renaming a store changes the label everywhere and
+     deleting one turns its items into "" (No store). state.ui.groBy = "aisle" | "store" remembers how the list is grouped.
+     Older data has none of these fields: missing means no store.
      Complete trip moves the Got items into trips; Unavailable and not-yet-picked items stay on the list.
      It is part of the one synced state blob, so save() carries it to the cloud and to Backup/Restore.
      normalizeGrocery runs from load(), before the vars below exist, so it only uses hoisted functions. */
@@ -7731,13 +7791,25 @@
       cat: groCatIds().indexOf(i.cat) !== -1 ? i.cat : "other",
       qty: groPos(i.qty) || 1,
       unit: groUnitList().indexOf(i.unit) !== -1 ? i.unit : "pcs",
-      price: groPos(i.price)
+      price: groPos(i.price),
+      store: groStr(i.store, 64)
     };
     if (!snapshot) {
       o.status = i.status === "got" ? "got" : (i.status === "unavailable" || i.status === "na") ? "unavailable" : "pending";
       o.addedAt = typeof i.addedAt === "string" ? i.addedAt.slice(0, 16) : "";
     }
     return o;
+  }
+  function groStoreColors() { return [["rose", 350], ["orange", 25], ["amber", 45], ["green", 140], ["teal", 175], ["blue", 215], ["violet", 265], ["grey", -1]]; }
+  function normalizeGroStores(raw) {
+    var out = [], seen = {}, keys = groStoreColors().map(function (c) { return c[0]; });
+    (Array.isArray(raw) ? raw : []).forEach(function (x) {
+      if (!x || typeof x !== "object" || out.length >= 40) return;
+      var name = groStr(x.name, 40), id = x.id != null && x.id !== "" ? groStr(x.id, 64) : ""; if (!name) return;
+      if (!id || seen[id]) id = uid();
+      seen[id] = 1; out.push({ id: id, name: name, color: keys.indexOf(x.color) !== -1 ? x.color : "" });
+    });
+    return out;
   }
   function groItemsTotal(items) { var s = 0; items.forEach(function (i) { if (i.price) s += i.price * i.qty; }); return Math.round(s * 100) / 100; }
   function normalizeGroTrip(t) {
@@ -7748,7 +7820,8 @@
     return {
       id: t.id != null && t.id !== "" ? String(t.id) : uid(),
       date: typeof t.date === "string" && /^\d{4}-\d{2}-\d{2}/.test(t.date) ? t.date.slice(0, 16) : "1970-01-01T00:00",
-      items: items, total: total, expenseTxId: t.expenseTxId ? String(t.expenseTxId) : ""
+      items: items, total: total, expenseTxId: t.expenseTxId ? String(t.expenseTxId) : "",
+      store: groStr(t.store, 64), storeName: groStr(t.storeName, 40)
     };
   }
   function normalizeGroLearned(raw) {
@@ -7757,24 +7830,34 @@
     Object.keys(raw).forEach(function (k) {
       var e = raw[k]; if (k === "__proto__" || !e || typeof e !== "object" || n >= 500) return;
       var name = groStr(e.name, 120); if (!name) return;
+      var sp = {}; if (e.sp && typeof e.sp === "object") Object.keys(e.sp).forEach(function (b) { var p = groPos(e.sp[b]); if (b !== "__proto__" && p) sp[b.slice(0, 64)] = p; });
       var bp = {}; if (e.bp && typeof e.bp === "object") Object.keys(e.bp).forEach(function (b) { var p = groPos(e.bp[b]); if (b !== "__proto__" && p) bp[b.slice(0, 60)] = p; });
       out[name.toLowerCase()] = {
         name: name, cat: groCatIds().indexOf(e.cat) !== -1 ? e.cat : "other", unit: groUnitList().indexOf(e.unit) !== -1 ? e.unit : "pcs",
         price: groPos(e.price), brand: groStr(e.brand, 60),
         brands: (Array.isArray(e.brands) ? e.brands : []).map(function (b) { return groStr(b, 60); }).filter(Boolean).slice(0, 8),
-        bp: bp, uses: Math.max(1, Math.min(9999, Math.floor(+e.uses) || 1)), last: typeof e.last === "string" ? e.last.slice(0, 10) : ""
+        bp: bp, store: groStr(e.store, 64), sp: sp, uses: Math.max(1, Math.min(9999, Math.floor(+e.uses) || 1)), last: typeof e.last === "string" ? e.last.slice(0, 10) : ""
       };
       n++;
     });
     return out;
   }
-  function defaultGrocery() { return { items: [], trips: [], learned: {} }; }
+  function defaultGrocery() { return { items: [], trips: [], learned: {}, stores: [] }; }
   function normalizeGrocery(g) {
     g = g && typeof g === "object" ? g : {};
+    var stores = normalizeGroStores(g.stores), live = {}, names = {};
+    stores.forEach(function (x) { live[x.id] = 1; names[x.id] = x.name; });
+    function fix(i) { if (i.store && !live[i.store]) i.store = ""; return i; } // a store that no longer exists means No store
+    var trips = (Array.isArray(g.trips) ? g.trips : []).map(normalizeGroTrip).filter(Boolean).slice(0, 200);
+    trips.forEach(function (t) { t.items.forEach(fix); if (t.store) { if (live[t.store]) t.storeName = names[t.store]; else t.store = ""; } });
+    var learned = normalizeGroLearned(g.learned);
+    Object.keys(learned).forEach(function (k) {
+      var e = learned[k]; if (e.store && !live[e.store]) e.store = "";
+      Object.keys(e.sp).forEach(function (b) { if (!live[b]) delete e.sp[b]; });
+    });
     return {
-      items: (Array.isArray(g.items) ? g.items : []).map(function (i) { return normalizeGroItem(i, false); }).filter(Boolean).slice(0, 1000),
-      trips: (Array.isArray(g.trips) ? g.trips : []).map(normalizeGroTrip).filter(Boolean).slice(0, 200),
-      learned: normalizeGroLearned(g.learned)
+      items: (Array.isArray(g.items) ? g.items : []).map(function (i) { return normalizeGroItem(i, false); }).filter(Boolean).slice(0, 1000).map(fix),
+      trips: trips, learned: learned, stores: stores
     };
   }
 
@@ -7811,7 +7894,7 @@
   }
 
   var groView = "list", groShut = {}, groOpenTrip = null, groFlash = null, groSuppress = false, groFocusKey = "";
-  var groDraft = null, groList = [], groHi = 0, groPicked = false, groSel = null, groDraftKey = "";
+  var groDraft = null, groList = [], groHi = 0, groPicked = false, groSel = null, groDraftKey = "", groDraftPicker = null, groStSheet = null;
 
   function groLearned(k) { var L = state.grocery.learned; return Object.prototype.hasOwnProperty.call(L, k) ? L[k] : null; }
   function groWords(s) { return String(s).toLowerCase().split(/[^a-z0-9؀-ۿ]+/).filter(Boolean); }
@@ -7837,20 +7920,20 @@
   function groIndex() {
     var cat = groCat(), sar = state.settings.currency === "SAR", seen = {}, out = [];
     function overlay(it, e) {
-      it.cat = e.cat; it.unit = e.unit; if (e.price) it.price = e.price; it.learned = true; it.uses = e.uses; it.brand = e.brand; it.bp = e.bp;
+      it.cat = e.cat; it.unit = e.unit; if (e.price) it.price = e.price; it.learned = true; it.uses = e.uses; it.brand = e.brand; it.bp = e.bp; it.store = e.store; it.sp = e.sp;
       var bs = [], low = {};
       [e.brand].concat(e.brands, it.brands).forEach(function (b) { if (b && !low[b.toLowerCase()]) { low[b.toLowerCase()] = 1; bs.push(b); } });
       it.brands = bs; it.nw = groWords(it.name); it.bw = bs.map(groWords);
     }
     cat.forEach(function (c, ci) {
       var k = c.name.toLowerCase(), e = groLearned(k);
-      var it = { ord: ci, name: c.name, cat: c.cat, unit: c.unit, brands: c.brands, price: sar ? c.price : null, nw: c.nw, bw: c.bw, learned: false, uses: 0, brand: "", bp: {} };
+      var it = { ord: ci, name: c.name, cat: c.cat, unit: c.unit, brands: c.brands, price: sar ? c.price : null, nw: c.nw, bw: c.bw, learned: false, uses: 0, brand: "", bp: {}, store: "", sp: {} };
       if (e) { seen[k] = 1; overlay(it, e); }
       out.push(it);
     });
     Object.keys(state.grocery.learned).forEach(function (k) {
       if (seen[k] || groCatByName[k]) return;
-      var e = state.grocery.learned[k], it = { ord: 9999, name: e.name, cat: e.cat, unit: e.unit, brands: [], price: null, nw: [], bw: [], learned: true, uses: e.uses, brand: "", bp: {} };
+      var e = state.grocery.learned[k], it = { ord: 9999, name: e.name, cat: e.cat, unit: e.unit, brands: [], price: null, nw: [], bw: [], learned: true, uses: e.uses, brand: "", bp: {}, store: "", sp: {} };
       overlay(it, e); out.push(it);
     });
     return out;
@@ -7883,9 +7966,10 @@
   /* what the autofill remembers: called whenever an item is added or edited */
   function groLearn(it) {
     var L = state.grocery.learned, k = it.name.toLowerCase(); if (k === "__proto__") return;
-    var e = groLearned(k) || { name: it.name, cat: it.cat, unit: it.unit, price: null, brand: "", brands: [], bp: {}, uses: 0, last: "" };
-    e.name = it.name; e.cat = it.cat; e.unit = it.unit; e.brand = it.brand || "";
+    var e = groLearned(k) || { name: it.name, cat: it.cat, unit: it.unit, price: null, brand: "", brands: [], bp: {}, store: "", sp: {}, uses: 0, last: "" };
+    e.name = it.name; e.cat = it.cat; e.unit = it.unit; e.brand = it.brand || ""; e.store = it.store || ""; if (!e.sp) e.sp = {};
     if (it.price) e.price = it.price;
+    if (it.store && it.price) e.sp[it.store] = it.price;
     if (it.brand) {
       e.brands = [it.brand].concat(e.brands.filter(function (b) { return b.toLowerCase() !== it.brand.toLowerCase(); })).slice(0, 8);
       if (it.price) e.bp[it.brand.toLowerCase()] = it.price;
@@ -7895,17 +7979,160 @@
     if (keys.length > 500) { keys.sort(function (a, b) { return (L[a].last || "").localeCompare(L[b].last || "") || L[a].uses - L[b].uses; }); delete L[keys[0]]; }
   }
 
+  /* ----- stores: helpers, picker, manager sheet ----- */
+  function groStoreOf(id) { return id ? byId(state.grocery.stores, id) : null; }
+  function groStoreName(id) { var s = groStoreOf(id); return s ? s.name : ""; }
+  function groStoreHsl(color) {
+    for (var i = 0; i < groStoreColors().length; i++) { var c = groStoreColors()[i]; if (c[0] === color) return c[1] < 0 ? "hsl(220 9% 58%)" : "hsl(" + c[1] + " 66% 56%)"; }
+    return "hsl(220 9% 58%)";
+  }
+  function groStoreChipHtml(id, name) { var s = groStoreOf(id); return '<span class="gro-cc st" dir="auto"><i style="background:' + groStoreHsl(s ? s.color : "grey") + '"></i>' + escapeHtml(name) + "</span>"; }
+  function groStoreChip(id) { return groStoreChipHtml(id, groStoreName(id)); }
+  function groTripStore(t) { return t.store && groStoreOf(t.store) ? groStoreName(t.store) : (t.storeName || ""); }
+
+  function groAddStore(name) { // -> { id } or { err }
+    var G = state.grocery; name = groStr(name, 40);
+    if (!name) return { err: "Type a store name." };
+    if (G.stores.some(function (s) { return s.name.toLowerCase() === name.toLowerCase(); })) return { err: "You already have a store called " + name + "." };
+    if (G.stores.length >= 40) return { err: "That is the most stores you can keep (40)." };
+    var s = { id: uid(), name: name, color: groStoreColors()[G.stores.length % 7][0] };
+    G.stores.push(s); groSave(); return { id: s.id };
+  }
+  function groStoreCount(id) { return state.grocery.items.filter(function (i) { return i.store === id; }).length; }
+
+  /* chip row: No store, each store, + New store (typed on the fly). o = { get(), set(id) } */
+  function groMountStorePicker(el, o) {
+    var adding = false, err = "";
+    function draw() {
+      var sel = o.get(), h = '<button type="button" class="gro-chip" data-stp="" aria-pressed="' + (sel === "") + '">No store</button>';
+      state.grocery.stores.forEach(function (s) {
+        h += '<button type="button" class="gro-chip st" data-stp="' + escapeAttr(s.id) + '" aria-pressed="' + (sel === s.id) + '"><i style="background:' + groStoreHsl(s.color) + '"></i><span dir="auto">' + escapeHtml(s.name) + "</span></button>";
+      });
+      h += adding ? '<span class="gro-newst"><input type="text" data-stnew-in maxlength="40" dir="auto" placeholder="Store name" aria-label="New store name" autocomplete="off" /><button type="button" class="gro-chip" data-stnew-ok>Add</button><button type="button" class="gro-chip" data-stnew-x aria-label="Cancel new store">&times;</button></span>' + (err ? '<span class="gro-err" role="alert">' + escapeHtml(err) + "</span>" : "")
+        : '<button type="button" class="gro-chip plus" data-stnew>+ New store</button>';
+      el.innerHTML = h;
+    }
+    function submit() {
+      var inp = el.querySelector("[data-stnew-in]"), r = groAddStore(inp ? inp.value : "");
+      if (r.err) { err = r.err; draw(); var i2 = el.querySelector("[data-stnew-in]"); if (i2) { i2.value = inp ? inp.value : ""; i2.focus(); } return; }
+      adding = false; err = ""; o.set(r.id); draw();
+      var b = el.querySelector('[data-stp="' + r.id + '"]'); if (b) b.focus();
+    }
+    el.addEventListener("click", function (e) {
+      var p = e.target.closest("[data-stp]");
+      if (p) { o.set(p.getAttribute("data-stp")); draw(); var b = el.querySelector('[data-stp="' + p.getAttribute("data-stp") + '"]'); if (b) b.focus(); return; }
+      if (e.target.closest("[data-stnew]")) { adding = true; err = ""; draw(); var i = el.querySelector("[data-stnew-in]"); if (i) i.focus(); return; }
+      if (e.target.closest("[data-stnew-ok]")) { submit(); return; }
+      if (e.target.closest("[data-stnew-x]")) { adding = false; err = ""; draw(); var n = el.querySelector("[data-stnew]"); if (n) n.focus(); }
+    });
+    el.addEventListener("keydown", function (e) {
+      if (!e.target.hasAttribute || !e.target.hasAttribute("data-stnew-in")) return;
+      if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); submit(); }
+      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); adding = false; err = ""; draw(); var n = el.querySelector("[data-stnew]"); if (n) n.focus(); }
+    });
+    draw();
+    return { draw: draw, adding: function () { return adding; } };
+  }
+
+  /* manager sheet (opened from the Buy page and from Settings) */
+  function openGroStores() {
+    groStSheet = { pal: null, confirm: null, err: "", focus: "" };
+    openModal('<div id="gro-st-wrap"></div>');
+    var w = document.getElementById("gro-st-wrap");
+    w.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-sa]"); if (!b) return;
+      var a = b.getAttribute("data-sa"), id = b.getAttribute("data-id"), G = state.grocery, ix = G.stores.map(function (s) { return s.id; }).indexOf(id);
+      if (a === "close") { closeModal(); groStSheet = null; return; }
+      if (a === "add") { groStAdd(); return; }
+      if (a === "pal") { groStSheet.pal = groStSheet.pal === id ? null : id; groStSheet.focus = "pal:" + id; groStDraw(); return; }
+      if (a === "color") { var s = groStoreOf(id); if (s) { s.color = b.getAttribute("data-color"); groSave(); groStSheet.focus = "pal:" + id; groStDraw(); } return; }
+      if ((a === "up" && ix > 0) || (a === "down" && ix >= 0 && ix < G.stores.length - 1)) {
+        var j = a === "up" ? ix - 1 : ix + 1, t = G.stores[ix]; G.stores[ix] = G.stores[j]; G.stores[j] = t;
+        groStSheet.focus = a + ":" + id; groSave(); return;
+      }
+      if (a === "del") { groStSheet.confirm = id; groStSheet.focus = "yes"; groStDraw(); return; }
+      if (a === "no") { groStSheet.confirm = null; groStSheet.focus = "del:" + id; groStDraw(); return; }
+      if (a === "yes") {
+        var st = groStoreOf(id); if (!st) return;
+        var n = groStoreCount(id); groStSheet.confirm = null;
+        groUndoable("Deleted " + st.name + (n ? ", " + n + (n === 1 ? " item is" : " items are") + " now No store" : ""), function () {
+          G.stores = G.stores.filter(function (x) { return x.id !== id; });
+          G.items.forEach(function (i) { if (i.store === id) i.store = ""; });
+          G.trips.forEach(function (t2) { if (t2.store === id) { t2.store = ""; t2.storeName = st.name; } t2.items.forEach(function (i) { if (i.store === id) i.store = ""; }); });
+          Object.keys(G.learned).forEach(function (k) { var e = G.learned[k]; if (e.store === id) e.store = ""; if (e.sp) delete e.sp[id]; });
+        });
+        groStSheet.focus = "add"; groStDraw();
+      }
+    });
+    w.addEventListener("change", function (e) {
+      var inp = e.target.closest("[data-sname]"); if (!inp) return;
+      var id = inp.getAttribute("data-sname"), s = groStoreOf(id); if (!s) return;
+      var nm = groStr(inp.value, 40);
+      if (!nm) { groStSheet.err = "A store needs a name."; }
+      else if (nm.toLowerCase() !== s.name.toLowerCase() && state.grocery.stores.some(function (x) { return x.id !== id && x.name.toLowerCase() === nm.toLowerCase(); })) groStSheet.err = "You already have a store called " + nm + ".";
+      else { groStSheet.err = ""; if (nm !== s.name) { s.name = nm; state.grocery.trips.forEach(function (t) { if (t.store === id) t.storeName = nm; }); groSave(); return; } }
+      groStDraw();
+    });
+    w.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      if (e.target.hasAttribute && e.target.hasAttribute("data-snew")) { e.preventDefault(); groStAdd(); }
+      else if (e.target.hasAttribute && e.target.hasAttribute("data-sname")) { e.preventDefault(); e.target.dispatchEvent(new Event("change", { bubbles: true })); }
+    });
+    groStDraw();
+    var ni = w.querySelector("[data-snew]"); if (ni) setTimeout(function () { ni.focus(); }, 30);
+  }
+  function groStAdd() {
+    var inp = document.querySelector("#gro-st-wrap [data-snew]"); if (!inp) return;
+    var r = groAddStore(inp.value);
+    if (r.err) { groStSheet.err = r.err; groStSheet.keep = inp.value; groStDraw(); return; }
+    groStSheet.err = ""; groStSheet.focus = "add"; groStDraw();
+  }
+  function groStDraw() {
+    var w = document.getElementById("gro-st-wrap"); if (!w || !groStSheet) return;
+    var G = state.grocery, S = groStSheet, keep = S.keep || ""; S.keep = "";
+    var ae = document.activeElement, typed = ae && ae.hasAttribute && ae.hasAttribute("data-snew") && !keep ? ae.value : keep;
+    var h = '<div class="modal-head"><h3>Stores</h3><button type="button" class="icon-btn ghost" data-sa="close" aria-label="Close" style="width:30px;height:30px">' + icon("x") + "</button></div>";
+    if (S.confirm && groStoreOf(S.confirm)) {
+      var st = groStoreOf(S.confirm), n = groStoreCount(st.id);
+      h += '<div class="gro-stconf" role="alertdialog" aria-label="Delete ' + escapeAttr(st.name) + '"><p><b dir="auto">' + escapeHtml(st.name) + "</b> will be deleted. " +
+        (n ? "<b>" + n + (n === 1 ? " item" : " items") + "</b> on your list " + (n === 1 ? "turns" : "turn") + " into No store. They stay on your list." : "No items on your list use it.") + ' Past trips keep the name.</p>' +
+        '<button type="button" class="btn danger" data-sa="yes" data-id="' + escapeAttr(st.id) + '">Delete store</button><button type="button" class="btn plain" style="margin-top:10px" data-sa="no" data-id="' + escapeAttr(st.id) + '">Cancel</button></div>';
+    } else {
+      h += '<p class="footnote" style="margin:-6px 0 12px">Pick a store on each item to see the list by shop. Renaming a store updates every item. Deleting one never deletes items.</p>';
+      if (!G.stores.length) h += '<div class="gro-note" style="margin:0 2px 12px">No stores yet. Add the shops you use, for example Panda or Lulu.</div>';
+      h += '<ul class="gro-stlist">' + G.stores.map(function (s, i) {
+        var k = escapeAttr(s.id), cnt = groStoreCount(s.id);
+        return '<li class="gro-strow"><div class="gro-strow-main"><button type="button" class="gro-dotbtn" data-sa="pal" data-id="' + k + '" aria-label="Colour for ' + escapeAttr(s.name) + '" aria-expanded="' + (S.pal === s.id) + '" data-gk="pal:' + k + '"><i style="background:' + groStoreHsl(s.color) + '"></i></button>' +
+          '<input type="text" class="gro-stname" data-sname="' + k + '" maxlength="40" dir="auto" value="' + escapeAttr(s.name) + '" aria-label="Store name" autocomplete="off" />' +
+          '<span class="gro-stcnt" title="Items on your list">' + cnt + "</span>" +
+          '<button type="button" class="gro-x" data-sa="up" data-id="' + k + '" data-gk="up:' + k + '" aria-label="Move ' + escapeAttr(s.name) + ' up"' + (i === 0 ? " disabled" : "") + ">&uarr;</button>" +
+          '<button type="button" class="gro-x" data-sa="down" data-id="' + k + '" data-gk="down:' + k + '" aria-label="Move ' + escapeAttr(s.name) + ' down"' + (i === G.stores.length - 1 ? " disabled" : "") + ">&darr;</button>" +
+          '<button type="button" class="gro-x del" data-sa="del" data-id="' + k + '" data-gk="del:' + k + '" aria-label="Delete ' + escapeAttr(s.name) + '">' + icon("x") + "</button></div>" +
+          (S.pal === s.id ? '<div class="gro-pal" role="group" aria-label="Colour">' + groStoreColors().map(function (c) { return '<button type="button" class="gro-sw" data-sa="color" data-id="' + k + '" data-color="' + c[0] + '" aria-label="' + c[0] + '" aria-pressed="' + (s.color === c[0]) + '"><i style="background:' + groStoreHsl(c[0]) + '"></i></button>'; }).join("") + "</div>" : "") + "</li>";
+      }).join("") + "</ul>";
+      h += '<div class="gro-stadd"><input type="text" data-snew maxlength="40" dir="auto" placeholder="New store, e.g. Panda" aria-label="New store name" autocomplete="off" value="' + escapeAttr(typed) + '" /><button type="button" class="btn primary" data-sa="add" data-gk="add">Add</button></div>';
+      if (S.err) h += '<p class="gro-err" role="alert">' + escapeHtml(S.err) + "</p>";
+      h += '<button type="button" class="btn plain" style="margin-top:14px" data-sa="close">Done</button>';
+    }
+    w.innerHTML = h;
+    var f = S.focus; S.focus = "";
+    var el = f === "yes" ? w.querySelector('[data-sa="yes"]') : f === "add" ? w.querySelector("[data-snew]") : f ? w.querySelector('[data-gk="' + f + '"]') : null;
+    if (el && el.disabled && f) { var alt = w.querySelector('[data-gk="' + f.replace(/^(up|down):/, function (m, d) { return (d === "up" ? "down" : "up") + ":"; }) + '"]'); if (alt && !alt.disabled) el = alt; }
+    if (el) el.focus();
+  }
+
   /* ----- list actions ----- */
   function groFind(id) { return byId(state.grocery.items, id); }
   function groRound(n) { return Math.round(n * 100) / 100; }
   function groAddToList(src, qty) {
     var G = state.grocery, q = groPos(qty) || groPos(src.qty) || 1;
-    var ex = G.items.filter(function (i) { return i.status !== "got" && i.name.toLowerCase() === src.name.toLowerCase() && (i.brand || "").toLowerCase() === (src.brand || "").toLowerCase() && i.unit === src.unit; })[0];
+    var sid = src.store && byId(G.stores, src.store) ? src.store : "";
+    var ex = G.items.filter(function (i) { return i.status !== "got" && i.name.toLowerCase() === src.name.toLowerCase() && (i.brand || "").toLowerCase() === (src.brand || "").toLowerCase() && i.unit === src.unit && (i.store || "") === sid; })[0];
     if (ex) { ex.qty = groRound(ex.qty + q); if (ex.status === "unavailable") ex.status = "pending"; if (src.price && !ex.price) ex.price = groPos(src.price); return ex; }
-    var n = normalizeGroItem({ id: uid(), name: src.name, brand: src.brand, cat: src.cat, qty: q, unit: src.unit, price: src.price, status: "pending", addedAt: todoStamp() }, false);
+    var n = normalizeGroItem({ id: uid(), name: src.name, brand: src.brand, cat: src.cat, qty: q, unit: src.unit, price: src.price, store: sid, status: "pending", addedAt: todoStamp() }, false);
     G.items.push(n); return n;
   }
-  function groSave() { save(); renderGrocery(); }
+  function groSave() { save(); renderGrocery(); if (groStSheet && document.getElementById("gro-st-wrap")) groStDraw(); }
   function groUndoable(msg, mutate, then) {
     var before = JSON.stringify(state.grocery);
     mutate(); groSave();
@@ -7926,14 +8153,15 @@
   /* ----- page shell + render ----- */
   function buildGroceryShell(tab) {
     tab.innerHTML = '<div class="gro-head"><div><div class="t" id="gro-title"></div><div class="todo-sub" id="gro-sub"></div></div>' +
-      '<button type="button" class="gro-cmp" id="gro-cmp" aria-label="Compare prices by size" title="Compare prices by size">' + icon("scale") + "</button></div>" +
+      '<div class="gro-hact"><button type="button" class="gro-hchip" id="gro-stores" aria-label="Manage stores" title="Manage stores">' + icon("store") + '<span>Stores</span><b id="gro-stn"></b></button>' +
+      '<button type="button" class="gro-cmp" id="gro-cmp" aria-label="Compare prices by size" title="Compare prices by size">' + icon("scale") + "</button></div></div>" +
       '<div class="todo-quick" id="gro-quick"><form class="todo-qa" id="gro-qf" autocomplete="off"><input id="gro-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gro-sugg" placeholder="Add an item or brand, e.g. tomatoes" aria-label="Add a grocery item" enterkeyhint="done" autocapitalize="off" spellcheck="false" />' +
       '<button type="submit" class="icon-btn" id="gro-add" aria-label="Add item" disabled>' + icon("plus") + "</button></form>" +
       '<div class="gro-sugg" id="gro-sugg" role="listbox" aria-label="Suggestions" hidden></div><div class="gro-draft" id="gro-draft" hidden></div></div>' +
       '<div class="todo-seg gro-seg" id="gro-seg" role="tablist" aria-label="Buy views"></div><div id="gro-body"></div>';
     groDraft = groFreshDraft();
     var q = document.getElementById("gro-q");
-    q.addEventListener("input", function () { groPicked = false; groHi = 0; groDraft.brandM = false; groUpdateDraft(); });
+    q.addEventListener("input", function () { groPicked = false; groHi = 0; groDraft.brandM = false; groDraft.storeM = false; groUpdateDraft(); });
     q.addEventListener("focus", function () { if (q.value.trim()) groUpdateDraft(); });
     q.addEventListener("blur", function () { setTimeout(function () { if (document.activeElement !== q) groHideSugg(); }, 150); });
     q.addEventListener("keydown", function (e) {
@@ -7945,7 +8173,7 @@
     sg.addEventListener("pointerdown", function (e) { e.preventDefault(); });
     sg.addEventListener("click", function (e) {
       var b = e.target.closest(".gro-sg"); if (!b) return;
-      groHi = +b.getAttribute("data-k"); groSel = groList[groHi]; groPicked = true; groDraft.brandM = false; q.value = groLabel(groSel); groHideSugg(); groUpdateDraft(); q.focus();
+      groHi = +b.getAttribute("data-k"); groSel = groList[groHi]; groPicked = true; groDraft.brandM = false; groDraft.storeM = false; q.value = groLabel(groSel); groHideSugg(); groUpdateDraft(); q.focus();
     });
     var dr = document.getElementById("gro-draft");
     dr.addEventListener("click", function (e) {
@@ -7963,8 +8191,9 @@
       if (e.target.id === "gro-d-cat") { groDraft.cat = e.target.value; groDraft.catM = true; }
       groSyncDraft();
     });
-    dr.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); e.target.dispatchEvent(new Event("change", { bubbles: true })); groAddDraft(); } });
+    dr.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT" && !e.target.hasAttribute("data-stnew-in")) { e.preventDefault(); e.target.dispatchEvent(new Event("change", { bubbles: true })); groAddDraft(); } });
     document.getElementById("gro-cmp").addEventListener("click", function () { openGroceryCompare(null); });
+    document.getElementById("gro-stores").addEventListener("click", function () { openGroStores(); });
     document.getElementById("gro-seg").addEventListener("click", function (e) { var b = e.target.closest("[data-gv]"); if (b) { groView = b.getAttribute("data-gv"); renderGrocery(); } });
     var body = document.getElementById("gro-body");
     body.addEventListener("click", groBodyClick);
@@ -7981,6 +8210,7 @@
     var got = items.filter(function (i) { return i.status === "got"; }).length, na = items.filter(function (i) { return i.status === "unavailable"; }).length;
     document.getElementById("gro-title").textContent = items.length ? items.length + (items.length === 1 ? " item" : " items") + " on your list" : "Your list is empty";
     document.getElementById("gro-sub").textContent = items.length ? got + " collected" + (na ? " · " + na + " unavailable" : "") : "Add an item below";
+    document.getElementById("gro-stn").textContent = G.stores.length ? String(G.stores.length) : "";
     document.getElementById("gro-seg").innerHTML = [["list", "Shopping list", items.length], ["hist", "History", G.trips.length]].map(function (x) {
       return '<button type="button" role="tab" data-gv="' + x[0] + '" aria-selected="' + (groView === x[0]) + '">' + x[1] + "<b>" + x[2] + "</b></button>";
     }).join("");
@@ -7991,13 +8221,13 @@
     groFlash = null;
   }
 
-  function groItemHtml(i) {
-    var st = i.status, meta = [i.brand ? escapeHtml(i.brand) : "", groQty(i.qty) + " " + escapeHtml(i.unit)].filter(Boolean).join(" · ");
+  function groItemHtml(i, inStore) {
+    var st = i.status, meta = [i.brand ? '<span dir="auto">' + escapeHtml(i.brand) + "</span>" : "", groQty(i.qty) + " " + escapeHtml(i.unit) ].filter(Boolean).join(" · ");
     var k = escapeAttr(i.id);
     return '<div class="gro-itw" data-id="' + k + '"><button type="button" class="gro-del" data-ga="del" data-gk="del:' + k + '" tabindex="-1" aria-hidden="true">Delete</button>' +
       '<div class="gro-itc st-' + st + (groFlash === i.id ? " flash" : "") + '" data-no-pageswipe>' +
       '<button type="button" class="gro-chk" data-ga="got" data-gk="got:' + k + '" aria-pressed="' + (st === "got") + '" aria-label="Got ' + escapeAttr(i.name) + '">' + icon("check") + "</button>" +
-      '<div class="gro-im" data-ga="edit" data-gk="edit:' + k + '" role="button" tabindex="0" aria-label="Edit ' + escapeAttr(i.name) + '"><b>' + escapeHtml(i.name) + "</b><small><span>" + meta + "</span>" + (st === "unavailable" ? '<span class="gro-tag">Unavailable</span>' : "") + "</small></div>" +
+      '<div class="gro-im" data-ga="edit" data-gk="edit:' + k + '" role="button" tabindex="0" aria-label="Edit ' + escapeAttr(i.name) + '"><b dir="auto">' + escapeHtml(i.name) + "</b><small><span>" + meta + "</span>" + (!inStore && groStoreOf(i.store) ? groStoreChip(i.store) : "") + (st === "unavailable" ? '<span class="gro-tag">Unavailable</span>' : "") + "</small></div>" +
       '<div class="gro-pr' + (i.price ? "" : " none") + '">' + (i.price ? fmtMoney(i.price * i.qty) : "no price") + "</div>" +
       '<button type="button" class="gro-rcmp" data-ga="cmp" data-gk="cmp:' + k + '" aria-label="Compare sizes for ' + escapeAttr(i.name) + '" title="Compare sizes">' + icon("scale") + "</button>" +
       '<button type="button" class="gro-ban" data-ga="na" data-gk="na:' + k + '" aria-pressed="' + (st === "unavailable") + '" aria-label="' + escapeAttr(i.name) + ' unavailable" title="Unavailable">' + icon("ban") + "</button>" +
@@ -8017,11 +8247,30 @@
       '<div class="gro-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Items collected"><i style="width:' + pct + '%"></i></div>' +
       '<div class="gro-note">' + (na ? na + " unavailable, left out of the total. " : "") + "Prices set on " + priced + " of " + total + " items.</div>" +
       '<button type="button" class="btn primary gro-complete" data-ga="complete"' + (got ? "" : " disabled") + ">" + (got ? "Complete trip · " + got + " collected" : "Tick items as you shop to complete the trip") + "</button></div>";
-    GRO_CATS.forEach(function (c) {
-      var its = items.filter(function (i) { return i.cat === c[0]; }); if (!its.length) return;
-      var g = its.filter(function (i) { return i.status === "got"; }).length, shut = groShut[c[0]];
-      h += '<section class="gro-grp' + (shut ? " shut" : "") + '"><button type="button" class="gro-gh" data-ga="grp" data-cat="' + c[0] + '" data-gk="grp:' + c[0] + '" aria-expanded="' + !shut + '"><span class="dotc" style="background:hsl(' + c[2] + ' 62% 55%)"></span><span class="gt">' + escapeHtml(c[1]) + '</span><span class="gc">' + g + "/" + its.length + "</span>" + icon("chevron") + '</button><div class="gro-gbody">' + its.map(groItemHtml).join("") + "</div></section>";
-    });
+    var anyStore = items.some(function (i) { return i.store && byId(G.stores, i.store); });
+    var by = anyStore && state.ui.groBy !== "aisle" ? "store" : "aisle"; // opens by store once an item has a store; no store scaffolding until then
+    if (anyStore) h += '<div class="gro-by" role="group" aria-label="Group the list by"><span class="gro-lbl">Group by</span>' + [["aisle", "Aisle"], ["store", "Store"]].map(function (x) {
+      return '<button type="button" class="gro-chip" data-ga="by" data-by="' + x[0] + '" data-gk="by:' + x[0] + '" aria-pressed="' + (by === x[0]) + '">' + x[1] + "</button>";
+    }).join("") + "</div>";
+    function aisleGroups(list, prefix, nested) { // aisle -> items, in the shop's aisle order
+      var out = "";
+      GRO_CATS.forEach(function (c) {
+        var its = list.filter(function (i) { return i.cat === c[0]; }); if (!its.length) return;
+        var key = prefix + c[0], g = its.filter(function (i) { return i.status === "got"; }).length, shut = groShut[key];
+        out += '<section class="' + (nested ? "gro-sub" : "gro-grp") + (shut ? " shut" : "") + '" data-aisle="' + c[0] + '"><button type="button" class="gro-gh" data-ga="grp" data-cat="' + escapeAttr(key) + '" data-gk="grp:' + escapeAttr(key) + '" aria-expanded="' + !shut + '"><span class="dotc" style="background:hsl(' + c[2] + ' 62% 55%)"></span><span class="gt">' + escapeHtml(c[1]) + '</span><span class="gc">' + g + "/" + its.length + "</span>" + icon("chevron") + '</button><div class="gro-gbody">' + its.map(function (i) { return groItemHtml(i, nested); }).join("") + "</div></section>";
+      });
+      return out;
+    }
+    if (by === "store") {
+      G.stores.concat([{ id: "", name: "No store", color: "grey" }]).forEach(function (s) {
+        var its = items.filter(function (i) { return (i.store || "") === s.id; }); if (!its.length) return; // empty stores are not shown
+        var key = "s:" + s.id, g = its.filter(function (i) { return i.status === "got"; }).length, shut = groShut[key], q = 0, any = false;
+        its.forEach(function (i) { if (i.status !== "unavailable" && i.price) { q += i.price * i.qty; any = true; } });
+        h += '<section class="gro-grp gro-store' + (shut ? " shut" : "") + '" data-store="' + escapeAttr(s.id) + '"><button type="button" class="gro-gh gro-sh" data-ga="grp" data-cat="' + escapeAttr(key) + '" data-gk="grp:' + escapeAttr(key) + '" aria-expanded="' + !shut + '"><span class="dotc" style="background:' + groStoreHsl(s.color) + '"></span><span class="gt" dir="auto">' + escapeHtml(s.name) + "</span>" +
+          (any ? '<span class="gsub">' + fmtMoney(groRound(q)) + "</span>" : "") + '<span class="gc">' + g + "/" + its.length + "</span>" + icon("chevron") + '</button><div class="gro-gbody">' + aisleGroups(its, key + "|", true) + "</div></section>";
+      });
+    } else h += aisleGroups(items, "", false);
+
     return h + '<div class="todo-hint">Tap the circle when it is in the basket, the slashed circle if the shop does not have it. Swipe left to delete.</div>';
   }
   function groHistHtml() {
@@ -8029,10 +8278,10 @@
     if (!G.trips.length) return '<div class="todo-empty">' + icon("grocery") + "<h3>No trips yet</h3><p>Completed trips appear here, so you can add a favourite item or a whole trip back to your list in one tap.</p></div>";
     return G.trips.map(function (t) {
       var open = groOpenTrip === t.id, k = escapeAttr(t.id), n = t.items.length;
-      var h = '<div class="gro-card" data-tid="' + k + '"><div class="gro-th"><div class="m"><b>' + groDateLabel(t.date) + "</b><small>" + n + (n === 1 ? " item" : " items") + ' collected</small></div><div class="a">' + (t.total ? fmtMoney(t.total) : "") + "</div>" +
+      var h = '<div class="gro-card" data-tid="' + k + '"><div class="gro-th"><div class="m"><b>' + groDateLabel(t.date) + "</b><small>" + n + (n === 1 ? " item" : " items") + ' collected</small>' + (groTripStore(t) ? '<span class="gro-trst">' + groStoreChipHtml(t.store, groTripStore(t)) + "</span>" : "") + '</div><div class="a">' + (t.total ? fmtMoney(t.total) : "") + "</div>" +
         '<button type="button" class="gro-tbtn" data-ga="trip" data-gk="trip:' + k + '" aria-expanded="' + open + '" aria-label="Show items from ' + escapeAttr(groDateLabel(t.date)) + '">' + icon("chevron") + "</button></div>";
       if (open) h += t.items.map(function (i, x) {
-        return '<div class="gro-hi"><div class="gro-im"><b>' + escapeHtml(i.name) + "</b><small>" + [i.brand ? escapeHtml(i.brand) : "", groQty(i.qty) + " " + escapeHtml(i.unit)].filter(Boolean).join(" · ") + '</small></div><div class="gro-pr' + (i.price ? "" : " none") + '">' + (i.price ? fmtMoney(i.price * i.qty) : "") + "</div>" +
+        return '<div class="gro-hi"><div class="gro-im"><b dir="auto">' + escapeHtml(i.name) + "</b><small>" + [i.brand ? '<span dir="auto">' + escapeHtml(i.brand) + "</span>" : "", groQty(i.qty) + " " + escapeHtml(i.unit), t.storeName === "Mixed" && groStoreOf(i.store) ? '<span dir="auto">' + escapeHtml(groStoreName(i.store)) + "</span>" : ""].filter(Boolean).join(" · ") + '</small></div><div class="gro-pr' + (i.price ? "" : " none") + '">' + (i.price ? fmtMoney(i.price * i.qty) : "") + "</div>" +
           '<button type="button" class="icon-btn ghost" style="width:32px;height:32px" data-ga="readd1" data-k="' + x + '" data-gk="readd1:' + k + ":" + x + '" aria-label="Add ' + escapeAttr(i.name) + ' back to list">' + icon("plus") + "</button></div>";
       }).join("");
       h += '<div class="gro-tacts"><button type="button" class="gro-btn" data-ga="readdall" data-gk="readdall:' + k + '">Add whole trip to list</button>';
@@ -8055,6 +8304,7 @@
     else if (act === "edit" && it) { var r = a.closest(".gro-itc"); if (r && r.classList.contains("open")) { r.classList.remove("open"); return; } openGroceryEdit(it); }
     else if (act === "cmp" && it) openGroceryCompare(it);
     else if (act === "del" && it) groUndoable("Removed " + it.name, function () { G.items = G.items.filter(function (x) { return x.id !== it.id; }); });
+    else if (act === "by") { state.ui.groBy = a.getAttribute("data-by") === "store" ? "store" : "aisle"; save(); renderGrocery(); }
     else if (act === "grp") { groShut[a.getAttribute("data-cat")] = !groShut[a.getAttribute("data-cat")]; renderGrocery(); }
     else if (act === "complete") openGroceryComplete();
     else if (act === "trip" && trip) { groOpenTrip = groOpenTrip === trip.id ? null : trip.id; renderGrocery(); }
@@ -8066,10 +8316,10 @@
   }
   function groQuickAdd(name) {
     var c = groResolve(name); if (!c) return;
-    var item = null;
+    var item = null, sid = c.store && byId(state.grocery.stores, c.store) ? c.store : "", pr = sid && c.sp && c.sp[sid] ? c.sp[sid] : c.price;
     groUndoable("Added " + c.name + " to " + GRO_CATN[c.cat], function () {
-      item = groAddToList({ name: c.name, brand: c.brand, cat: c.cat, qty: 1, unit: c.unit, price: c.price });
-      groLearn({ name: c.name, brand: c.brand, cat: c.cat, unit: c.unit, price: c.price }); groFlash = item.id; groShut = {};
+      item = groAddToList({ name: c.name, brand: c.brand, cat: c.cat, qty: 1, unit: c.unit, price: pr, store: sid });
+      groLearn({ name: c.name, brand: c.brand, cat: c.cat, unit: c.unit, price: pr, store: sid }); groFlash = item.id; groShut = {};
     });
   }
 
@@ -8103,7 +8353,7 @@
   }
 
   /* ----- quick add with autofill ----- */
-  function groFreshDraft() { return { qty: 1, unit: "pcs", price: "", cat: "other", brand: "", catM: false, unitM: false, priceM: false, brandM: false }; }
+  function groFreshDraft() { return { qty: 1, unit: "pcs", price: "", cat: "other", brand: "", store: "", catM: false, unitM: false, priceM: false, brandM: false, storeM: false }; }
   function groStep(unit) { return unit === "kg" ? 0.5 : (unit === "g" || unit === "ml") ? 100 : 1; }
   function groHideSugg() { var s = document.getElementById("gro-sugg"), q = document.getElementById("gro-q"); if (s) s.hidden = true; if (q) { q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); } }
   function groResetDraft() {
@@ -8119,9 +8369,10 @@
     if (sel && !sel.custom) {
       var it = sel.item, bk = sel.brand ? sel.brand.toLowerCase() : "";
       if (!D.catM) D.cat = it.cat; if (!D.unitM) D.unit = it.unit;
-      if (!D.priceM) D.price = sel.brand && it.bp[bk] ? it.bp[bk] : (it.price || "");
+      if (!D.storeM) D.store = it.store && byId(state.grocery.stores, it.store) ? it.store : "";
+      if (!D.priceM) D.price = D.store && it.sp && it.sp[D.store] ? it.sp[D.store] : (sel.brand && it.bp[bk] ? it.bp[bk] : (it.price || ""));
       if (!D.brandM) D.brand = sel.brand || it.brand || "";
-    } else if (sel) { if (!D.catM) D.cat = "other"; if (!D.unitM) D.unit = "pcs"; if (!D.priceM) D.price = ""; if (!D.brandM) D.brand = ""; }
+    } else if (sel) { if (!D.catM) D.cat = "other"; if (!D.unitM) D.unit = "pcs"; if (!D.priceM) D.price = ""; if (!D.brandM) D.brand = ""; if (!D.storeM) D.store = ""; }
     if (!groPicked && document.activeElement === q) {
       sg.innerHTML = groList.map(function (o, k) {
         if (o.custom) return '<button type="button" class="gro-sg" role="option" id="gro-opt-' + k + '" data-k="' + k + '" aria-selected="' + (k === groHi) + '"><span class="nm">Add “' + escapeHtml(o.name) + "”<small>New item, goes to Other</small></span>" + groCchip("other") + "</button>";
@@ -8134,10 +8385,15 @@
     if (key !== groDraftKey || dr.hidden) {
       groDraftKey = key;
       dr.innerHTML = (brands.length ? '<div class="gro-brands" role="group" aria-label="Brand"><span class="lbl">Brand</span>' + brands.map(function (b) { return '<button type="button" class="gro-chip" data-gbrand="' + escapeAttr(b) + '" aria-pressed="false">' + escapeHtml(b) + "</button>"; }).join("") + "</div>" : "") +
+        '<div class="gro-stpick" id="gro-d-stores" role="group" aria-label="Store"></div>' +
         '<div class="gro-fields"><div class="gro-stp" role="group" aria-label="Quantity"><button type="button" data-gq="-1" aria-label="Less">&minus;</button><input id="gro-d-qty" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity" /><button type="button" data-gq="1" aria-label="More">+</button></div>' +
         '<select class="gro-sel" id="gro-d-unit" aria-label="Unit">' + groUnitOpts("") + '</select><label class="gro-pricebox"><span>' + escapeHtml(groCurrency()) + '</span><input id="gro-d-price" type="number" min="0" step="any" inputmode="decimal" placeholder="Price" aria-label="Price per unit in ' + escapeAttr(groCurrency()) + '" /></label>' +
         '<select class="gro-sel cat" id="gro-d-cat" aria-label="Aisle">' + groCatOpts("") + "</select></div>";
       dr.hidden = false;
+      groDraftPicker = groMountStorePicker(document.getElementById("gro-d-stores"), {
+        get: function () { return groDraft.store; },
+        set: function (id) { groDraft.store = id; groDraft.storeM = true; groPicked = true; groUpdateDraft(); }
+      });
     }
     groSyncDraft(true);
   }
@@ -8147,15 +8403,16 @@
     if (document.activeElement !== g("gro-d-qty")) g("gro-d-qty").value = D.qty;
     g("gro-d-unit").value = D.unit; g("gro-d-cat").value = D.cat;
     if (document.activeElement !== g("gro-d-price")) g("gro-d-price").value = D.price === "" ? "" : D.price;
+    if (groDraftPicker && !groDraftPicker.adding()) groDraftPicker.draw();
     document.querySelectorAll("#gro-draft [data-gbrand]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-gbrand") === D.brand ? "true" : "false"); });
   }
   function groAddDraft() {
     var q = document.getElementById("gro-q"), text = q.value.trim(), D = groDraft; if (!text) { q.focus(); return; }
     if (!groSel) { groList = groSuggest(text); groSel = groList[groHi] || groList[0]; }
     var name = groSel.custom ? groSel.name : groSel.item.name, item = null;
-    var f = { name: name, brand: D.brand, cat: D.cat, qty: parseFloat(D.qty) || 1, unit: D.unit, price: D.price === "" ? null : D.price };
+    var f = { name: name, brand: D.brand, cat: D.cat, qty: parseFloat(D.qty) || 1, unit: D.unit, price: D.price === "" ? null : D.price, store: byId(state.grocery.stores, D.store) ? D.store : "" };
     groView = "list";
-    groUndoable("Added " + (f.brand ? f.brand + " " : "") + name + " to " + GRO_CATN[f.cat], function () {
+    groUndoable("Added " + (f.brand ? f.brand + " " : "") + name + " to " + GRO_CATN[f.cat] + (f.store ? " · " + groStoreName(f.store) : ""), function () {
       item = groAddToList(f); groLearn(f); groFlash = item.id; groShut = {};
     });
     groResetDraft(); q.focus();
@@ -8170,22 +8427,33 @@
       '<div class="field"><label for="ge-name">Item</label><input id="ge-name" type="text" name="name" maxlength="120" value="' + escapeAttr(it.name) + '" required /></div>' +
       '<div class="field"><label for="ge-brand">Brand</label><input id="ge-brand" type="text" name="brand" maxlength="60" value="' + escapeAttr(it.brand) + '" placeholder="Any brand" /></div>' +
       '<div class="field"><label for="ge-cat">Aisle</label><select id="ge-cat" name="cat">' + groCatOpts(it.cat) + "</select></div>" +
+      '<div class="field"><label id="ge-st-l">Store</label><div class="gro-stpick" id="ge-stores" role="group" aria-labelledby="ge-st-l"></div></div>' +
       '<div class="todo-two"><div class="field"><label for="ge-qty">Quantity</label><input id="ge-qty" type="number" name="qty" min="0" step="any" inputmode="decimal" value="' + it.qty + '" /></div>' +
       '<div class="field"><label for="ge-unit">Unit</label><select id="ge-unit" name="unit">' + groUnitOpts(it.unit) + "</select></div></div>" +
       '<div class="field"><label for="ge-price">Price per unit (' + cur + ')</label><input id="ge-price" type="number" name="price" min="0" step="any" inputmode="decimal" value="' + (it.price == null ? "" : it.price) + '" placeholder="Optional" /></div>' +
       '<button type="button" class="btn plain" data-cmp style="margin-bottom:10px">' + icon("scale") + " Compare sizes</button>" +
       '<button type="submit" class="btn primary">Save</button><button type="button" class="btn danger" style="margin-top:10px" data-del>Delete</button></form>';
     openModal(html);
+    var curStore = byId(state.grocery.stores, it.store) ? it.store : "", priceTouched = false;
+    document.getElementById("ge-price").addEventListener("input", function () { priceTouched = true; });
+    groMountStorePicker(document.getElementById("ge-stores"), {
+      get: function () { return curStore; },
+      set: function (id) {
+        curStore = id;
+        var nm = groStr(document.getElementById("ge-name").value, 120).toLowerCase(), e = nm ? groLearned(nm) : null;
+        if (!priceTouched && id && e && e.sp && e.sp[id]) document.getElementById("ge-price").value = e.sp[id]; // that store's last price
+      }
+    });
     document.querySelector("[data-close]").addEventListener("click", closeModal);
     document.querySelector("[data-cmp]").addEventListener("click", function () {
       var f = new FormData(document.getElementById("gro-edit"));
-      closeModal(); openGroceryCompare({ name: groStr(f.get("name"), 120) || it.name, qty: groPos(f.get("qty")) || it.qty, unit: String(f.get("unit")), price: groPos(f.get("price")) });
+      closeModal(); openGroceryCompare({ name: groStr(f.get("name"), 120) || it.name, qty: groPos(f.get("qty")) || it.qty, unit: String(f.get("unit")), price: groPos(f.get("price")), store: curStore });
     });
     document.querySelector("[data-del]").addEventListener("click", function () { closeModal(); groUndoable("Removed " + it.name, function () { state.grocery.items = state.grocery.items.filter(function (x) { return x.id !== it.id; }); }); });
     document.getElementById("gro-edit").addEventListener("submit", function (e) {
       e.preventDefault();
       var f = new FormData(e.target), name = groStr(f.get("name"), 120); if (!name) return;
-      var n = normalizeGroItem(Object.assign({}, it, { name: name, brand: f.get("brand"), cat: f.get("cat"), qty: f.get("qty"), unit: f.get("unit"), price: f.get("price") }), false);
+      var n = normalizeGroItem(Object.assign({}, it, { name: name, brand: f.get("brand"), cat: f.get("cat"), qty: f.get("qty"), unit: f.get("unit"), price: f.get("price"), store: curStore }), false);
       Object.keys(n).forEach(function (k) { it[k] = n[k]; });
       groLearn(it); groFlash = it.id; closeModal(); groSave();
     });
@@ -8196,16 +8464,21 @@
   function openGroceryComplete() {
     var G = state.grocery, got = G.items.filter(function (i) { return i.status === "got"; }), na = G.items.filter(function (i) { return i.status === "unavailable"; }), pend = G.items.filter(function (i) { return i.status === "pending"; });
     if (!got.length) return;
-    var tot = groItemsTotal(got);
+    var tot = groItemsTotal(got), cnt = {}, topId = "", topN = 0;
+    got.forEach(function (i) { if (i.store && byId(G.stores, i.store)) { cnt[i.store] = (cnt[i.store] || 0) + 1; if (cnt[i.store] > topN) { topN = cnt[i.store]; topId = i.store; } } });
+    var defStore = !topN ? "" : topN * 2 > got.length ? topId : "__mixed"; // most of the basket from one store, otherwise a mix
+    var storeOpts = '<option value=""' + (defStore === "" ? " selected" : "") + ">No store</option>" + G.stores.map(function (s) { return '<option value="' + escapeAttr(s.id) + '"' + (defStore === s.id ? " selected" : "") + ">" + escapeHtml(s.name) + "</option>"; }).join("") + '<option value="__mixed"' + (defStore === "__mixed" ? " selected" : "") + ">Mixed (several stores)</option>";
     var html = '<div class="modal-head"><h3>Complete this trip?</h3><button type="button" class="icon-btn ghost" data-close aria-label="Close" style="width:30px;height:30px">' + icon("x") + "</button></div>" +
       '<p class="footnote" style="margin:-6px 0 14px">' + got.length + " collected go to History. " + (na.length ? na.length + " unavailable stay" : "Nothing unavailable") + " on your list" + (pend.length ? ", along with " + pend.length + " not picked yet" : "") + ".</p>" +
       '<div class="gro-stats"><div class="gro-stat ok"><b>' + got.length + '</b><span>Collected</span></div><div class="gro-stat na"><b>' + na.length + '</b><span>Unavailable</span></div><div class="gro-stat"><b>' + pend.length + "</b><span>To find</span></div></div>" +
       '<p style="margin:0 0 16px;font-size:13.5px;color:var(--ink-2)">Trip total: <b>' + (tot ? fmtMoney(tot) : "no prices set") + "</b>" + (tot && got.some(function (i) { return !i.price; }) ? " (some items have no price)" : "") + "</p>" +
+      (G.stores.length ? '<div class="field"><label for="gc-store">Store for this trip</label><select id="gc-store">' + storeOpts + "</select></div>" : "") +
       '<button type="button" class="btn primary" data-ok>Complete trip</button><button type="button" class="btn plain" style="margin-top:10px" data-close>Keep shopping</button>';
     openModal(html);
     document.querySelectorAll("[data-close]").forEach(function (b) { b.addEventListener("click", closeModal); });
     document.querySelector("[data-ok]").addEventListener("click", function () {
-      var trip = normalizeGroTrip({ id: uid(), date: todoStamp(), total: tot, items: got });
+      var sv = document.getElementById("gc-store") ? document.getElementById("gc-store").value : "", ss = byId(G.stores, sv);
+      var trip = normalizeGroTrip({ id: uid(), date: todoStamp(), total: tot, items: got, store: ss ? ss.id : "", storeName: ss ? ss.name : sv === "__mixed" ? "Mixed" : "" });
       G.trips.unshift(trip); G.items = G.items.filter(function (i) { return i.status !== "got"; });
       groView = "list"; groOpenTrip = null; closeModal(); groSave();
       celebrateGroceryTrip(got.length);
@@ -8216,7 +8489,7 @@
     if (!trip || !trip.total) return;
     var st = todoStackEl(), o = st.querySelector(".gro-offer"); if (o) o.remove();
     var d = document.createElement("div"); d.className = "todo-offer gro-offer"; d.setAttribute("role", "status");
-    d.innerHTML = "<div><b>Log this trip as an expense?</b><small>" + fmtMoney(trip.total) + " · " + trip.items.length + (trip.items.length === 1 ? " item" : " items") + '</small></div><div class="row"><button class="go" type="button">Log as expense</button><button class="no" type="button">Not now</button></div>';
+    d.innerHTML = "<div><b>Log this trip as an expense?</b><small>" + fmtMoney(trip.total) + (groTripStore(trip) ? " · " + escapeHtml(groTripStore(trip)) : "") + " · " + trip.items.length + (trip.items.length === 1 ? " item" : " items") + '</small></div><div class="row"><button class="go" type="button">Log as expense</button><button class="no" type="button">Not now</button></div>';
     d.querySelector(".go").addEventListener("click", function () { d.remove(); groLogExpense(trip.id); });
     d.querySelector(".no").addEventListener("click", function () { d.remove(); });
     st.insertBefore(d, st.firstChild);
@@ -8224,9 +8497,10 @@
   }
   function groLogExpense(tripId) { // the app's own Add Transaction sheet, filled in; nothing is saved until the person saves it
     var t = byId(state.grocery.trips, tripId); if (!t || !t.total || t.expenseTxId) return;
+    var sn = groTripStore(t), mixed = sn === "Mixed" && !t.store;
     openTransactionForm(null, {
-      amount: t.total, merchant: "", categoryId: byId(state.categories, "groceries") ? "groceries" : "", date: t.date.slice(0, 10),
-      note: "Grocery trip, " + t.items.length + (t.items.length === 1 ? " item" : " items"),
+      amount: t.total, merchant: sn && !mixed ? sn : "", categoryId: byId(state.categories, "groceries") ? "groceries" : "", date: t.date.slice(0, 10),
+      note: "Grocery trip, " + t.items.length + (t.items.length === 1 ? " item" : " items") + (mixed ? ", mixed stores" : ""),
       onSave: function (rec) { var tt = byId(state.grocery.trips, tripId); if (tt) tt.expenseTxId = rec.id; }
     });
     setTimeout(function () { var m = document.querySelector('#tx-form input[name="merchant"]'); if (m) m.focus(); }, 30);
@@ -8241,7 +8515,7 @@
   function groCompute(opts) { // opts: [{label, size, unit, price}] -> per-row results plus the verdict
     var rows = opts.map(function (o, i) {
       var f = GRO_UF[o.unit] || ["pcs", 1], size = groPos(o.size), price = groPos(o.price), base = size ? size * f[1] : 0;
-      return { i: i, label: o.label || "Option " + String.fromCharCode(65 + i), fam: f[0], size: size, unit: o.unit, price: price, ok: !!(size && price), rate: size && price ? price / base : null };
+      return { i: i, label: o.label || "Option " + String.fromCharCode(65 + i), store: groStoreName(o.store), fam: f[0], size: size, unit: o.unit, price: price, ok: !!(size && price), rate: size && price ? price / base : null };
     });
     var count = {}, fam = null, best = 0;
     rows.forEach(function (r) { if (r.ok) count[r.fam] = (count[r.fam] || 0) + 1; });
@@ -8261,14 +8535,14 @@
   function groCompareResultHtml(res) {
     if (!res.n) return '<p class="footnote">Enter a size and a price for at least two options to see the price per ' + "kg, L or unit.</p>";
     var h = "";
-    if (res.n > 1) h += '<p class="gro-verdict" id="gro-verdict">' + (res.saving > 0 ? "<b>" + escapeHtml(res.cheapest.label) + "</b> is cheapest: it saves " + groPct(res.saving) + " per " + res.unit + " compared with the dearest." : "All options cost the same per " + res.unit + ".") + "</p>";
+    if (res.n > 1) h += '<p class="gro-verdict" id="gro-verdict">' + (res.saving > 0 ? "<b>" + escapeHtml(res.cheapest.label) + "</b>" + (res.cheapest.store ? " at <b>" + escapeHtml(res.cheapest.store) + "</b>" : "") + " is cheapest: it saves " + groPct(res.saving) + " per " + res.unit + " compared with the dearest." : "All options cost the same per " + res.unit + ".") + "</p>";
     else h += '<p class="footnote">Add one more option to compare.</p>';
     res.rows.forEach(function (r) {
       if (!r.ok) return;
       var sz = groQty(r.size) + " " + escapeHtml(r.unit);
-      if (!r.comparable) { h += '<div class="gro-res bad"><div class="who"><b>' + escapeHtml(r.label) + "</b><small>" + sz + " · " + fmtMoney(r.price) + '</small></div><div class="rt"><small>Different kind, not compared</small></div></div>'; return; }
+      if (!r.comparable) { h += '<div class="gro-res bad"><div class="who"><b>' + escapeHtml(r.label) + "</b><small>" + (r.store ? escapeHtml(r.store) + " · " : "") + sz + " · " + fmtMoney(r.price) + '</small></div><div class="rt"><small>Different kind, not compared</small></div></div>'; return; }
       var per = (r.fam === "wt" || r.fam === "vol") ? "= " + fmtMoney(r.rate / 10) + " per 100 " + (r.fam === "wt" ? "g" : "ml") : "";
-      h += '<div class="gro-res' + (r.isBest && res.n > 1 && res.saving > 0 ? " best" : "") + '"><div class="who"><b>' + escapeHtml(r.label) + "</b><small>" + sz + " · " + fmtMoney(r.price) + (per ? " · " + per : "") + '</small></div><div class="rt">' + fmtMoney(groRound(r.rate)) + " / " + res.unit +
+      h += '<div class="gro-res' + (r.isBest && res.n > 1 && res.saving > 0 ? " best" : "") + '"><div class="who"><b>' + escapeHtml(r.label) + "</b><small>" + (r.store ? escapeHtml(r.store) + " · " : "") + sz + " · " + fmtMoney(r.price) + (per ? " · " + per : "") + '</small></div><div class="rt">' + fmtMoney(groRound(r.rate)) + " / " + res.unit +
         "<small>" + (res.n < 2 || res.saving === 0 ? "" : r.isBest ? "Cheapest" : "+" + groPct(r.more) + " more") + "</small></div></div>";
     });
     return h;
@@ -8276,14 +8550,15 @@
   function openGroceryCompare(seed) {
     var cur = escapeHtml(groCurrency()), opts = [];
     var u0 = seed && seed.unit && GRO_UF[seed.unit] ? seed.unit : "kg";
-    opts.push({ label: seed ? "Current" : "", size: seed && seed.price ? 1 : "", unit: u0, price: seed && seed.price ? seed.price : "" });
-    opts.push({ label: "", size: "", unit: u0, price: "" });
+    opts.push({ label: seed ? "Current" : "", size: seed && seed.price ? 1 : "", unit: u0, price: seed && seed.price ? seed.price : "", store: seed && byId(state.grocery.stores, seed.store) ? seed.store : "" });
+    opts.push({ label: "", size: "", unit: u0, price: "", store: "" });
     function rowHtml(o, i) {
       return '<div class="gro-opt" data-i="' + i + '"><div class="gro-opt-h"><input type="text" data-f="label" maxlength="40" placeholder="Option ' + String.fromCharCode(65 + i) + ' (brand or size, optional)" aria-label="Option ' + (i + 1) + ' name" value="' + escapeAttr(o.label) + '" />' +
         (opts.length > 2 ? '<button type="button" class="gro-x" data-rm="' + i + '" aria-label="Remove option ' + (i + 1) + '">' + icon("x") + "</button>" : "") + "</div>" +
         '<div class="gro-opt-row"><label>Size<input type="number" data-f="size" min="0" step="any" inputmode="decimal" placeholder="500" value="' + escapeAttr(o.size) + '" aria-label="Option ' + (i + 1) + ' size" /></label>' +
         '<label>Unit<select data-f="unit" aria-label="Option ' + (i + 1) + ' unit">' + groUnitOpts(o.unit) + "</select></label>" +
-        '<label>Price<input type="number" data-f="price" min="0" step="any" inputmode="decimal" placeholder="' + cur + '" value="' + escapeAttr(o.price) + '" aria-label="Option ' + (i + 1) + ' price in ' + cur + '" /></label></div></div>';
+        '<label>Price<input type="number" data-f="price" min="0" step="any" inputmode="decimal" placeholder="' + cur + '" value="' + escapeAttr(o.price) + '" aria-label="Option ' + (i + 1) + ' price in ' + cur + '" /></label></div>' +
+        (state.grocery.stores.length ? '<label class="gro-opt-st">Store<select data-f="store" aria-label="Option ' + (i + 1) + ' store"><option value="">No store</option>' + state.grocery.stores.map(function (s) { return '<option value="' + escapeAttr(s.id) + '"' + (s.id === o.store ? " selected" : "") + ">" + escapeHtml(s.name) + "</option>"; }).join("") + "</select></label>" : "") + "</div>";
     }
     function draw() { document.getElementById("gro-opts").innerHTML = opts.map(rowHtml).join(""); document.getElementById("gro-addopt").hidden = opts.length >= 6; out(); }
     function out() { document.getElementById("gro-cmp-out").innerHTML = groCompareResultHtml(groCompute(opts)); }
@@ -8299,10 +8574,10 @@
       var row = e.target.closest(".gro-opt"); if (!row) return; var o = opts[+row.getAttribute("data-i")], f = e.target.getAttribute("data-f"); if (!o || !f) return;
       o[f] = e.target.value; out();
     });
-    sheet.addEventListener("change", function (e) { var row = e.target.closest(".gro-opt"); if (row && e.target.getAttribute("data-f") === "unit") { opts[+row.getAttribute("data-i")].unit = e.target.value; out(); } });
+    sheet.addEventListener("change", function (e) { var row = e.target.closest(".gro-opt"); if (row && e.target.getAttribute("data-f") === "unit") { opts[+row.getAttribute("data-i")].unit = e.target.value; out(); } else if (row && e.target.getAttribute("data-f") === "store") { opts[+row.getAttribute("data-i")].store = e.target.value; out(); } });
     sheet.addEventListener("click", function (e) {
       var rm = e.target.closest("[data-rm]"); if (rm) { opts.splice(+rm.getAttribute("data-rm"), 1); draw(); return; }
-      if (e.target.closest("#gro-addopt") && opts.length < 6) { var last = opts[opts.length - 1]; opts.push({ label: "", size: "", unit: last ? last.unit : "kg", price: "" }); draw(); var all = sheet.querySelectorAll('.gro-opt [data-f="size"]'); if (all.length) all[all.length - 1].focus(); }
+      if (e.target.closest("#gro-addopt") && opts.length < 6) { var last = opts[opts.length - 1]; opts.push({ label: "", size: "", unit: last ? last.unit : "kg", price: "", store: "" }); draw(); var all = sheet.querySelectorAll('.gro-opt [data-f="size"]'); if (all.length) all[all.length - 1].focus(); }
     });
     setTimeout(function () { var s = sheet.querySelector('.gro-opt [data-f="size"]'); if (s) s.focus(); }, 30);
   }
