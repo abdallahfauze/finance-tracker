@@ -3713,7 +3713,7 @@
     var nav = state.nav, pages = [];
     var fixed = fixedOrder(currentSpace);
     (fixed || nav.order).forEach(function (k) { if (fixed || !navIsHidden(k) || tempTabs.indexOf(k) !== -1) pages.push([k, NAV_ICONS[k]]); });
-    if (!fixed && BULK_TEST_TAB) pages.push(["bulktest", NAV_ICONS.bulktest]); // the test area sits last on the Money dial when enabled; hidden now that Import transactions exists (set BULK_TEST_TAB = true to bring it back)
+    if (!fixed && BULK_TEST_TAB) pages.push(["bulktest", NAV_ICONS.bulktest]); // the test area sits last on the Money dial when enabled; hidden now that Import transactions exists (set BULK_TEST_TAB = false to bring it back)
     DIAL_PAGES = pages; DIAL_N = pages.length; dialItems = []; trackEl.innerHTML = "";
     pages.forEach(function (p) {
       var b = document.createElement("button");
@@ -11429,8 +11429,7 @@
   }
 
   function btBadges(r) {
-    var h = '<span class="bt-b bank">' + escapeHtml(btBankName(r.bank)) + "</span>";
-    h += '<span class="bt-b ' + (r.confidence === "high" ? "hi" : r.confidence === "medium" ? "med" : "low") + '">' + r.confidence + "</span>";
+    var h = '<span class="bt-b ' + (r.confidence === "high" ? "hi" : r.confidence === "medium" ? "med" : "low") + '">' + r.confidence + "</span>";
     r.flags.forEach(function (f) { h += '<span class="bt-b ' + (f === "Could not read" || f === "Missing amount" ? "low" : "med") + '">' + escapeHtml(f) + "</span>"; });
     if (r.type === "transfer" && r.own !== "pair" && (!r.bankCard || !r.toAcct)) h += '<span class="bt-b med">' + (r.bankCard || r.toAcct ? "Other leg missing: choose the other account" : "Other leg missing: choose both accounts") + "</span>";
     if (r.tlike && (r.tBad || (cfg.mode === "import" && r.tMissing))) h += '<span class="bt-b med">' + escapeHtml(r.tBad || r.tMissing) + "</span>";
@@ -11555,7 +11554,6 @@
         h += '<div class="field"><label>Category</label><select data-f="cat">' + btCatOptions(r.categoryId) + "</select></div>";
         h += '<div class="field"><label>Account</label><select data-f="acct">' + btAcctOptions(r.bankCard) + "</select></div>";
       }
-      h += '<div class="field"><label>Bank</label><select data-f="bank">' + btBankOptions(r.bank) + "</select></div>";
       h += "</div>";
     }
     h += btOrigHtml(r) + "</div>";
@@ -11584,7 +11582,7 @@
   }
 
   function btTableHtml(rows) {
-    var h = '<div class="bt-tablewrap"><table class="bt-table"><thead><tr><th></th><th>Date</th><th>Time</th><th>In/Out</th><th>Amount</th><th>Merchant</th><th>Note</th><th>Category</th><th>Account</th><th>Bank</th><th>Status</th><th></th></tr></thead><tbody>';
+    var h = '<div class="bt-tablewrap"><table class="bt-table"><thead><tr><th></th><th>Date</th><th>Time</th><th>In/Out</th><th>Amount</th><th>Merchant</th><th>Note</th><th>Category</th><th>Account</th><th>Status</th><th></th></tr></thead><tbody>';
     rows.forEach(function (r) {
       h += '<tr class="bt-r' + (r.unreadable ? " bad" : "") + '" data-id="' + r.id + '">';
       h += '<td><input type="checkbox" class="bt-tick" data-f="tick" aria-label="Tick to add this row"' + (r.tick ? " checked" : "") + (btCanAdd(r) ? "" : " disabled") + "></td>";
@@ -11602,11 +11600,10 @@
         h += '<td><select data-f="cat">' + btCatOptions(r.categoryId) + "</select></td>";
         h += '<td><select data-f="acct">' + btAcctOptions(r.bankCard) + "</select></td>";
       }
-      h += '<td><select data-f="bank">' + btBankOptions(r.bank) + "</select></td>";
       h += '<td><div class="bt-l4" data-b="badges"></div></td>';
       h += '<td><button type="button" class="bt-link" data-act="orig" aria-expanded="' + !!bt.open[r.id] + '">' + (bt.open[r.id] ? "Hide" : "Original") + "</button></td></tr>";
-      if (btSugHtml(r)) h += '<tr class="bt-or" data-id="' + r.id + '"><td></td><td colspan="11">' + btSugHtml(r) + "</td></tr>";
-      if (bt.open[r.id]) h += '<tr class="bt-or" data-for="' + r.id + '"><td></td><td colspan="11">' + btOrigBody(r) + "</td></tr>";
+      if (btSugHtml(r)) h += '<tr class="bt-or" data-id="' + r.id + '"><td></td><td colspan="10">' + btSugHtml(r) + "</td></tr>";
+      if (bt.open[r.id]) h += '<tr class="bt-or" data-for="' + r.id + '"><td></td><td colspan="10">' + btOrigBody(r) + "</td></tr>";
     });
     return h + "</tbody></table></div>";
   }
@@ -11698,7 +11695,7 @@
     var st = btS();
     el.innerHTML = '<div class="card bt-top">' + (cfg.head || ('<h2>Bulk Test</h2>' + '<p class="bt-note">' + icon("alert") + '<span>Test area: nothing here is added to your real transactions.</span></p>')) +
       '<textarea id="' + P + '-input" class="bt-input" rows="14" spellcheck="false" aria-label="Paste bank messages" placeholder="Paste many bank SMS messages here, one after another."></textarea>' +
-      '<div class="bt-actions"><select id="' + P + '-bank" aria-label="Bank"><option value="auto">Bank: Auto</option>' + BulkParse.BANKS.filter(function (b) { return b[0] !== "unknown"; }).map(function (b) { return '<option value="' + b[0] + '"' + (st.bank === b[0] ? " selected" : "") + ">" + b[1] + "</option>"; }).join("") + "</select>" +
+      '<div class="bt-actions">' +
       '<button type="button" class="btn primary bt-paste" data-act="paste">' + icon("clipboard") + "<span>Paste</span></button>" +
       '<button type="button" class="btn primary" data-act="parse">' + icon("search") + "<span>Parse</span></button>" +
       '<button type="button" class="btn plain" data-act="clear-input">' + icon("x") + "<span>Clear</span></button>" +
@@ -11720,7 +11717,7 @@
 
   function btParse(text) {
     var st = btS();
-    var rows = BulkParse.parseAll(text, { now: new Date(), categories: state.categories, learned: st.learned, bank: st.bank, acctOf: btAcctOfDigits, names: btNames() });
+    var rows = BulkParse.parseAll(text, { now: new Date(), categories: state.categories, learned: st.learned, bank: "auto", acctOf: btAcctOfDigits, names: btNames() });
     if (cfg.mode === "import") rows.forEach(function (r) { r.importKey = btMakeKey(r); if (r.kind === "fee" && !/fee/i.test(btCatName(r.categoryId) + " " + r.categoryId)) r.categoryId = ""; });
     rows.forEach(function (r) { r.bankCard = btResolveAccount(r); r.toAcct = r.type === "transfer" ? btAcctOfDigits(r.beneAcct) : ""; btInitPickers(r); r.tick = !r.unreadable && btCanAdd(r); r.dup = ""; });
     bt.rows = rows; bt.open = {}; bt.editing = {}; bt.confirmClear = false;
@@ -11884,7 +11881,6 @@
     el.addEventListener("change", function (e) {
       var t = e.target;
       if (t.id === P + "-names") { btS().names = t.value.trim(); btSave(); return; }
-      if (t.id === P + "-bank") { var st = btS(); st.bank = t.value; btSave(); bt.rows.forEach(function (r) { r.bank = t.value === "auto" ? r.bankGuess : t.value; }); btRefresh(); return; }
       var bulk = t.getAttribute && t.getAttribute("data-bulk");
       if (bulk) { var v = t.value; t.value = ""; if (v !== "") btBulk(bulk, v); return; }
       var f = t.getAttribute && t.getAttribute("data-f"); if (!f) return;
@@ -12053,7 +12049,7 @@
       var st = impStatus(rec), c = impCounts(rec);
       h += '<div class="imp-hrow" data-batch="' + escapeAttr(rec.id) + '"><div class="imp-ht"><b>' + escapeHtml(impFmtWhen(rec.at)) + '</b><span class="bt-b ' + (st === "Active" ? "hi" : st === "Undone" ? "" : "med") + '">' + st + "</span></div>";
       h += '<div class="bt-ts">' + rec.count + " transactions · " + rec.expenses + " expense" + (rec.expenses === 1 ? "" : "s") + ", " + rec.income + " income, " + rec.transfers + " transfer" + (rec.transfers === 1 ? "" : "s") + ", " + rec.fees + " fee" + (rec.fees === 1 ? "" : "s") + "</div>";
-      h += '<div class="bt-ts">Out ' + btFmt(rec.totalOut) + " · In " + btFmt(rec.totalIn) + (rec.bankLabels && rec.bankLabels.length ? " · " + escapeHtml(rec.bankLabels.join(", ")) : "") + "</div>";
+      h += '<div class="bt-ts">Out ' + btFmt(rec.totalOut) + " · In " + btFmt(rec.totalIn) + "</div>";
       if (rec.undone) h += '<div class="bt-why">Undone. Those messages can be imported again.</div>';
       else h += '<div class="bt-ts">' + c.exist + " of " + c.total + " still in your transactions" + (c.edited ? ", " + c.edited + " edited since" : "") + "</div>";
       var bid = escapeAttr(rec.id);
