@@ -1687,6 +1687,25 @@
   .vh-down { color: var(--critical); } .vh-up { color: var(--ink-muted); }
   .vh-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .vh-btn { width: auto; flex: 1 1 130px; padding: 10px 12px; font-size: 12px; min-height: 42px; }
+  .sy-verdict { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 6px; font-size: 16px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+  .sy-dot { flex: none; width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; background: var(--ink-muted); }
+  .sy-verdict[data-state="ok"] .sy-dot { background: var(--good); }
+  .sy-verdict[data-state="warn"] .sy-dot { background: var(--warning); }
+  .sy-verdict[data-state="bad"] .sy-dot { background: var(--critical); }
+  .sy-small { margin: 0 0 10px; font-size: 12px; line-height: 1.45; color: var(--ink-muted); overflow-wrap: anywhere; }
+  .sy-small:empty, .sy-result:empty { display: none; }
+  .sy-result { margin: 0 0 12px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+  .sy-result[data-kind="bad"] { color: var(--critical); } .sy-result[data-kind="ok"] { color: var(--good); }
+  .sy-acts { display: grid; gap: 10px; }
+  .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+  .sy-dl { margin: 0; }
+  .sy-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .sy-row:first-child { border-top: none; padding-top: 0; }
+  .sy-row dt { flex: 1 1 140px; color: var(--ink-muted); }
+  .sy-row dd { flex: 1 1 170px; margin: 0; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .sy-err { display: block; margin-top: 2px; color: var(--critical); font-weight: 600; font-size: 12px; }
+  .sy-err-line { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--critical); overflow-wrap: anywhere; }
+  .sy-err-line:empty { display: none; }
   .sync-notices { position: fixed; z-index: 70; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 460px; top: calc(70px + env(safe-area-inset-top)); display: grid; gap: 8px; pointer-events: none; }
   .sync-notice { pointer-events: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 18px; background: var(--page); color: var(--ink); border-left: 4px solid var(--warning); box-shadow: 0 10px 28px rgba(0,0,0,.28); font-size: 13px; line-height: 1.45; font-weight: 600; animation: todo-rise .25s ease; }
   .sn-text { overflow-wrap: anywhere; }
@@ -2418,7 +2437,12 @@
   var HIST_MAX = 15, HIST_AUTO_MAX = 8, HIST_DB = "ledger.financeTracker.history";
   var histMem = [], histDb = null, histLoaded = false, histPersisted = {}, histOpenP = null, histCtr = 0, histDone = {};
   var cloudDailyTried = false, cloudHistWarned = false, cloudHist = { status: "idle", items: [], err: "" }, histExpanded = "";
-  syncLoad();
+  /* Sync diagnostics: what the cloud connection is doing right now (memory) plus a small copy of the last session's outcome (localStorage). */
+  var DIAG_KEY = "ledger.financeTracker.syncDiag", DOC_LIMIT = 1048576, DOC_WARN = 800000, NOSNAP_MS = 15000, FETCH_MS = 20000;
+  var syncDiag = { listener: "off", listenerAt: 0, listenerErr: null, signInAt: 0, cacheSnaps: 0, snapAt: 0, snapRev: 0, snapSavedAt: "", snapDevice: "", snapExists: null,
+    pushAt: 0, pushOutcome: "", pushErr: null, pushFails: 0, size: 0, sizeAt: 0, cloud: null, cloudErr: null, checkedAt: 0, prev: null };
+  var noSnapTimer = null, diagNoticed = {}, lastResumeCheck = 0, syncBusy = null, syncResult = "", syncResultKind = "";
+  syncLoad(); diagLoad();
 
   var state = load();
   if (assignCategorySlots()) save();
@@ -2771,7 +2795,8 @@
     var rhash = hashData(data), rrev = metaRev(data);
     var remote = normalizeState(data);
     var differs = hashData(state) !== hashData(remote);
-    if (syncDirty || opts.conflict) {
+    if (opts.forced) { /* the caller already saved the copy it is about to replace to Version history */ }
+    else if (syncDirty || opts.conflict) {
       if (differs) { histSnap("conflict", state); syncNotice("conflict", "Another device saved newer changes. Your local changes were kept in Version history", [{ label: "View history", fn: openHistoryFromNotice }], "alert"); }
     } else if (baseKnown !== "exists" && differs) histSnap("before-sync", state);
     else if (fewerRecords(countsOf(remote), countsOf(state))) histSnap("before-sync", state, { minGapMs: 300000 });
@@ -2794,8 +2819,9 @@
 
   function onCloudSnapshot(snap) {
     if (snap.metadata.hasPendingWrites) return; // our own optimistic write echoing back
-    if (snap.metadata.fromCache) return;        // a cached copy can be days old: never act on it, wait for the server
+    if (snap.metadata.fromCache) { syncDiag.cacheSnaps++; return; } // a cached copy can be days old: never act on it, wait for the server
     var data = snap.data();
+    diagSnapshot(data);
     if (!data) { // the server confirms there is no document: a brand-new account, seed it
       gSynced = true; baseKnown = "none"; baseRev = 0; baseHash = ""; lastCounts = null; syncPersist();
       pushToCloud(); setTimeout(guideMaybeStart, 0); return;
@@ -2839,7 +2865,8 @@
     if (pushRunning) { pushAgain = true; return; }
     pushRunning = true; clearTimeout(retryTimer);
     var seq = saveSeq, ref = db.collection("users").doc(syncUid), wrote = null, conflict = null, refused = null;
-    db.runTransaction(function (tx) {
+    syncDiag.pushAt = Date.now(); syncDiag.pushOutcome = "trying";
+    return db.runTransaction(function (tx) {
       wrote = null; conflict = null; refused = null;
       return tx.get(ref).then(function (snap) {
         var cloud = snap.exists ? snap.data() : null, cRev = cloud ? metaRev(cloud) : 0;
@@ -2852,18 +2879,29 @@
         if (denested.length) { lastDenested = denested.slice(0, 5).join(", ") + (denested.length > 5 ? " (+" + (denested.length - 5) + " more)" : ""); try { console.warn("Nested arrays were flattened before saving:", lastDenested); } catch (e) {} }
         payload.meta = { rev: rev, savedAt: new Date().toISOString(), deviceId: deviceId(), writer: getSessionId() };
         wrote = { rev: rev, payload: payload }; inflightRev = rev;
+        diagSize(payload);
         tx.set(ref, payload);
       });
     }).then(function () {
       pushRunning = false; retryDelay = 4000;
+      syncDiag.pushFails = 0; syncDiag.pushErr = null;
+      syncDiag.pushOutcome = conflict ? "held: the cloud had newer changes" : refused ? "held: far fewer records than before" : wrote ? "ok" : "nothing to send";
+      diagClear("push"); diagPersist();
       if (conflict) adoptRemote(conflict, { conflict: true });
       else if (refused) onShrinkRefused(refused);
       else if (wrote) onPushed(wrote, seq);
       if (pushAgain) { pushAgain = false; pushToCloud(); }
+      syncUiRefresh();
     }).catch(function (err) {
       pushRunning = false; pushAgain = false; inflightRev = 0;
       try { console.error("Cloud sync failed (will retry):", err); } catch (e) {}
+      var d = syncDiag; d.pushErr = errInfo(err); d.pushOutcome = "failed"; d.pushFails++; diagPersist();
+      if (d.pushFails >= 3) {
+        var big = d.size > DOC_LIMIT || /invalid-argument|resource-exhausted|too large|exceeds/i.test((d.pushErr.code || "") + " " + (d.pushErr.message || ""));
+        diagNotice("push", "Your latest changes could not be saved to the cloud after " + d.pushFails + " tries" + (d.pushErr.code ? " (" + d.pushErr.code + ")" : "") + ". They are safe on this device." + (big ? " Your data may be too large for the cloud." : ""));
+      }
       schedulePushRetry();
+      syncUiRefresh();
     });
   }
   function schedulePushRetry() {
@@ -2871,8 +2909,9 @@
     retryTimer = setTimeout(pushToCloud, retryDelay);
     retryDelay = Math.min(retryDelay * 2, 120000);
   }
-  window.addEventListener("online", function () { retryDelay = 4000; pushToCloud(); });
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") pushToCloud(); });
+  window.addEventListener("online", function () { retryDelay = 4000; pushToCloud(); lastResumeCheck = 0; syncResume("online"); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { pushToCloud(); syncResume("visible"); } });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) syncResume("pageshow"); });
 
   function onPushed(wrote, seq) {
     baseRev = wrote.rev; baseKnown = "exists"; baseHash = lastEchoRev === wrote.rev ? lastEchoHash : ""; explicitPending = false;
@@ -2901,6 +2940,344 @@
     for (var i = 0; i < histMem.length; i++) if (histMem[i].hash === h) { e = histMem[i]; break; }
     if (!e) { openHistoryFromNotice(); return; }
     confirmRestoreVersion(e);
+  }
+
+  /* ---------- sync diagnostics, "Sync now", and Settings > Sync ----------
+     Everything the cloud connection does is recorded here so a failure is never silent: the listener state, the last server copy,
+     the last save attempt and its real error, and the size of the one document that holds all the data. */
+  function errInfo(err) {
+    var code = err && err.code ? String(err.code) : "", msg = err && err.message ? String(err.message) : (err ? String(err) : "");
+    return { code: code.slice(0, 80), message: msg.slice(0, 400) };
+  }
+  function errText(e) { return e ? (e.code ? e.code + (e.message ? ": " + e.message : "") : (e.message || "")) : ""; }
+  function docBytes(obj) {
+    try { var s = JSON.stringify(obj); return typeof TextEncoder !== "undefined" ? new TextEncoder().encode(s).length : s.length; } catch (e) { return 0; }
+  }
+  function fmtKB(n) { return (n >= 10240 ? Math.round(n / 1024) : Math.round(n / 102.4) / 10).toLocaleString() + " KB"; }
+  function fmtClock(ts) { return ts ? new Date(ts).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", second: "2-digit" }) : "never"; }
+  function shortDev(id) { return !id ? "unknown" : id === deviceId() ? "this device" : String(id).slice(0, 12); }
+  function diagPersist() {
+    var d = syncDiag;
+    lsSet(DIAG_KEY, JSON.stringify({ listener: d.listener, listenerAt: d.listenerAt, listenerErr: d.listenerErr, snapAt: d.snapAt, snapRev: d.snapRev, snapSavedAt: d.snapSavedAt, snapDevice: d.snapDevice,
+      pushAt: d.pushAt, pushOutcome: d.pushOutcome, pushErr: d.pushErr, pushFails: d.pushFails, size: d.size, sizeAt: d.sizeAt, denested: lastDenested, savedAt: Date.now() }));
+  }
+  function diagLoad() { try { var o = JSON.parse(lsGet(DIAG_KEY) || "null"); if (o && typeof o === "object") syncDiag.prev = o; } catch (e) {} }
+  function diagNotice(id, text) { // shown once per problem; it comes back only after the problem has cleared and happened again
+    if (diagNoticed[id]) return;
+    if (onSettings() && settingsView === "sync") return; // the Sync page is already showing it
+    diagNoticed[id] = true;
+    syncNotice(id, text, [{ label: "Details", fn: openSyncFromNotice }], "alert");
+  }
+  function diagClear(id) { diagNoticed[id] = false; syncNoticeClear(id); }
+  function diagSize(payload) {
+    var d = syncDiag; d.size = docBytes(payload); d.sizeAt = Date.now();
+    if (d.size > DOC_WARN) diagNotice("size", "Your data is " + fmtKB(d.size) + ". The cloud keeps it in one document with a limit of 1,024 KB, so saving will start failing if it grows much more.");
+  }
+  function diagSnapshot(data) {
+    var d = syncDiag, m = (data && data.meta) || {};
+    d.listener = "delivered"; d.listenerAt = Date.now(); d.listenerErr = null; d.snapAt = Date.now(); d.snapExists = !!data;
+    d.snapRev = data ? metaRev(data) : 0; d.snapSavedAt = typeof m.savedAt === "string" ? m.savedAt : ""; d.snapDevice = typeof m.deviceId === "string" ? m.deviceId : "";
+    clearTimeout(noSnapTimer); diagClear("listener"); diagClear("nosnap"); diagPersist(); syncUiRefresh();
+  }
+
+  /* ----- a fresh read of the cloud copy (never the cache) ----- */
+  function syncFetchCloud() {
+    if (!cloudEnabled || !db || !auth || !auth.currentUser) return Promise.reject({ code: "signed-out", message: "Not signed in." });
+    var ref = db.collection("users").doc(auth.currentUser.uid);
+    return new Promise(function (resolve, reject) {
+      var done = false, t = setTimeout(function () { if (!done) { done = true; reject({ code: "timeout", message: "The cloud did not answer within " + Math.round(FETCH_MS / 1000) + " seconds." }); } }, FETCH_MS);
+      var p; try { p = ref.get({ source: "server" }); } catch (e) { done = true; clearTimeout(t); reject(errInfo(e)); return; }
+      p.then(function (snap) {
+        if (done) return; done = true; clearTimeout(t);
+        if (snap.metadata && snap.metadata.fromCache) reject({ code: "from-cache", message: "Only an offline copy was available, not the cloud." });
+        else resolve(snap.exists ? snap.data() : null);
+      }, function (err) { if (done) return; done = true; clearTimeout(t); reject(errInfo(err)); });
+    });
+  }
+  function cloudSummary(data) {
+    if (!data) return { exists: false, at: Date.now(), counts: countsOf({}) };
+    var n = null; try { n = normalizeState(JSON.parse(JSON.stringify(data))); } catch (e) {}
+    var m = data.meta || {};
+    return { exists: true, at: Date.now(), rev: metaRev(data), hash: hashData(data), nhash: n ? hashData(n) : "", counts: countsOf(n || data), savedAt: typeof m.savedAt === "string" ? m.savedAt : "", deviceId: typeof m.deviceId === "string" ? m.deviceId : "", size: docBytes(data) };
+  }
+  // How this device relates to a cloud summary: "none" (no cloud copy) | "same" | "local" (this device is ahead) | "cloud" (the cloud is ahead) | "both"
+  function syncRelation(c) {
+    if (!c || !c.exists) return "none";
+    var dirty = syncDirty || explicitPending;
+    var newer = baseKnown !== "exists" || c.rev > baseRev || (c.rev === baseRev && !!baseHash && c.hash !== baseHash);
+    if (c.nhash && hashData(state) === c.nhash) return "same";
+    if (!newer && !dirty) return "same";
+    if (newer && dirty) return "both";
+    return newer ? "cloud" : "local";
+  }
+  function waitPushIdle(ms) {
+    var t0 = Date.now();
+    return new Promise(function (res) { (function tick() { if ((!pushRunning && !pushAgain) || Date.now() - t0 > ms) return res(); setTimeout(tick, 150); })(); });
+  }
+  // Acts on a fresh cloud copy with the same rules as the live listener, except that when BOTH sides changed nothing is touched.
+  function syncApply(data, c, rel) {
+    if (rel === "none") { gSynced = true; baseKnown = "none"; baseRev = 0; baseHash = ""; lastCounts = null; syncPersist(); pushToCloud(); setTimeout(guideMaybeStart, 0); return "pushed"; }
+    if (rel === "same") {
+      if (syncDirty || baseKnown !== "exists" || baseRev !== c.rev) adoptRemote(data, { forced: true });
+      else { gSynced = true; if (!baseHash) { baseHash = c.hash; syncPersist(); } }
+      return "same";
+    }
+    if (rel === "cloud") { adoptRemote(data, {}); return "adopted"; }
+    if (rel === "local") { gSynced = true; pushToCloud(); return "pushed"; }
+    diagNotice("both", "This device and the cloud both have changes the other does not. Nothing was overwritten. Open Sync to choose which copy to keep.");
+    return "both";
+  }
+  // apply:false only reads and reports (the Sync page); apply:true also acts (Sync now, refresh, coming back to the app).
+  function syncNow(reason, opts) {
+    opts = opts || {};
+    if (syncBusy) return syncBusy;
+    var p = syncFetchCloud().then(function (data) {
+      var d = syncDiag, c = cloudSummary(data); d.cloud = c; d.cloudErr = null; d.checkedAt = Date.now();
+      var rel = syncRelation(c), out = rel;
+      if (opts.apply) out = syncApply(data, c, rel);
+      return { rel: rel, out: out };
+    }, function (err) {
+      var d = syncDiag; d.cloudErr = errInfo(err); d.cloud = null; d.checkedAt = Date.now();
+      return { error: d.cloudErr };
+    }).then(function (r) {
+      if (r.out !== "pushed") return r;
+      return waitPushIdle(25000).then(function () { r.pushed = syncDiag.pushOutcome; return r; });
+    }).then(function (r) { // after acting, read again so the verdict shows what the cloud really holds now
+      if (r.error || (r.out !== "pushed" && r.out !== "adopted")) return r;
+      return syncFetchCloud().then(function (data) { syncDiag.cloud = cloudSummary(data); return r; }, function () { return r; });
+    }).catch(function (e) { return { error: errInfo(e) }; }).then(function (r) {
+      syncBusy = null; syncDiag.localSize = docBytes(state); syncDiag.sizeAt = syncDiag.sizeAt || Date.now(); diagPersist(); syncUiRefresh(); return r;
+    });
+    syncBusy = p; syncUiRefresh();
+    return p;
+  }
+  function syncResume(reason) { // back in the app: a suspended listener may have missed changes, so look at the server directly
+    if (!cloudEnabled || !auth || !auth.currentUser || auth.currentUser.uid !== syncUid || !db) return;
+    var now = Date.now(); if (now - lastResumeCheck < 8000) return; lastResumeCheck = now;
+    if (syncDiag.listener === "error") attachListener(syncUid);
+    syncNow(reason, { apply: true }).then(function (r) { if (r.error) pushToCloud(); });
+  }
+
+  /* ----- plain-language status ----- */
+  function syncVerdict() { // -> { state: ok|warn|bad|wait|off, text, small }
+    var d = syncDiag, small = [];
+    if (!cloudEnabled) return { state: "off", text: "Cloud sync is not available on this device", small: "The sync library did not load, so your data is kept on this device only." };
+    if (!auth || !auth.currentUser) return { state: "off", text: "Not signed in", small: "Sign in to sync. Until then your data is kept on this device only." };
+    if (d.listener === "error" && d.listenerErr) small.push("Live connection: " + errText(d.listenerErr));
+    if (d.pushFails > 0 && d.pushErr) small.push("Last save failed: " + errText(d.pushErr));
+    if (d.cloudErr) return { state: "bad", text: "Cannot reach the cloud", small: [errText(d.cloudErr)].concat(small).join(" | ") };
+    if (!d.cloud) return { state: "wait", text: syncBusy ? "Checking the cloud…" : "Not checked yet", small: small.join(" | ") };
+    var rel = syncRelation(d.cloud), v;
+    if (rel === "same") v = { state: "ok", text: "In sync" };
+    else if (rel === "none") v = { state: "warn", text: "This device has newer changes not in the cloud", small0: "The cloud has no copy of your data yet." };
+    else if (rel === "local") v = { state: "warn", text: "This device has newer changes not in the cloud" };
+    else if (rel === "cloud") v = { state: "warn", text: "The cloud has newer changes" };
+    else v = { state: "bad", text: "This device and the cloud each have changes the other does not", small0: "Nothing is overwritten automatically. Choose which copy to keep below." };
+    if (v.small0) small.unshift(v.small0);
+    v.small = small.join(" | "); return v;
+  }
+  function syncHint() {
+    var d = syncDiag;
+    if (!cloudEnabled) return "Not available on this device.";
+    if (!auth || !auth.currentUser) return "Not signed in.";
+    if (d.pushFails >= 3) return "Changes are not reaching the cloud. Tap for details.";
+    if (d.listener === "error") return "The live connection to the cloud failed. Tap for details.";
+    if (d.cloudErr) return "Cannot reach the cloud. Tap for details.";
+    if (d.cloud) return syncVerdict().text + ". Check that this device matches the cloud.";
+    if (d.listener === "waiting") return "Waiting for the cloud…";
+    if (syncDirty) return "This device has changes not yet saved to the cloud.";
+    return "Connected. See the status, and check this device against the cloud.";
+  }
+  function syncUiRefresh() {
+    try {
+      if (onSettings() && settingsView === "sync") renderSettings();
+      else { var h = document.getElementById("sync-open-hint"); if (h) h.textContent = syncHint(); }
+    } catch (e) {}
+  }
+
+  /* ----- Settings > Sync (sub-page, same pattern as Version history) ----- */
+  function openSyncPage() {
+    settingsView = "sync"; syncResult = ""; syncResultKind = ""; syncDiag.localSize = docBytes(state);
+    document.getElementById("appbar-title").textContent = "Sync";
+    document.getElementById("appbar-sub").textContent = "Settings";
+    syncNow("open", { apply: false });
+    renderSettings(); scrollTop0();
+    var b = document.getElementById("sync-back"); if (b) b.focus({ preventScroll: true });
+  }
+  function closeSyncPage() {
+    if (settingsView !== "sync") return;
+    settingsView = "main"; setHeader("settings"); renderSettings(); scrollTop0();
+    var b = document.getElementById("sync-open"); if (b) b.focus({ preventScroll: true });
+  }
+  function openSyncFromNotice() { if (homeIsOpen()) closeHome(); if (!onSettings()) openSettingsPage(); openSyncPage(); }
+
+  function syncRow(label, value) { return '<div class="sy-row"><dt>' + escapeHtml(label) + '</dt><dd>' + value + '</dd></div>'; }
+  function syncCompareHtml(local, cloud, label) {
+    var cl = cloud && cloud.exists ? cloud.counts : null, h = '<table class="vh-detail" aria-label="' + escapeAttr(label || "This device compared with the cloud") + '"><thead><tr><th></th><th>This device</th><th>Cloud</th></tr></thead><tbody>';
+    [["transactions", "Transactions"], ["recurring", "Recurring"], ["loans", "Loans"], ["goals", "Goals"], ["cards", "Cards"]].forEach(function (r) {
+      h += '<tr><th scope="row">' + r[1] + '</th><td>' + local[r[0]] + '</td><td>' + (cl ? cl[r[0]] : "–") + '</td></tr>';
+    });
+    h += '<tr><th scope="row">Latest transaction</th><td>' + escapeHtml(fmtLatest(local.latest)) + '</td><td>' + (cl ? escapeHtml(fmtLatest(cl.latest)) : "–") + '</td></tr>';
+    h += '<tr><th scope="row">Last saved</th><td>' + escapeHtml(state.meta && state.meta.savedAt ? fmtWhen(state.meta.savedAt) : "–") + '</td><td>' + (cloud && cloud.exists && cloud.savedAt ? escapeHtml(fmtWhen(cloud.savedAt)) : "–") + '</td></tr>';
+    return h + '</tbody></table>';
+  }
+  function renderSyncPage() {
+    var d = syncDiag, v = syncVerdict(), busy = !!syncBusy || !!syncActing, fid = document.activeElement && document.activeElement.id;
+    var html = '<button type="button" class="nav-back" id="sync-back" aria-label="Back to Settings">' + icon("chevron", "chevron-flip") + '<span>Settings</span></button>';
+    html += '<div class="card"><h2>Sync</h2>';
+    html += '<p class="sy-verdict" id="sync-verdict" data-state="' + v.state + '" role="status" aria-live="polite"><span class="sy-dot" aria-hidden="true"></span><span>' + escapeHtml(v.text) + '</span></p>';
+    html += '<p class="sy-small" id="sync-small">' + escapeHtml(v.small || "") + '</p>';
+    html += '<p class="sy-result" id="sync-result" data-kind="' + escapeAttr(syncResultKind) + '" role="status" aria-live="polite">' + escapeHtml(syncResult) + '</p>';
+    html += '<div class="sy-acts"><button type="button" class="btn primary" id="sync-now" aria-disabled="' + busy + '">' + icon("refresh", "") + ' Sync now</button>';
+    html += '<button type="button" class="btn plain" id="sync-check" aria-disabled="' + busy + '">Check cloud</button></div>';
+    html += '<p class="footnote" style="margin:12px 0 0">Sync now reads the cloud copy fresh, then brings this device up to date or sends this device\'s changes. If both sides changed, it changes nothing and lets you choose.</p>';
+    html += '</div>';
+    html += '<div class="card"><h2>This device and the cloud</h2>' + syncCompareHtml(countsOf(state), d.cloud, "This device compared with the cloud");
+    html += d.cloud ? '<p class="footnote" style="margin:10px 0 0">Cloud read at ' + escapeHtml(fmtClock(d.cloud.at)) + '.</p>' : '<p class="footnote" style="margin:10px 0 0">The cloud has not been read yet.</p>';
+    html += '</div>';
+    // connection details in plain language
+    var live = d.listener === "delivered" ? "Working. Last cloud copy received " + fmtClock(d.snapAt) : d.listener === "waiting" ? "Waiting for the cloud since " + fmtClock(d.listenerAt) + (d.cacheSnaps ? " (only offline copies have arrived so far)" : "") : d.listener === "error" ? "Failed at " + fmtClock(d.listenerAt) + ": " + errText(d.listenerErr) : "Off";
+    var size = d.localSize || docBytes(state), cs = d.cloud && d.cloud.exists ? d.cloud.size : 0, bigNow = Math.max(size, cs);
+    var push = !d.pushAt ? "Nothing sent since the app opened" : fmtClock(d.pushAt) + " – " + (d.pushOutcome === "failed" ? "failed" : d.pushOutcome === "trying" ? "in progress" : d.pushOutcome);
+    html += '<div class="card"><h2>Connection details</h2><dl class="sy-dl">';
+    html += syncRow("Live connection", escapeHtml(live));
+    html += syncRow("Latest cloud copy seen live", d.snapAt ? "Version " + d.snapRev + ", saved " + escapeHtml(d.snapSavedAt ? fmtWhen(d.snapSavedAt) : "unknown") + " by " + escapeHtml(shortDev(d.snapDevice)) : "None yet");
+    html += syncRow("This device last synced to", baseKnown === "exists" ? "Version " + baseRev : baseKnown === "none" ? "No cloud copy existed" : "Never");
+    html += syncRow("Unsynced changes here", syncDirty ? "Yes" : "No");
+    html += syncRow("Ready to save to the cloud", gSynced ? "Yes" : "No, still waiting for the first cloud copy");
+    html += syncRow("Last save attempt", escapeHtml(push));
+    if (d.pushFails > 0) html += syncRow("Failed in a row", d.pushFails + (d.pushErr ? ' <small class="sy-err">' + escapeHtml(errText(d.pushErr)) + '</small>' : ""));
+    html += syncRow("Size of your data", escapeHtml(fmtKB(size)) + " of 1,024 KB" + (cs ? " (cloud copy " + escapeHtml(fmtKB(cs)) + ")" : "") + (bigNow > DOC_WARN ? ' <small class="sy-err">Getting close to the limit. Delete saved import texts (Import transactions > History) to free space.</small>' : ""));
+    if (lastDenested) html += syncRow("Repaired before saving", '<small>' + escapeHtml(lastDenested) + '</small>');
+    html += syncRow("This device", escapeHtml(deviceId()));
+    var pv = d.prev;
+    if (pv && (pv.pushErr || pv.listenerErr)) html += syncRow("Last time the app was open", '<small class="sy-err">' + escapeHtml(pv.pushErr ? "Save failed: " + errText(pv.pushErr) : "Live connection failed: " + errText(pv.listenerErr)) + '</small>');
+    html += '</dl></div>';
+    html += '<div class="card"><h2>Choose which copy to keep</h2><p class="footnote" style="margin-top:0">Use these only if the two copies disagree. Before anything is replaced, the copy that would be lost is saved to Version history, and you confirm first.</p>';
+    html += '<div class="sy-acts"><button type="button" class="btn plain" id="sync-use-cloud" aria-disabled="' + busy + '">Use the cloud copy on this device</button>';
+    html += '<button type="button" class="btn danger" id="sync-use-local" aria-disabled="' + busy + '">Use this device\'s data and replace the cloud copy</button></div></div>';
+    document.getElementById("tab-settings").innerHTML = html;
+    document.getElementById("sync-back").addEventListener("click", closeSyncPage);
+    document.getElementById("sync-now").addEventListener("click", syncNowClick);
+    document.getElementById("sync-check").addEventListener("click", syncCheckClick);
+    document.getElementById("sync-use-cloud").addEventListener("click", syncUseCloud);
+    document.getElementById("sync-use-local").addEventListener("click", syncUseLocal);
+    if (fid) { var f = document.getElementById(fid); if (f) f.focus({ preventScroll: true }); }
+  }
+  function setSyncResult(text, kind) { syncResult = text; syncResultKind = kind || ""; syncUiRefresh(); }
+  function describeSync(r) {
+    if (r.error) return ["Could not reach the cloud: " + errText(r.error) + ". Nothing was changed.", "bad"];
+    if (r.out === "same") return ["Already in sync.", "ok"];
+    if (r.out === "adopted") return ["This device was updated from the cloud.", "ok"];
+    if (r.out === "pushed") return r.pushed === "ok" ? ["This device's changes were saved to the cloud.", "ok"] : ["The cloud could not be updated" + (syncDiag.pushErr ? ": " + errText(syncDiag.pushErr) : "") + ". Your changes are safe on this device.", "bad"];
+    if (r.out === "both") return ["Both sides have changes, so nothing was changed. Choose which copy to keep below.", "bad"];
+    return ["Done.", "ok"];
+  }
+  function syncNowClick() {
+    if (syncBusy || syncActing) return;
+    setSyncResult("Syncing…", "");
+    syncNow("button", { apply: true }).then(function (r) { var t = describeSync(r); setSyncResult(t[0], t[1]); });
+  }
+  function syncCheckClick() {
+    if (syncBusy || syncActing) return;
+    setSyncResult("", "");
+    syncNow("check", { apply: false }).then(function (r) { if (r.error) setSyncResult("Could not reach the cloud: " + errText(r.error), "bad"); });
+  }
+
+  /* ----- the two explicit, confirmed actions ----- */
+  var syncActing = false;
+  function syncModal(title, body, yesLabel, yesFn) {
+    var html = '<div class="modal-head"><h3>' + escapeHtml(title) + '</h3></div>' + body;
+    html += '<div class="sy-err-line" id="sync-modal-err" role="alert"></div>';
+    html += '<button type="button" class="btn danger" style="margin-top:12px" data-sy-yes>' + escapeHtml(yesLabel) + '</button>';
+    html += '<button type="button" class="btn plain" style="margin-top:10px" data-sy-no>Cancel</button>';
+    openModal(html);
+    document.querySelector("[data-sy-no]").addEventListener("click", closeModal);
+    document.querySelector("[data-sy-yes]").addEventListener("click", function () { yesFn(); });
+    var b = document.querySelector("[data-sy-no]"); if (b) b.focus();
+  }
+  function syncUseCloud() {
+    if (syncBusy || syncActing) return;
+    syncActing = true; setSyncResult("Reading the cloud copy…", "");
+    syncFetchCloud().then(function (data) {
+      syncActing = false;
+      if (!data) { setSyncResult("", ""); showMessage("The cloud has no copy of your data, so there is nothing to use. Use this device's data instead to create it."); return; }
+      var c = cloudSummary(data); syncDiag.cloud = c; syncDiag.cloudErr = null; setSyncResult("", "");
+      var body = '<p style="font-size:14.5px;color:var(--ink-2);margin:0 0 10px">The cloud copy replaces the data on this device. Your current data on this device is saved to Version history first, so you can get it back.</p>' + syncCompareHtml(countsOf(state), c);
+      syncModal("Use the cloud copy on this device?", body, "Use the cloud copy", function () {
+        var kept = histSnap("before-use-cloud", state);
+        if (!kept) { document.getElementById("sync-modal-err").textContent = "Could not save your current data to Version history, so nothing was changed."; return; }
+        closeModal();
+        adoptRemote(data, { forced: true });
+        syncDiag.cloud = c; diagPersist();
+        syncNotice("usedcloud", "This device now has the cloud copy. What was here before is in Version history.", [{ label: "View history", fn: openHistoryFromNotice }], "status", 9000);
+        setSyncResult("This device now has the cloud copy.", "ok");
+      });
+    }, function (err) { syncActing = false; syncDiag.cloudErr = errInfo(err); setSyncResult("Could not read the cloud: " + errText(err) + ". Nothing was changed.", "bad"); });
+  }
+  function syncUseLocal() {
+    if (syncBusy || syncActing) return;
+    syncActing = true; setSyncResult("Reading the cloud copy…", "");
+    syncFetchCloud().then(function (data) {
+      syncActing = false;
+      var c = cloudSummary(data); syncDiag.cloud = c; syncDiag.cloudErr = null; setSyncResult("", "");
+      if (data) { // keep the cloud copy before anything can replace it
+        var kept = histSnap("cloud-kept", normalizeState(JSON.parse(JSON.stringify(data))));
+        if (!kept) { showMessage("Could not save the cloud copy to Version history, so nothing was changed."); return; }
+      }
+      var body = '<p style="font-size:14.5px;color:var(--ink-2);margin:0 0 10px">' + (data ? "The cloud copy is saved to Version history. Then the data on this device replaces it, and your other devices will receive it." : "The cloud has no copy yet. This device's data becomes the cloud copy.") + '</p>' + syncCompareHtml(countsOf(state), c);
+      syncModal("Replace the cloud copy?", body, "Replace the cloud copy", function () { syncForcePush(c); });
+    }, function (err) { syncActing = false; syncDiag.cloudErr = errInfo(err); setSyncResult("Could not read the cloud: " + errText(err) + ". Nothing was changed.", "bad"); });
+  }
+  // A forced write of this device's data. It only goes through if the cloud still holds exactly the copy the person was shown.
+  function syncForcePush(shown) {
+    var errEl = document.getElementById("sync-modal-err");
+    if (pushRunning) { if (errEl) errEl.textContent = "A save is in progress. Try again in a moment."; return; }
+    if (!auth || !auth.currentUser) return;
+    pushRunning = true; syncActing = true; clearTimeout(retryTimer);
+    var ref = db.collection("users").doc(auth.currentUser.uid), seq = saveSeq, wrote = null, stale = null;
+    db.runTransaction(function (tx) {
+      wrote = null; stale = null;
+      return tx.get(ref).then(function (snap) {
+        var cloud = snap.exists ? snap.data() : null, cRev = cloud ? metaRev(cloud) : 0;
+        if (shown.exists ? (!cloud || cRev !== shown.rev || hashData(cloud) !== shown.hash) : !!cloud) { stale = cloud; return; }
+        var payload = JSON.parse(JSON.stringify(state)), rev = Math.max(cRev, baseRev) + 1;
+        var dn = denestPayload(payload); if (dn.length) lastDenested = dn.slice(0, 5).join(", ");
+        payload.meta = { rev: rev, savedAt: new Date().toISOString(), deviceId: deviceId(), writer: getSessionId() };
+        wrote = { rev: rev, payload: payload }; inflightRev = rev; diagSize(payload);
+        tx.set(ref, payload);
+      });
+    }).then(function () {
+      pushRunning = false; syncActing = false;
+      if (stale !== null || (!wrote && shown.exists === false)) {
+        if (stale) histSnap("cloud-kept", normalizeState(JSON.parse(JSON.stringify(stale))));
+        closeModal(); setSyncResult("The cloud copy changed while you were deciding, so nothing was replaced. Check again.", "bad"); syncNow("check", { apply: false }); return;
+      }
+      if (!wrote) { closeModal(); setSyncResult("Nothing was replaced.", "bad"); return; }
+      gSynced = true; syncDiag.pushOutcome = "ok"; syncDiag.pushErr = null; syncDiag.pushFails = 0; syncDiag.pushAt = Date.now(); diagClear("push");
+      onPushed(wrote, seq); diagPersist(); closeModal();
+      setSyncResult("The cloud copy now matches this device. The previous cloud copy is in Version history.", "ok");
+      syncNotice("usedlocal", "The cloud now has this device's data. The previous cloud copy is in Version history.", [{ label: "View history", fn: openHistoryFromNotice }], "status", 9000);
+      syncNow("after-replace", { apply: false });
+    }).catch(function (err) {
+      pushRunning = false; syncActing = false; inflightRev = 0;
+      var e = errInfo(err); syncDiag.pushErr = e; syncDiag.pushOutcome = "failed"; diagPersist();
+      var el = document.getElementById("sync-modal-err");
+      if (el) el.textContent = "The cloud could not be updated: " + errText(e) + ". Nothing was changed in the cloud.";
+      syncUiRefresh();
+    });
+  }
+
+  /* ----- the header Refresh button: sync first, then reload only if nothing is pending ----- */
+  function refreshNow() {
+    if (!cloudEnabled || !auth || !auth.currentUser) { location.reload(); return; }
+    syncNow("refresh", { apply: true }).then(function (r) {
+      var clean = !r.error && r.out !== "both" && !syncDirty && !explicitPending && !pushRunning;
+      if (clean) { location.reload(); return; }
+      document.querySelectorAll("#appbar-refresh svg, #home-refresh svg").forEach(function (s) { s.classList.remove("spin-once"); });
+      var why = r.error ? "Could not reach the cloud (" + (r.error.code || errText(r.error)) + ")." : r.out === "both" ? "This device and the cloud both have changes." : "Changes on this device have not reached the cloud yet.";
+      syncNotice("refresh", "Not reloaded. " + why + " Your data is safe on this device.", [{ label: "Details", fn: openSyncFromNotice }, { label: "Reload anyway", fn: function () { location.reload(); } }], "alert");
+    });
   }
 
   /* ----- replace everything (restore / reset) as an explicit user action: snapshot first, then the normal save ----- */
@@ -2946,7 +3323,7 @@
   }
 
   /* ---------- Settings > Version history (sub-page, same pattern as Navigation) ---------- */
-  var HIST_KIND_TEXT = { daily: "First open today", synced: "Cloud copy when opened", auto: "Hourly while editing", conflict: "Kept after a sync conflict", blocked: "Held back: far fewer records", "last-synced": "Last synced copy", "before-restore": "Before a restore", "before-reset": "Before a reset", "before-sync": "Before a smaller version arrived", "before-import": "Before a bank-message import", "before-import-undo": "Before undoing an import", cloud: "Cloud daily snapshot" };
+  var HIST_KIND_TEXT = { daily: "First open today", synced: "Cloud copy when opened", auto: "Hourly while editing", conflict: "Kept after a sync conflict", blocked: "Held back: far fewer records", "last-synced": "Last synced copy", "before-restore": "Before a restore", "before-reset": "Before a reset", "before-sync": "Before a smaller version arrived", "before-import": "Before a bank-message import", "before-import-undo": "Before undoing an import", cloud: "Cloud daily snapshot", "before-use-cloud": "Before using the cloud copy", "cloud-kept": "Cloud copy kept before replacing it" };
   function fmtWhen(iso) {
     var d = new Date(iso); if (isNaN(d)) return String(iso);
     return d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
@@ -3062,13 +3439,29 @@
   function startSync(uid) {
     stopSync();
     if (syncUid !== uid) { syncUid = uid; baseRev = 0; baseKnown = ""; baseHash = ""; syncDirty = false; lastCounts = null; syncPersist(); }
+    syncDiag.signInAt = Date.now(); syncDiag.snapAt = 0; syncDiag.cacheSnaps = 0; syncDiag.cloud = null; syncDiag.cloudErr = null; syncDiag.pushFails = 0;
+    diagNoticed = {}; ["listener", "nosnap", "push", "both"].forEach(syncNoticeClear);
+    attachListener(uid);
+  }
+  function attachListener(uid) {
+    if (unsubscribeSnapshot) { try { unsubscribeSnapshot(); } catch (e) {} unsubscribeSnapshot = null; }
+    var d = syncDiag; d.listener = "waiting"; d.listenerAt = Date.now(); d.listenerErr = null; diagPersist();
+    clearTimeout(noSnapTimer);
+    noSnapTimer = setTimeout(function () {
+      if (syncDiag.listener !== "waiting" || gSynced) return;
+      diagNotice("nosnap", (navigator.onLine === false ? "This device is offline, so it has not heard from the cloud yet." : "Still no answer from the cloud after " + Math.round(NOSNAP_MS / 1000) + " seconds.") + " Your changes are saved on this device, but your other devices may not see them yet.");
+    }, NOSNAP_MS);
     unsubscribeSnapshot = db.collection("users").doc(uid).onSnapshot(onCloudSnapshot, function (err) {
-      console.error("Cloud sync listener error:", err);
+      try { console.error("Cloud sync listener error:", err); } catch (e) {}
+      var e2 = errInfo(err); d.listener = "error"; d.listenerErr = e2; d.listenerAt = Date.now(); diagPersist();
+      diagNotice("listener", "The live connection to the cloud failed" + (e2.code ? " (" + e2.code + ")" : "") + ". Changes you make here are saved on this device, but other devices may not see them and newer changes may not arrive.");
+      syncUiRefresh();
     });
   }
 
   function stopSync() {
     if (unsubscribeSnapshot) { unsubscribeSnapshot(); unsubscribeSnapshot = null; }
+    clearTimeout(noSnapTimer); syncDiag.listener = "off";
     gSynced = false; clearTimeout(retryTimer); // a new sign-in must wait for its own first server snapshot before writing
   }
 
@@ -3110,6 +3503,10 @@
     firebase.initializeApp(firebaseConfig);
     auth = firebase.auth();
     db = firebase.firestore();
+    // Some networks and iOS Safari builds block or silently stall Firestore's streaming (WebChannel) connection, which leaves the live
+    // listener without any answer. Auto-detect makes the SDK fall back to long-polling when the stream cannot connect. It only changes
+    // how the first connection is chosen, and must be set before any other Firestore call.
+    try { if (typeof db.settings === "function") db.settings({ experimentalAutoDetectLongPolling: true }); } catch (e) { try { console.warn("Firestore settings not applied:", e); } catch (x) {} }
     // No offline persistence on purpose: its on-disk cache served stale documents as the first snapshot and replayed old queued
     // writes on reconnect, both of which could overwrite newer cloud data. Offline edits live in localStorage and are pushed (through
     // the conflict check) once the first server snapshot is in.
@@ -4133,7 +4530,7 @@
   ["appbar-refresh", "home-refresh"].forEach(function (id) {
     document.getElementById(id).addEventListener("click", function (e) {
       e.currentTarget.querySelector("svg").classList.add("spin-once");
-      location.reload();
+      refreshNow();
     });
   });
 
@@ -4201,6 +4598,7 @@
     if (document.getElementById("modal-overlay").classList.contains("open")) closeModal();
     else if (onSettings() && settingsView === "nav") closeNavPage();
     else if (onSettings() && settingsView === "history") closeHistoryPage();
+    else if (onSettings() && settingsView === "sync") closeSyncPage();
   });
 
   /* Custom confirm dialog — window.confirm() is blocked inside a sandboxed iframe
@@ -7199,6 +7597,7 @@
   function renderSettings() {
     if (settingsView === "nav") return renderNavPage();
     if (settingsView === "history") return renderHistoryPage();
+    if (settingsView === "sync") return renderSyncPage();
     var html = '';
 
     html += '<div class="card"><h2>Currency</h2><select id="currency-select">';
@@ -7253,6 +7652,10 @@
     html += '<p class="footnote" style="margin-top:0">Adds an Import transactions button at the top of the Transactions page. Paste bank messages, review them, then add them. A copy of your data goes into Version history first, and every import can be undone. The pasted text is kept with each import (in History) until you delete it.</p>';
     html += '</div>';
 
+    html += '<div class="card"><h2>Sync</h2>';
+    html += '<button type="button" class="nav-open" id="sync-open"><span class="nav-open-text"><span class="nav-open-title">Sync status and tools</span><span class="nav-open-hint" id="sync-open-hint">' + escapeHtml(syncHint()) + '</span></span>' + icon("chevron") + '</button>';
+    html += '</div>';
+
     html += '<div class="card"><h2>Version history</h2>';
     html += '<button type="button" class="nav-open" id="hist-open"><span class="nav-open-text"><span class="nav-open-title">Version history</span><span class="nav-open-hint">' + histMem.length + ' saved on this device. Restore an earlier copy of your data.</span></span>' + icon("chevron") + '</button>';
     html += '</div>';
@@ -7281,6 +7684,7 @@
     document.getElementById("open-calc").addEventListener("click", function () { openCalculator(); });
     document.getElementById("nav-open").addEventListener("click", openNavPage);
     document.getElementById("hist-open").addEventListener("click", openHistoryPage);
+    document.getElementById("sync-open").addEventListener("click", openSyncPage);
     document.getElementById("gro-stores-open").addEventListener("click", function () { openGroStores(); });
     document.getElementById("currency-select").addEventListener("change", function (e) {
       state.settings.currency = e.target.value;
