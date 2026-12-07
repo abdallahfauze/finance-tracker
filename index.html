@@ -2413,7 +2413,7 @@
   var CLOUD_DAILY_KEY = "ledger.financeTracker.cloudDaily";
   var baseRev = 0, baseKnown = "", baseHash = "", syncDirty = false, lastCounts = null, lastSyncedJson = "", lastSavedJson = "", syncUid = "";
   var saveSeq = 0, explicitPending = false, pushRunning = false, pushAgain = false, inflightRev = 0, retryTimer = null, retryDelay = 4000;
-  var lastEchoRev = -1, lastEchoHash = "", sessionId = "", deviceIdMem = "";
+  var lastDenested = "", lastEchoRev = -1, lastEchoHash = "", sessionId = "", deviceIdMem = "";
   var COUNT_KEYS = ["transactions", "recurring", "loans", "goals", "cards"];
   var HIST_MAX = 15, HIST_AUTO_MAX = 8, HIST_DB = "ledger.financeTracker.history";
   var histMem = [], histDb = null, histLoaded = false, histPersisted = {}, histOpenP = null, histCtr = 0, histDone = {};
@@ -2433,6 +2433,15 @@
     if (!parsed.categories || !parsed.categories.length) parsed.categories = defaultState().categories;
     if (!parsed.transactions) parsed.transactions = [];
     if (parsed.importHistory !== undefined && !Array.isArray(parsed.importHistory)) delete parsed.importHistory; // optional: only present once something was imported
+    // Import history used to store each created transaction as an [id, sig] pair. An array inside an array is rejected by Firestore
+    // ("Nested arrays are not supported"), which made every cloud write fail. Convert old rows to {id, sig} so undo keeps working.
+    if (parsed.importHistory) parsed.importHistory = parsed.importHistory.filter(function (r) { return r && typeof r === "object"; }).map(function (r) {
+      if (Array.isArray(r.items)) r.items = r.items.map(function (it) {
+        if (Array.isArray(it)) return { id: String(it[0] == null ? "" : it[0]), sig: String(it[1] == null ? "" : it[1]) };
+        return it && typeof it === "object" ? it : null;
+      }).filter(Boolean);
+      return r;
+    });
     if (!parsed.recurring) parsed.recurring = [];
     if (!parsed.loans) parsed.loans = [];
     if (!parsed.goals) parsed.goals = [];
@@ -2808,6 +2817,20 @@
     adoptRemote(data, {});
   }
 
+  // Last line of defence: Firestore rejects an array that directly contains another array. Walk the payload and turn any inner array
+  // into a JSON string so a write can never fail on this again. Returns the paths that were changed (shown in Settings > Sync).
+  function denestPayload(root) {
+    var fixed = [];
+    (function walk(v, path) {
+      if (Array.isArray(v)) {
+        for (var i = 0; i < v.length; i++) {
+          if (Array.isArray(v[i])) { fixed.push(path + "[" + i + "]"); v[i] = JSON.stringify(v[i]); }
+          else walk(v[i], path + "[" + i + "]");
+        }
+      } else if (v && typeof v === "object") Object.keys(v).forEach(function (k) { walk(v[k], path ? path + "." + k : k); });
+    })(root, "");
+    return fixed;
+  }
   function pushToCloud() {
     if (!cloudEnabled || isApplyingRemoteUpdate || !auth || !auth.currentUser) return;
     if (!gSynced || !baseKnown) return;         // never write before the first server snapshot has been applied
@@ -2825,6 +2848,8 @@
         if (bad) { refused = bad; return; }
         // Firestore rejects any field valued `undefined`; the JSON round trip strips those defensively.
         var payload = JSON.parse(JSON.stringify(state)), rev = Math.max(cRev, baseRev) + 1;
+        var denested = denestPayload(payload);
+        if (denested.length) { lastDenested = denested.slice(0, 5).join(", ") + (denested.length > 5 ? " (+" + (denested.length - 5) + " more)" : ""); try { console.warn("Nested arrays were flattened before saving:", lastDenested); } catch (e) {} }
         payload.meta = { rev: rev, savedAt: new Date().toISOString(), deviceId: deviceId(), writer: getSessionId() };
         wrote = { rev: rev, payload: payload }; inflightRev = rev;
         tx.set(ref, payload);
@@ -11963,7 +11988,7 @@
     if (rawTruncated) raw = raw.slice(0, IMPORT_RAW_MAX);
     var s = b.stats;
     var rec = { id: batch, at: new Date().toISOString(), count: b.txs.length, expenses: s.expenses, income: s.income, transfers: s.transfers, fees: s.fees, totalOut: s.totalOut, totalIn: s.totalIn,
-      bankLabels: Object.keys(s.banks), items: b.txs.map(function (t) { return [t.id, impSig(t)]; }), undone: false, rawText: raw };
+      bankLabels: Object.keys(s.banks), items: b.txs.map(function (t) { return { id: t.id, sig: impSig(t) }; }), undone: false, rawText: raw };
     if (rawTruncated) rec.rawTruncated = true;
     state.importHistory = [rec].concat(impHistory()).slice(0, IMPORT_HISTORY_MAX); // trimming drops history rows only, never transactions
     impCapRaw();
@@ -11976,7 +12001,7 @@
   function impCounts(rec) {
     var byId = {}; state.transactions.forEach(function (t) { byId[t.id] = t; });
     var items = rec.items || [], exist = 0, edited = 0;
-    items.forEach(function (it) { var t = byId[it[0]]; if (t) { exist++; if (impSig(t) !== it[1]) edited++; } });
+    items.forEach(function (it) { var t = it && byId[it.id]; if (t) { exist++; if (impSig(t) !== it.sig) edited++; } });
     return { exist: exist, edited: edited, total: items.length || rec.count };
   }
   function impStatus(rec) { if (rec.undone) return "Undone"; var c = impCounts(rec); return c.exist === c.total ? "Active" : "Partly removed"; }
