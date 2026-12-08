@@ -619,11 +619,14 @@
   .bt-today-l { stroke: var(--ink-muted); stroke-dasharray: 2 4; opacity: .7; }
   .bt-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
   .bt-line-dot { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-dasharray: 1 6; stroke-linecap: round; stroke-linejoin: round; }
-  .bt-line-act { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; opacity: .85; }
-  .bt-line-last { fill: none; stroke: var(--ink-muted); stroke-width: 2; stroke-linejoin: round; opacity: .8; }
+  .bt-pt { fill: var(--accent); }
+  /* Last month: long dashes in a per-accent complement colour (--bt-last is set from JS on .bt-card, see btApplyLastColor) */
+  .bt-line-last { fill: none; stroke: var(--bt-last, var(--ink-2)); stroke-width: 2; stroke-dasharray: 8 5; stroke-linecap: butt; stroke-linejoin: round; }
   .bt-lowc { fill: none; stroke: var(--critical); stroke-width: 1.8; }
   .bt-scl { stroke: var(--ink); stroke-width: 1.5; opacity: .55; }
-  .bt-scd { fill: var(--surface); stroke: var(--accent); stroke-width: 3; }
+  .bt-scd { fill: var(--surface); stroke: var(--accent); stroke-width: 3.5; cursor: grab; }
+  .bt-sch { fill: var(--accent); opacity: .16; }
+  .bt-grab { fill: transparent; cursor: ew-resize; }
   .bt-scg { fill: var(--ink-muted); stroke: var(--surface); stroke-width: 2; }
   .bt-nav { display: flex; gap: 8px; margin-top: 10px; }
   .bt-btn { flex: 1 1 0; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
@@ -634,7 +637,21 @@
   .bt-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .bt-chip { font: inherit; font-size: 12.5px; font-weight: 700; min-height: 36px; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
   .bt-chip[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); }
-  .bt-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .bt-chip svg, .bt-lg svg { flex: none; overflow: visible; }
+  .bt-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12px; color: var(--ink-muted); }
+  .bt-lg { display: inline-flex; align-items: center; gap: 6px; }
+  .bt-lg[hidden] { display: none; }
+  .bt-tabs { margin-top: 12px; }
+  .bt-tabs button { min-height: 40px; }
+  .bt-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .bt-dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+  .bt-pdot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); cursor: pointer; }
+  .bt-pdot.on { background: var(--accent); width: 18px; border-radius: 4px; }
+  .bt-pager { overflow: hidden; margin: 0 -3px; }
+  .bt-track { display: flex; align-items: flex-start; }
+  .bt-pane { flex: 0 0 100%; min-width: 0; box-sizing: border-box; padding: 0 3px 2px; }
+  .bt-pane[inert] { pointer-events: none; }
+  .bt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .bt-day { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
   .bt-h { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-muted); font-weight: 700; margin-bottom: 6px; }
   .bt-ev { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 14px; }
@@ -651,7 +668,7 @@
   .bt-wide { grid-column: 1 / -1; }
   .bt-k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-muted); font-weight: 700; }
   .bt-v { font-weight: 800; margin-top: 2px; overflow-wrap: anywhere; }
-  @media (prefers-reduced-motion: no-preference) { .bt-tip { transition: opacity .12s; } }
+  @media (prefers-reduced-motion: no-preference) { .bt-tip { transition: opacity .12s; } .bt-track { transition: transform .32s cubic-bezier(.3,.7,.2,1); } .bt-pager { transition: height .26s ease; } .bt-pdot { transition: width .2s, background .2s; } }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -1180,7 +1197,10 @@
   /* Balance Trend card, soft skin */
   :root[data-skin="soft"] .bt-chart { background: var(--page); box-shadow: var(--soft-inset); }
   :root[data-skin="soft"] .bt-tip { background: var(--page); border: none; box-shadow: var(--soft-raise-sm); }
-  :root[data-skin="soft"] .bt-scd, :root[data-skin="soft"] .bt-scg { fill: var(--page); }
+  :root[data-skin="soft"] .bt-scd { fill: var(--page); }
+  :root[data-skin="soft"] .bt-scg { fill: var(--page); }
+  :root[data-skin="soft"] .bt-pdot { background: var(--surface-2); box-shadow: var(--soft-inset); }
+  :root[data-skin="soft"] .bt-pdot.on { background: var(--accent); box-shadow: none; }
   :root[data-skin="soft"] .bt-scg { fill: var(--ink-muted); stroke: var(--page); }
   :root[data-skin="soft"] .bt-btn, :root[data-skin="soft"] .bt-chip { border: none; background: var(--page); box-shadow: var(--soft-raise-sm); }
   :root[data-skin="soft"] .bt-btn:active:not(:disabled) { box-shadow: var(--soft-inset); }
@@ -5247,7 +5267,7 @@
     // contributions set money aside rather than spend it - neither is real
     // spending or income, so both are excluded from these totals (but
     // still count toward each individual card's balance, see renderBankCardSummary).
-    var realTx = periodTx.filter(function (t) { return !t.isTransfer && !t.isGoalContribution; });
+    var realTx = periodTx.filter(isRealTx);
     var spent = realTx.filter(function (t) { return t.type === "expense"; }).reduce(function (s, t) { return s + t.amount; }, 0);
     var income = realTx.filter(function (t) { return t.type === "income"; }).reduce(function (s, t) { return s + t.amount; }, 0);
 
@@ -5947,28 +5967,42 @@
     return html;
   }
 
-  /* ---------- Balance Trend card (replaces the old Total Available Funds rows) ----------
-     One card for the picked month: a step-line of the projected debit balance
-     built from the fixed items (active recurring income / bills and loan
-     instalments) on their real due dates, plus five figures under it.
+  /* ---------- Balance Trend card (two pages: Balance | Spending) ----------
+     One card for the picked month with a small pager (tabs, dots, swipe).
+     Both pages draw ONE combined line per month:
+       - current month: SOLID = actual up to today, DOTTED = forecast from today
+         to month end (actual at today + fixed items due AFTER today);
+       - past month: SOLID actual for the whole month, no forecast;
+       - future month: DOTTED forecast only, from the opening balance.
      Data rules (mirrored by the Android app):
        - Opening = sum over debit cards of openingBalanceAt(card, monthStart).
-       - Fixed items count only when paid from a debit card or no card; a
-         recurring item / loan assigned to a CREDIT card does not move the debit
-         balance until the card bill is paid, so it is left out.
-       - Current balance = opening + actual income - actual expenses of debit
-         transactions in the month (internal transfers excluded); a future month
-         has no actuals, so it equals opening. */
+       - Fixed items = every ACTIVE recurring item and active loan instalment on
+         its due date, whatever card (or none) it is assigned to. Credit-card
+         items are included on their due date.
+       - Balance page, actual: opening + daily net of debit-card transactions
+         (internal own-debit transfers excluded). Forecast steps: +income /
+         -expenses of the fixed items. Current balance = opening + actual net of
+         the whole month (a future month equals opening).
+       - Spending page: cumulative spending by day using the Dashboard's own
+         "Spent" definition (isRealTx: expenses on any card, transfers and goal
+         contributions excluded). Forecast adds the fixed EXPENSES (all cards)
+         due after today.
+       - Last month: the previous month's combined line by the same rules. */
   var BT_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var btShowLast = false, btShowActual = true;
+  var btShowLast = false, btPage = 0;
   var btDay = 0, btDayKey = "";
   var btModel = null, btRO = null, btW = 0, btThemeWired = false;
   var BT_H = 290, BT_M = { l: 10, r: 52, t: 46, b: 26 };
+  var BT_GRAB = 24;      // half width (px) of the touch grab zone around the marker => 48px zone
+  var BT_SWIPE_MIN = 40; // px of horizontal travel that flips the page (or a quick flick)
+  var BT_PAGES = [{ k: "bal", p: "bt", label: "Balance", live: "Balance chart" }, { k: "sp", p: "sp", label: "Spending", live: "Spending chart" }];
 
   function btDim(y, m0) { return new Date(y, m0 + 1, 0).getDate(); }
   function btIso(y, m0, d) { return y + "-" + pad(m0 + 1) + "-" + pad(d); }
   function btDayLabel(m0, d) { return d + " " + BT_MON[m0]; }
-  function btFmtNum(v) { return Math.abs(v).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+  function btEl(P, name) { return document.getElementById(P.p + "-" + name); }
+  /* Same test the Dashboard uses for Spent / Income: transfers and goal contributions are not real spending. */
+  function isRealTx(t) { return !t.isTransfer && !t.isGoalContribution; }
 
   /* Dates (ISO) on which a schedule anchored at anchorISO falls inside month
      [monthStart, monthEnd). Same walk as occurrencesInRange (anchor = next due
@@ -6014,18 +6048,17 @@
   }
 
   /* Fixed items of the month: [{ day, name, amount (signed), kind }] sorted by day.
-     Only items paid from one of debitCards or from no card. */
-  function fixedItemsForMonth(monthStart, monthEnd, debitCards) {
+     Every ACTIVE recurring item and loan, any card or none (credit-card items included). */
+  function fixedItemsForMonth(monthStart, monthEnd) {
     var items = [];
-    function paysDebit(card) { return !card || debitCards.indexOf(card) !== -1; }
     state.recurring.forEach(function (r) {
-      if (!r.isActive || !paysDebit(r.bankCard)) return;
+      if (!r.isActive) return;
       fixedOccurrenceDates(r.nextDueDate, r.frequency, monthStart, monthEnd, r.startDate, r.endDate).forEach(function (d) {
         items.push({ day: +d.slice(8, 10), name: r.name, amount: r.kind === "income" ? r.amount : -r.amount, kind: r.kind === "income" ? "income" : "bill" });
       });
     });
     state.loans.forEach(function (l) {
-      if (!l.isActive || !paysDebit(l.bankCard)) return;
+      if (!l.isActive) return;
       loanOccurrenceDates(l, monthStart, monthEnd).forEach(function (d) {
         items.push({ day: +d.slice(8, 10), name: l.name, amount: -l.monthlyPayment, kind: "loan" });
       });
@@ -6034,17 +6067,20 @@
     return items;
   }
 
-  /* Projected balance per day (index 1..N): opening plus every fixed item up to and including that day. */
-  function btProjectedSeries(opening, items, N) {
-    var s = [], b = opening, i = 0;
-    for (var d = 1; d <= N; d++) {
-      while (i < items.length && items[i].day === d) { b += items[i].amount; i++; }
-      s[d] = b;
+  /* The combined line, index 1..N. Days up to lastActualDay take the actual series;
+     after that the line steps from the last actual value (or base when there are no
+     actuals) by delta(item) of each fixed item due on that day. */
+  function btCombine(base, actual, lastActualDay, items, N, delta) {
+    var line = [], run = lastActualDay ? actual[lastActualDay] : base, d;
+    for (d = 1; d <= lastActualDay; d++) line[d] = actual[d];
+    for (d = lastActualDay + 1; d <= N; d++) {
+      items.forEach(function (it) { if (it.day === d) run += delta(it); });
+      line[d] = run;
     }
-    return s;
+    return line;
   }
 
-  function btModelFor(activeKey, debitCards) {
+  function btMonthData(activeKey, debitCards) {
     var now = today();
     var y = +activeKey.slice(0, 4), m0 = +activeKey.slice(5, 7) - 1;
     var curKey = now.getFullYear() + "-" + pad(now.getMonth() + 1);
@@ -6053,43 +6089,134 @@
     var monthStart = btIso(y, m0, 1);
     var monthEnd = m0 === 11 ? btIso(y + 1, 0, 1) : btIso(y, m0 + 1, 1);
     var opening = debitCards.reduce(function (s, l) { return s + openingBalanceAt(l, monthStart); }, 0);
-    var items = fixedItemsForMonth(monthStart, monthEnd, debitCards);
-    var proj = btProjectedSeries(opening, items, N);
+    var items = fixedItemsForMonth(monthStart, monthEnd);
     var income = 0, expenses = 0;
     items.forEach(function (it) { if (it.amount > 0) income += it.amount; else expenses -= it.amount; });
 
     var lastActualDay = kind === "future" ? 0 : kind === "past" ? N : now.getDate();
-    var dayNet = [], monthNet = 0;
-    for (var d = 1; d <= N; d++) dayNet[d] = 0;
+    var dayNet = [], daySpend = [], monthNet = 0, d;
+    for (d = 1; d <= N; d++) { dayNet[d] = 0; daySpend[d] = 0; }
     if (kind !== "future") {
       state.transactions.forEach(function (t) {
-        if (debitCards.indexOf(t.bankCard) === -1) return;
         if (t.date < monthStart || t.date >= monthEnd) return;
+        var dd = +t.date.slice(8, 10);
+        if (t.type === "expense" && isRealTx(t)) daySpend[dd] += t.amount;
+        if (debitCards.indexOf(t.bankCard) === -1) return;
         if (isInternalTransfer(t, debitCards)) return;
         var v = t.type === "income" ? t.amount : t.type === "expense" ? -t.amount : 0;
         if (!v) return;
-        dayNet[+t.date.slice(8, 10)] += v; monthNet += v;
+        dayNet[dd] += v; monthNet += v;
       });
     }
-    var actual = null;
+    var actual = null, spendActual = null;
     if (lastActualDay) {
-      actual = []; var b = opening;
-      for (var d2 = 1; d2 <= lastActualDay; d2++) { b += dayNet[d2]; actual[d2] = b; }
+      actual = []; spendActual = []; var b = opening, c = 0;
+      for (d = 1; d <= lastActualDay; d++) { b += dayNet[d]; c += daySpend[d]; actual[d] = b; spendActual[d] = c; }
     }
-    var current = kind === "future" ? opening : opening + monthNet;
-
-    var py = m0 === 0 ? y - 1 : y, pm0 = m0 === 0 ? 11 : m0 - 1;
-    var pN = btDim(py, pm0), pStart = btIso(py, pm0, 1);
-    var pOpen = debitCards.reduce(function (s, l) { return s + openingBalanceAt(l, pStart); }, 0);
-    var last = btProjectedSeries(pOpen, fixedItemsForMonth(pStart, monthStart, debitCards), pN);
-
+    var line = btCombine(opening, actual, lastActualDay, items, N, function (it) { return it.amount; });
+    var spend = btCombine(0, spendActual, lastActualDay, items, N, function (it) { return it.amount < 0 ? -it.amount : 0; });
     var lowDay = 1;
-    for (var d3 = 2; d3 <= N; d3++) if (proj[d3] < proj[lowDay]) lowDay = d3;
+    for (d = 2; d <= N; d++) if (line[d] < line[lowDay]) lowDay = d;
     var todayDay = kind === "current" ? now.getDate() : 0;
-    return { key: activeKey, y: y, m0: m0, N: N, kind: kind, todayDay: todayDay, opening: opening, items: items, proj: proj,
-      income: income, expenses: expenses, close: proj[N], current: current, actual: actual, lastActualDay: lastActualDay,
-      last: last, lastN: pN, lowDay: lowDay,
+    return { key: activeKey, y: y, m0: m0, N: N, kind: kind, todayDay: todayDay, opening: opening, items: items,
+      income: income, expenses: expenses, actual: actual, lastActualDay: lastActualDay, line: line, spend: spend,
+      close: line[N], current: kind === "future" ? opening : opening + monthNet, lowDay: lowDay,
+      spentSoFar: lastActualDay ? spendActual[lastActualDay] : 0, spendClose: spend[N],
       defaultDay: kind === "current" ? todayDay : kind === "past" ? N : 1 };
+  }
+
+  function btModelFor(activeKey, debitCards) {
+    var M = btMonthData(activeKey, debitCards);
+    var py = M.m0 === 0 ? M.y - 1 : M.y, pm0 = M.m0 === 0 ? 11 : M.m0 - 1;
+    var P = btMonthData(py + "-" + pad(pm0 + 1), debitCards);
+    M.last = P.line; M.lastSpend = P.spend; M.lastN = P.N; M.lastSpendClose = P.spendClose;
+    return M;
+  }
+
+  /* ---- colour of the Last month line: complement of the current accent, tuned per theme ---- */
+  function btParseColor(s) {
+    s = (s || "").trim();
+    var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(s);
+    if (m) { var h = m[1]; if (h.length === 3) h = h.replace(/./g, "$&$&"); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
+    m = /^rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/i.exec(s);
+    return m ? [+m[1], +m[2], +m[3]] : null;
+  }
+  function btLum(c) { var f = c.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2]; }
+  function btContrast(a, b) { var x = btLum(a), y = btLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function btHue(c) {
+    var r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
+    if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+    return h;
+  }
+  function btHsl(h, s, l) {
+    var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+  }
+  /* accent: [r,g,b]; bgs: backgrounds the line sits on. Hue = accent + 180deg; lightness is walked until
+     contrast >= 3.4 against every background (the target is 3:1, the margin absorbs rounding). */
+  function btLastColor(accent, bgs) {
+    var h = (btHue(accent) + 180) % 360, dark = btLum(bgs[0]) < 0.25, l = dark ? 0.66 : 0.4, s = dark ? 0.78 : 0.72, rgb = btHsl(h, s, l);
+    function worst(c) { return Math.min.apply(null, bgs.map(function (b) { return btContrast(c, b); })); }
+    for (var i = 0; i < 40 && worst(rgb) < 3.4; i++) { l += dark ? 0.015 : -0.015; rgb = btHsl(h, s, Math.max(0.05, Math.min(0.95, l))); }
+    return rgb;
+  }
+  function btApplyLastColor() {
+    var card = document.querySelector("#tab-dashboard .bt-card"), chart = document.getElementById("bt-chart");
+    if (!card || !chart) return;
+    var acc = btParseColor(getComputedStyle(card).getPropertyValue("--accent")) || [10, 122, 108];
+    var bgs = [btParseColor(getComputedStyle(chart).backgroundColor), btParseColor(getComputedStyle(card).backgroundColor)].filter(Boolean);
+    if (!bgs.length) bgs = [[255, 255, 255]];
+    card.style.setProperty("--bt-last", "rgb(" + btLastColor(acc, bgs).join(",") + ")");
+  }
+
+  function btLegendSample(cls) { return '<svg class="bt-lg-svg" width="26" height="8" viewBox="0 0 26 8" aria-hidden="true" focusable="false"><line class="' + cls + '" x1="2" x2="24" y1="4" y2="4"/></svg>'; }
+
+  function btPaneHtml(P, M, i, dir) {
+    var p = P.p, sp = P.k === "sp", h = "", past = M.kind === "past";
+    h += '<div class="bt-pane" id="' + p + '-pane" role="tabpanel" aria-labelledby="' + p + '-tab" dir="' + dir + '"' + (i === btPage ? "" : ' inert aria-hidden="true"') + '>';
+    h += '<div class="bt-read"><div class="bt-big num" id="' + p + '-bal"></div>';
+    h += '<div class="bt-sub"><span id="' + p + '-when"></span> <span class="bt-delta" id="' + p + '-delta"></span></div></div>';
+    h += '<div class="bt-chart" id="' + p + '-chart" dir="ltr" tabindex="0" role="slider" data-no-pageswipe aria-label="Day of the month" aria-valuemin="1" aria-valuemax="' + M.N + '" aria-valuenow="' + btDay + '" aria-valuetext="">';
+    h += '<div class="bt-tip" id="' + p + '-tip"></div><svg id="' + p + '-svg" role="img" aria-label="' + (sp ? "Cumulative spending across the month" : "Balance across the month") + '"></svg></div>';
+    h += '<div class="bt-nav">';
+    h += '<button type="button" class="bt-btn" id="' + p + '-prev" aria-label="Previous day">' + icon("chevron", "chevron-flip") + '<span>Prev</span></button>';
+    if (M.kind === "current") h += '<button type="button" class="bt-btn bt-today" id="' + p + '-today">Today</button>';
+    h += '<button type="button" class="bt-btn" id="' + p + '-next" aria-label="Next day"><span>Next</span>' + icon("chevron") + '</button>';
+    h += '</div>';
+    h += '<div class="bt-chips" role="group" aria-label="Lines to show">';
+    h += '<button type="button" class="bt-chip" id="' + p + '-c-last" aria-pressed="' + btShowLast + '">' + btLegendSample("bt-line-last") + 'Last month</button>';
+    h += '</div>';
+    h += '<div class="bt-legend" id="' + p + '-legend" aria-label="Line key">';
+    if (M.kind !== "future") h += '<span class="bt-lg">' + btLegendSample("bt-line") + 'Solid: actual</span>';
+    if (!past) h += '<span class="bt-lg">' + btLegendSample("bt-line-dot") + 'Dotted: forecast</span>';
+    h += '<span class="bt-lg bt-lg-last"' + (btShowLast ? "" : " hidden") + '>' + btLegendSample("bt-line-last") + 'Dashed: last month</span>';
+    h += '</div>';
+    h += '<div class="bt-day"><div class="bt-h" id="' + p + '-evh"></div><div id="' + p + '-evs"></div></div>';
+    if (!sp) h += '<div class="bt-low" id="' + p + '-low"></div>';
+    h += '<div class="bt-grid">';
+    if (!sp) {
+      h += '<div class="bt-fig"><div class="bt-k">Opening balance</div><div class="bt-v num" id="bt-f-open">' + fmtMoney(M.opening) + '</div></div>';
+      h += '<div class="bt-fig"><div class="bt-k">' + (past ? "Closing balance" : "Projected closing balance") + '</div><div class="bt-v num" id="bt-f-close">' + fmtMoney(M.close) + '</div></div>';
+      h += '<div class="bt-fig"><div class="bt-k">Fixed income</div><div class="bt-v num" id="bt-f-inc" style="color:var(--good)">+' + fmtMoney(M.income) + '</div></div>';
+      h += '<div class="bt-fig"><div class="bt-k">Fixed expenses</div><div class="bt-v num" id="bt-f-exp" style="color:var(--critical)">-' + fmtMoney(M.expenses) + '</div></div>';
+      h += '<div class="bt-fig bt-wide"><div class="bt-k">' + (past ? "Balance at end of month" : "Current balance") + '</div><div class="bt-v num" id="bt-f-cur" style="font-size:18px">' + fmtMoney(M.current) + '</div></div>';
+    } else {
+      h += '<div class="bt-fig"><div class="bt-k">' + (past ? "Spent in month" : "Spent so far") + '</div><div class="bt-v num" id="sp-f-so">' + fmtMoney(M.spentSoFar) + '</div></div>';
+      h += '<div class="bt-fig"><div class="bt-k">' + (past ? "Month total" : "Projected month spending") + '</div><div class="bt-v num" id="sp-f-proj">' + fmtMoney(M.spendClose) + '</div></div>';
+      h += '<div class="bt-fig"><div class="bt-k">Last month\'s total</div><div class="bt-v num" id="sp-f-last">' + fmtMoney(M.lastSpendClose) + '</div></div>';
+      h += '<div class="bt-fig"><div class="bt-k">Difference vs last month (same day)</div><div class="bt-v num" id="sp-f-diff"></div></div>';
+    }
+    h += '</div>';
+    if (!sp) {
+      h += '<div class="footnote">Opening balance is every debit card at the start of the month. The solid line is your real balance up to today; the dotted line adds the fixed items still due: active recurring income, bills and loan instalments.</div>';
+    } else {
+      h += '<div class="footnote">Spending counts expenses on every card, with transfers and goal contributions left out, like the Spent figure above. The solid line is what you have spent; the dotted line adds the fixed expenses still due.</div>';
+    }
+    h += '<div class="footnote">Fixed items paid by credit card are included on their due date.</div>';
+    if (!sp && M.kind === "future") h += '<div class="footnote">A future month starts from the balance recorded so far, so earlier months\' upcoming fixed items are not included.</div>';
+    h += '</div>';
+    return h;
   }
 
   function renderTotalFundsCard() {
@@ -6104,7 +6231,7 @@
     var M = btModelFor(activeKey, debitCards);
     btModel = M;
     if (btDayKey !== activeKey || btDay < 1 || btDay > M.N) { btDay = M.defaultDay; btDayKey = activeKey; }
-    var balanceLabel = M.kind === "past" ? "Balance at end of month" : "Current balance";
+    var dir = document.documentElement.getAttribute("dir") === "rtl" ? "rtl" : "ltr";
 
     var html = '<div class="card card-ledger bt-card"><h2>Balance Trend</h2>';
     html += '<div class="footnote" style="margin:0 0 4px">' + monthLabel + '</div>';
@@ -6120,58 +6247,40 @@
     html += '<button type="button" class="icon-btn accent-ghost month-scroll" data-month-scroll="1" aria-label="Later months" style="width:32px;height:32px">' + icon("chevron") + '</button>';
     html += '</div>';
 
-    html += '<div class="bt-read"><div class="bt-big num" id="bt-bal"></div>';
-    html += '<div class="bt-sub"><span id="bt-when"></span> <span class="bt-delta" id="bt-delta"></span></div></div>';
-    html += '<div class="bt-chart" id="bt-chart" dir="ltr" tabindex="0" role="slider" aria-label="Day of the month" aria-valuemin="1" aria-valuemax="' + M.N + '" aria-valuenow="' + btDay + '" aria-valuetext="">';
-    html += '<div class="bt-tip" id="bt-tip"></div><svg id="bt-svg" role="img" aria-label="Projected balance across the month"></svg></div>';
-    html += '<div class="bt-nav">';
-    html += '<button type="button" class="bt-btn" id="bt-prev" aria-label="Previous day">' + icon("chevron", "chevron-flip") + '<span>Prev</span></button>';
-    if (M.kind === "current") html += '<button type="button" class="bt-btn bt-today" id="bt-today">Today</button>';
-    html += '<button type="button" class="bt-btn" id="bt-next" aria-label="Next day"><span>Next</span>' + icon("chevron") + '</button>';
+    html += '<div class="segmented bt-tabs" role="tablist" aria-label="Chart" id="bt-tabs">';
+    BT_PAGES.forEach(function (P, i) {
+      html += '<button type="button" role="tab" class="' + (i === btPage ? "active" : "") + '" id="' + P.p + '-tab" data-pg="' + i + '" aria-controls="' + P.p + '-pane" aria-selected="' + (i === btPage) + '" tabindex="' + (i === btPage ? 0 : -1) + '">' + P.label + '</button>';
+    });
     html += '</div>';
-    html += '<div class="bt-chips" role="group" aria-label="Lines to show">';
-    if (M.kind !== "future") html += '<button type="button" class="bt-chip" id="bt-c-act" aria-pressed="' + btShowActual + '"><span class="bt-dot" style="background:var(--ink)"></span>Actual so far</button>';
-    html += '<button type="button" class="bt-chip" id="bt-c-last" aria-pressed="' + btShowLast + '"><span class="bt-dot" style="background:var(--ink-muted)"></span>Last month</button>';
-    html += '</div>';
-    html += '<div class="bt-day"><div class="bt-h" id="bt-evh"></div><div id="bt-evs"></div></div>';
-    html += '<div class="bt-low" id="bt-low"></div>';
-
-    html += '<div class="bt-grid">';
-    html += '<div class="bt-fig"><div class="bt-k">Opening balance</div><div class="bt-v num" id="bt-f-open">' + fmtMoney(M.opening) + '</div></div>';
-    html += '<div class="bt-fig"><div class="bt-k">Projected closing balance</div><div class="bt-v num" id="bt-f-close">' + fmtMoney(M.close) + '</div></div>';
-    html += '<div class="bt-fig"><div class="bt-k">Fixed income</div><div class="bt-v num" id="bt-f-inc" style="color:var(--good)">+' + fmtMoney(M.income) + '</div></div>';
-    html += '<div class="bt-fig"><div class="bt-k">Fixed expenses</div><div class="bt-v num" id="bt-f-exp" style="color:var(--critical)">-' + fmtMoney(M.expenses) + '</div></div>';
-    html += '<div class="bt-fig bt-wide"><div class="bt-k">' + balanceLabel + '</div><div class="bt-v num" id="bt-f-cur" style="font-size:18px">' + fmtMoney(M.current) + '</div></div>';
-    html += '</div>';
-    html += '<div class="footnote">Opening balance is every debit card at the start of the month. Fixed items are active recurring income, bills and loan instalments on their due dates.</div>';
-    html += '<div class="footnote">Items assigned to a credit card are left out: they only move your debit balance when the card bill is paid.</div>';
-    if (M.kind === "future") html += '<div class="footnote">A future month starts from the balance recorded so far, so earlier months\' upcoming fixed items are not included.</div>';
+    html += '<div class="bt-dots" aria-hidden="true"><span class="bt-pdot' + (btPage === 0 ? " on" : "") + '" data-pg="0"></span><span class="bt-pdot' + (btPage === 1 ? " on" : "") + '" data-pg="1"></span></div>';
+    html += '<div class="bt-pager" id="bt-pager" dir="ltr"><div class="bt-track" id="bt-track" style="transform:translateX(' + (-100 * btPage) + '%)">';
+    BT_PAGES.forEach(function (P, i) { html += btPaneHtml(P, M, i, dir); });
+    html += '</div></div>';
+    html += '<div class="bt-sr" id="bt-live" role="status" aria-live="polite"></div>';
     html += '</div>';
     return html;
   }
 
-  /* Draws the chart and fills the readouts for btModel / btDay. Called after each
-     dashboard render and on resize, chip toggle and theme change. */
-  function btRedraw() {
-    var M = btModel, chart = document.getElementById("bt-chart"), svg = document.getElementById("bt-svg");
+  function btSeries(P) { var M = btModel; return P.k === "sp" ? { line: M.spend, last: M.lastSpend } : { line: M.line, last: M.last }; }
+
+  /* Draws one page's chart. Called after each dashboard render and on resize, chip toggle and theme change. */
+  function btDrawPane(P) {
+    var M = btModel, chart = btEl(P, "chart"), svg = btEl(P, "svg");
     if (!M || !chart || !svg) return;
     var W = chart.clientWidth;
     if (!W) return;
-    btW = W;
-    var H = BT_H, N = M.N, Mg = BT_M;
-    var showAct = btShowActual && !!M.actual, showLast = btShowLast;
+    var H = BT_H, N = M.N, Mg = BT_M, sp = P.k === "sp", S = btSeries(P), line = S.line, last = S.last, la = M.lastActualDay;
 
-    var vals = M.proj.slice(1);
-    if (showLast) vals = vals.concat(M.last.slice(1));
-    if (showAct) vals = vals.concat(M.actual.slice(1));
-    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-    var padV = (hi - lo) * 0.12 || Math.max(Math.abs(hi) * 0.1, 100);
-    lo -= padV; hi += padV;
+    var vals = line.slice(1);
+    if (btShowLast) vals = vals.concat(last.slice(1));
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), padV;
+    if (sp) { lo = 0; padV = hi * 0.1 || 100; hi += padV; }
+    else { padV = (hi - lo) * 0.12 || Math.max(Math.abs(hi) * 0.1, 100); lo -= padV; hi += padV; }
     function X(d) { return Mg.l + (d - 1) / (N - 1) * (W - Mg.l - Mg.r); }
     function Y(v) { return Mg.t + (1 - (v - lo) / (hi - lo)) * (H - Mg.t - Mg.b); }
-    function stepPath(s, to) {
-      var p = "M" + X(1).toFixed(1) + " " + Y(s[1]).toFixed(1);
-      for (var d = 2; d <= to; d++) { p += " H" + X(d).toFixed(1); if (s[d] !== s[d - 1]) p += " V" + Y(s[d]).toFixed(1); }
+    function stepPath(s, from, to) {
+      var p = "M" + X(from).toFixed(1) + " " + Y(s[from]).toFixed(1);
+      for (var d = from + 1; d <= to; d++) { p += " H" + X(d).toFixed(1); if (s[d] !== s[d - 1]) p += " V" + Y(s[d]).toFixed(1); }
       return p;
     }
     function short(v) { var a = Math.abs(v); var t = a >= 1000 ? (a / 1000).toFixed(a % 1000 ? 1 : 0).replace(/\.0$/, "") + "K" : String(Math.round(a)); return (v < 0 ? "−" : "") + t; }
@@ -6184,73 +6293,91 @@
       g += '<text class="bt-ax" x="' + (W - Mg.r + 8) + '" y="' + (Y(v) + 4).toFixed(1) + '">' + short(v) + '</text>';
     }
     if (lo < 0 && hi > 0) g += '<line class="bt-zero" x1="' + Mg.l + '" x2="' + (W - Mg.r) + '" y1="' + Y(0).toFixed(1) + '" y2="' + Y(0).toFixed(1) + '"/>';
-    var ticks = [1, 8, 15, 22, N];
-    ticks.forEach(function (d, i) {
+    [1, 8, 15, 22, N].forEach(function (d, i) {
       if (i === 3 && N - 22 < 4) return;
       g += '<line class="bt-grid-l bt-vl" x1="' + X(d).toFixed(1) + '" x2="' + X(d).toFixed(1) + '" y1="' + Mg.t + '" y2="' + (H - Mg.b) + '"/>';
       g += '<text class="bt-ax" x="' + X(d).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + (d === 1 ? "start" : d === N ? "end" : "middle") + '">' + (d === 1 || d === N ? btDayLabel(M.m0, d) : d) + '</text>';
     });
-    if (showLast) g += '<path class="bt-line-last" d="' + stepPath(M.last, Math.min(M.lastN, N)) + '"/>';
-    var full = stepPath(M.proj, N);
-    if (M.kind === "current") {
-      g += '<clipPath id="bt-clip"><rect x="0" y="0" width="' + X(M.todayDay).toFixed(1) + '" height="' + H + '"/></clipPath>';
-      g += '<path class="bt-line-dot" d="' + full + '"/>';
-      g += '<path class="bt-line" d="' + full + '" clip-path="url(#bt-clip)"/>';
-    } else if (M.kind === "past") {
-      g += '<path class="bt-line" d="' + full + '"/>';
-    } else {
-      g += '<path class="bt-line-dot" d="' + full + '"/>';
-    }
-    if (showAct) g += '<path class="bt-line-act" d="' + stepPath(M.actual, M.lastActualDay) + '"/>';
+    if (btShowLast) g += '<path class="bt-line-last" d="' + stepPath(last, 1, Math.min(M.lastN, N)) + '"/>';
+    if (la >= 2) g += '<path class="bt-line" d="' + stepPath(line, 1, la) + '"/>';
+    else if (la === 1) g += '<circle class="bt-pt" cx="' + X(1).toFixed(1) + '" cy="' + Y(line[1]).toFixed(1) + '" r="3.2"/>';
+    if (la < N) g += '<path class="bt-line-dot" d="' + stepPath(line, Math.max(1, la), N) + '"/>';
     if (M.kind === "current") {
       g += '<line class="bt-today-l" x1="' + X(M.todayDay).toFixed(1) + '" x2="' + X(M.todayDay).toFixed(1) + '" y1="' + (Mg.t - 6) + '" y2="' + (H - Mg.b) + '"/>';
       g += '<text class="bt-ax bt-today-t" x="' + X(M.todayDay).toFixed(1) + '" y="' + (Mg.t - 10) + '" text-anchor="middle">TODAY</text>';
     }
-    g += '<circle class="bt-lowc" id="bt-lowc" cx="' + X(M.lowDay).toFixed(1) + '" cy="' + Y(M.proj[M.lowDay]).toFixed(1) + '" r="4"/>';
-    g += '<g id="bt-scr"><line id="bt-scl" class="bt-scl" y1="' + Mg.t + '" y2="' + (H - Mg.b) + '"/><circle id="bt-scg" class="bt-scg" r="4.5" style="display:none"/><circle id="bt-scd" class="bt-scd" r="7"/></g>';
+    if (!sp) g += '<circle class="bt-lowc" id="bt-lowc" cx="' + X(M.lowDay).toFixed(1) + '" cy="' + Y(line[M.lowDay]).toFixed(1) + '" r="4"/>';
+    g += '<g id="' + P.p + '-scr"><rect id="' + P.p + '-grab" class="bt-grab" y="0" height="' + H + '" width="' + (BT_GRAB * 2) + '"/><line id="' + P.p + '-scl" class="bt-scl" y1="' + Mg.t + '" y2="' + (H - Mg.b) + '"/>';
+    g += '<circle id="' + P.p + '-sch" class="bt-sch" r="15"/><circle id="' + P.p + '-scg" class="bt-scg" r="4.5" style="display:none"/><circle id="' + P.p + '-scd" class="bt-scd" r="8"/></g>';
     svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
     svg.innerHTML = g;
     chart._bt = { X: X, Y: Y, W: W };
-    btPlace();
+    btPlace(P);
   }
 
-  /* Moves the marker to btDay and refreshes the readout, tooltip and item list. */
-  function btPlace() {
-    var M = btModel, chart = document.getElementById("bt-chart");
+  function btRedraw() {
+    var chart = document.getElementById("bt-chart");
+    if (!btModel || !chart) return;
+    btW = document.getElementById("bt-pager").clientWidth;
+    btApplyLastColor();
+    BT_PAGES.forEach(btDrawPane);
+    btFitPager(false);
+  }
+
+  /* Moves the marker to btDay and refreshes the readout, tooltip and item list of one page. */
+  function btPlace(P) {
+    var M = btModel, chart = btEl(P, "chart");
     if (!M || !chart || !chart._bt) return;
-    var X = chart._bt.X, Y = chart._bt.Y, W = chart._bt.W, day = btDay;
-    var x = X(day), v = M.proj[day];
-    var ln = document.getElementById("bt-scl"), dot = document.getElementById("bt-scd"), gh = document.getElementById("bt-scg");
-    ln.setAttribute("x1", x); ln.setAttribute("x2", x); dot.setAttribute("cx", x); dot.setAttribute("cy", Y(v));
+    var X = chart._bt.X, Y = chart._bt.Y, W = chart._bt.W, day = btDay, sp = P.k === "sp", S = btSeries(P);
+    var x = X(day), v = S.line[day];
+    var ld = Math.min(day, M.lastN), lv = S.last[ld];
+    var grab = btEl(P, "grab"), ln = btEl(P, "scl"), dot = btEl(P, "scd"), halo = btEl(P, "sch"), gh = btEl(P, "scg");
+    grab.setAttribute("x", x - BT_GRAB);
+    ln.setAttribute("x1", x); ln.setAttribute("x2", x);
+    [dot, halo].forEach(function (c) { c.setAttribute("cx", x); c.setAttribute("cy", Y(v)); });
     var hasLast = btShowLast && day <= M.lastN;
-    if (hasLast) { gh.style.display = ""; gh.setAttribute("cx", x); gh.setAttribute("cy", Y(M.last[day])); } else gh.style.display = "none";
-    var tip = document.getElementById("bt-tip");
+    if (hasLast) { gh.style.display = ""; gh.setAttribute("cx", x); gh.setAttribute("cy", Y(lv)); } else gh.style.display = "none";
+    var tip = btEl(P, "tip");
     tip.innerHTML = btDayLabel(M.m0, day) + " · " + fmtMoney(v);
     var half = tip.offsetWidth / 2;
     tip.style.left = Math.max(half + 2, Math.min(W - half - 2, x)) + "px";
 
     var isFuture = M.kind === "future" || (M.kind === "current" && day > M.todayDay);
-    document.getElementById("bt-bal").innerHTML = fmtMoney(v);
-    document.getElementById("bt-when").textContent = (isFuture ? "Projected for " : "Balance on ") + btDayLabel(M.m0, day) + (day === M.todayDay ? " (today)" : "");
-    var change = v - M.opening, dl = document.getElementById("bt-delta");
-    dl.innerHTML = (change >= 0 ? "+" : "-") + fmtMoney(Math.abs(change)) + " vs opening";
-    dl.className = "bt-delta " + (change >= 0 ? "up" : "down");
-
-    var evs = M.items.filter(function (i) { return i.day === day; }), h = "";
+    var dl = btEl(P, "delta"), whenEl = btEl(P, "when");
+    btEl(P, "bal").innerHTML = fmtMoney(v);
+    var evs;
+    if (!sp) {
+      whenEl.textContent = (isFuture ? "Projected for " : "Balance on ") + btDayLabel(M.m0, day) + (day === M.todayDay ? " (today)" : "");
+      var change = v - M.opening;
+      dl.innerHTML = (change >= 0 ? "+" : "-") + fmtMoney(Math.abs(change)) + " vs opening";
+      dl.className = "bt-delta " + (change >= 0 ? "up" : "down");
+      evs = M.items.filter(function (i) { return i.day === day; });
+    } else {
+      whenEl.textContent = (isFuture ? "Projected spending by " : "Spent by ") + btDayLabel(M.m0, day) + (day === M.todayDay ? " (today)" : "");
+      var diff = v - lv;
+      dl.innerHTML = Math.abs(diff) < 0.005 ? "Same as last month (same day)" : (diff > 0 ? "+" : "") + fmtMoney(Math.abs(diff)) + (diff > 0 ? " more" : " less") + " than last month";
+      dl.className = "bt-delta " + (Math.abs(diff) < 0.005 ? "" : diff > 0 ? "down" : "up");
+      var fd = btEl(P, "f-diff");
+      fd.innerHTML = Math.abs(diff) < 0.005 ? fmtMoney(0) : (diff > 0 ? "+" : "-") + fmtMoney(Math.abs(diff));
+      fd.style.color = Math.abs(diff) < 0.005 ? "" : diff > 0 ? "var(--critical)" : "var(--good)";
+      evs = M.items.filter(function (i) { return i.day === day && i.amount < 0; });
+    }
+    var h = "";
     evs.forEach(function (i) {
       h += '<div class="bt-ev"><span class="bt-n">' + escapeHtml(i.name) + '</span><span class="bt-a num ' + (i.amount > 0 ? "p" : "m") + '">' + (i.amount > 0 ? "+" : "-") + fmtMoney(Math.abs(i.amount)) + '</span></div>';
     });
-    if (!evs.length) h = '<div class="bt-none">Nothing due this day. The balance carries over from the day before.</div>';
-    if (btShowActual && M.actual && day <= M.lastActualDay) h += '<div class="bt-ev bt-cmp"><span class="bt-n">Actual balance, with all spending</span><span class="bt-a num">' + fmtMoney(M.actual[day]) + '</span></div>';
-    if (hasLast) h += '<div class="bt-ev bt-cmp"><span class="bt-n">Last month, same day</span><span class="bt-a num">' + fmtMoney(M.last[day]) + '</span></div>';
-    document.getElementById("bt-evs").innerHTML = h;
-    document.getElementById("bt-evh").textContent = "Fixed items on " + btDayLabel(M.m0, day);
-    document.getElementById("bt-low").innerHTML = M.items.length
-      ? 'Lowest projected balance: <b class="num">' + fmtMoney(M.proj[M.lowDay]) + '</b> on <b>' + btDayLabel(M.m0, M.lowDay) + '</b>'
-      : 'No fixed income or bills are set up for this month, so the projected line stays flat.';
+    if (!evs.length) h = '<div class="bt-none">' + (sp ? "No fixed expenses due this day." : "No fixed items due this day.") + '</div>';
+    if (hasLast) h += '<div class="bt-ev bt-cmp"><span class="bt-n">Last month, same day</span><span class="bt-a num">' + fmtMoney(lv) + '</span></div>';
+    btEl(P, "evs").innerHTML = h;
+    btEl(P, "evh").textContent = (sp ? "Fixed expenses on " : "Fixed items on ") + btDayLabel(M.m0, day);
+    if (!sp) {
+      btEl(P, "low").innerHTML = M.items.length
+        ? 'Lowest balance: <b class="num">' + fmtMoney(M.line[M.lowDay]) + '</b> on <b>' + btDayLabel(M.m0, M.lowDay) + '</b>'
+        : 'No fixed income or bills are set up for this month.';
+    }
     chart.setAttribute("aria-valuenow", day);
-    chart.setAttribute("aria-valuetext", btDayLabel(M.m0, day) + ", " + fmtMoneyPlain(v) + (isFuture ? " projected" : ""));
-    var pv = document.getElementById("bt-prev"), nx = document.getElementById("bt-next");
+    chart.setAttribute("aria-valuetext", btDayLabel(M.m0, day) + ", " + (sp ? "spent " : "") + fmtMoneyPlain(v) + (isFuture ? " projected" : ""));
+    var pv = btEl(P, "prev"), nx = btEl(P, "next");
     if (pv) pv.disabled = day <= 1;
     if (nx) nx.disabled = day >= M.N;
   }
@@ -6259,49 +6386,113 @@
     if (!btModel) return;
     var nd = Math.max(1, Math.min(btModel.N, Math.round(d)));
     if (nd === btDay) return;
-    btDay = nd; btPlace();
+    btDay = nd; BT_PAGES.forEach(btPlace);
+  }
+
+  /* Pager: height follows the active page so the card never grows to the taller of the two. */
+  function btFitPager(animate) {
+    var pager = document.getElementById("bt-pager"), pane = document.getElementById(BT_PAGES[btPage].p + "-pane");
+    if (!pager || !pane) return;
+    var hgt = pane.offsetHeight;
+    if (!animate) { var t = pager.style.transition; pager.style.transition = "none"; pager.style.height = hgt + "px"; void pager.offsetHeight; pager.style.transition = t; }
+    else pager.style.height = hgt + "px";
+  }
+
+  function btGoPage(i, opts) {
+    i = Math.max(0, Math.min(BT_PAGES.length - 1, i));
+    if (i === btPage || !document.getElementById("bt-track")) return;
+    btPage = i;
+    document.getElementById("bt-track").style.transform = "translateX(" + (-100 * i) + "%)";
+    BT_PAGES.forEach(function (P, k) {
+      var pane = document.getElementById(P.p + "-pane"), tab = document.getElementById(P.p + "-tab");
+      if (k === i) { pane.removeAttribute("inert"); pane.removeAttribute("aria-hidden"); } else { pane.setAttribute("inert", ""); pane.setAttribute("aria-hidden", "true"); }
+      tab.classList.toggle("active", k === i); tab.setAttribute("aria-selected", k === i); tab.tabIndex = k === i ? 0 : -1;
+    });
+    document.querySelectorAll("#tab-dashboard .bt-pdot").forEach(function (d) { d.classList.toggle("on", +d.getAttribute("data-pg") === i); });
+    btFitPager(true);
+    var live = document.getElementById("bt-live"); if (live) live.textContent = BT_PAGES[i].live;
+    if (opts && opts.focusTab) document.getElementById(BT_PAGES[i].p + "-tab").focus();
   }
 
   function wireBalanceTrend() {
     if (btRO) { try { btRO.disconnect(); } catch (e) {} btRO = null; }
-    var chart = document.getElementById("bt-chart");
-    if (!btModel || !chart) return;
-    function dayFromEvent(e) {
-      var r = chart.getBoundingClientRect(), W = chart.clientWidth, Mg = BT_M;
-      var px = e.clientX - r.left;
-      return Math.round((px - Mg.l) / (W - Mg.l - Mg.r) * (btModel.N - 1)) + 1;
-    }
-    var drag = false;
-    chart.addEventListener("pointerdown", function (e) {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      drag = true;
-      try { chart.setPointerCapture(e.pointerId); } catch (x) {}
-      btSetDay(dayFromEvent(e));
+    var pager = document.getElementById("bt-pager");
+    if (!btModel || !pager) return;
+
+    BT_PAGES.forEach(function (P, pi) {
+      var chart = btEl(P, "chart");
+      function dayFromX(clientX) {
+        var r = chart.getBoundingClientRect(), W = chart.clientWidth, Mg = BT_M;
+        return Math.round((clientX - r.left - Mg.l) / (W - Mg.l - Mg.r) * (btModel.N - 1)) + 1;
+      }
+      /* Touch: a drag that starts within BT_GRAB px of the marker scrubs it; a drag that starts anywhere else is a
+         page swipe (left = next page, right = previous) and a plain tap jumps the marker. Mouse and pen always scrub. */
+      var st = null;
+      chart.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        st = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: performance.now(), mode: "scrub" };
+        if (e.pointerType === "touch") {
+          var mx = chart.getBoundingClientRect().left + chart._bt.X(btDay);
+          if (Math.abs(e.clientX - mx) > BT_GRAB) st.mode = "pending";
+        }
+        if (st.mode === "scrub") { try { chart.setPointerCapture(e.pointerId); } catch (x) {} btSetDay(dayFromX(e.clientX)); }
+      });
+      chart.addEventListener("pointermove", function (e) {
+        if (!st || e.pointerId !== st.id) return;
+        if (st.mode === "scrub") { btSetDay(dayFromX(e.clientX)); return; }
+        var dx = e.clientX - st.x0, dy = e.clientY - st.y0;
+        if (st.mode === "pending") {
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { st.mode = "swipe"; try { chart.setPointerCapture(e.pointerId); } catch (x) {} }
+          else if (Math.abs(dy) > 10) st = null; // vertical: the page scrolls
+        }
+      });
+      function finish(e) {
+        if (!st || e.pointerId !== st.id) return;
+        var s = st; st = null;
+        if (e.type === "pointercancel") return;
+        var dx = e.clientX - s.x0, dt = Math.max(1, performance.now() - s.t0);
+        if (s.mode === "swipe") {
+          if (Math.abs(dx) >= BT_SWIPE_MIN || (Math.abs(dx) >= 20 && Math.abs(dx) / dt > 0.35)) btGoPage(pi + (dx < 0 ? 1 : -1));
+        } else if (s.mode === "pending" && Math.abs(dx) <= 10 && Math.abs(e.clientY - s.y0) <= 10 && dt < 700) {
+          btSetDay(dayFromX(e.clientX)); // tap
+        }
+      }
+      chart.addEventListener("pointerup", finish);
+      chart.addEventListener("pointercancel", finish);
+      chart.addEventListener("keydown", function (e) {
+        var k = e.key, step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 7, PageDown: -7 }[k];
+        if (step) { btSetDay(btDay + step); e.preventDefault(); }
+        else if (k === "Home") { btSetDay(1); e.preventDefault(); }
+        else if (k === "End") { btSetDay(btModel.N); e.preventDefault(); }
+      });
+      btEl(P, "prev").addEventListener("click", function () { btSetDay(btDay - 1); });
+      btEl(P, "next").addEventListener("click", function () { btSetDay(btDay + 1); });
+      var td = btEl(P, "today");
+      if (td) td.addEventListener("click", function () { btSetDay(btModel.todayDay); });
+      btEl(P, "c-last").addEventListener("click", function () {
+        btShowLast = !btShowLast;
+        BT_PAGES.forEach(function (Q) { btEl(Q, "c-last").setAttribute("aria-pressed", btShowLast); var lg = document.querySelector("#" + Q.p + "-legend .bt-lg-last"); if (lg) lg.hidden = !btShowLast; });
+        btRedraw();
+      });
     });
-    chart.addEventListener("pointermove", function (e) { if (drag) btSetDay(dayFromEvent(e)); });
-    function end() { drag = false; }
-    chart.addEventListener("pointerup", end);
-    chart.addEventListener("pointercancel", end);
-    chart.addEventListener("lostpointercapture", end);
-    chart.addEventListener("keydown", function (e) {
-      var k = e.key, step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 7, PageDown: -7 }[k];
-      if (step) { btSetDay(btDay + step); e.preventDefault(); }
-      else if (k === "Home") { btSetDay(1); e.preventDefault(); }
-      else if (k === "End") { btSetDay(btModel.N); e.preventDefault(); }
+
+    var tabs = document.getElementById("bt-tabs");
+    tabs.addEventListener("click", function (e) { var b = e.target.closest("[data-pg]"); if (b) btGoPage(+b.getAttribute("data-pg")); });
+    tabs.addEventListener("keydown", function (e) {
+      var k = e.key, to = k === "ArrowRight" ? btPage + 1 : k === "ArrowLeft" ? btPage - 1 : k === "Home" ? 0 : k === "End" ? BT_PAGES.length - 1 : -1;
+      if (to < 0) return;
+      e.preventDefault(); btGoPage(to, { focusTab: true });
     });
-    var pv = document.getElementById("bt-prev"), nx = document.getElementById("bt-next"), td = document.getElementById("bt-today");
-    pv.addEventListener("click", function () { btSetDay(btDay - 1); });
-    nx.addEventListener("click", function () { btSetDay(btDay + 1); });
-    if (td) td.addEventListener("click", function () { btSetDay(btModel.todayDay); });
-    [["bt-c-act", function () { btShowActual = !btShowActual; return btShowActual; }], ["bt-c-last", function () { btShowLast = !btShowLast; return btShowLast; }]].forEach(function (c) {
-      var b = document.getElementById(c[0]);
-      if (!b) return;
-      b.addEventListener("click", function () { b.setAttribute("aria-pressed", c[1]()); btRedraw(); });
-    });
+    document.querySelectorAll("#tab-dashboard .bt-pdot").forEach(function (d) { d.addEventListener("click", function () { btGoPage(+d.getAttribute("data-pg")); }); });
+
     btRedraw();
     if (window.ResizeObserver) {
-      btRO = new ResizeObserver(function () { var c = document.getElementById("bt-chart"); if (c && c.clientWidth !== btW) btRedraw(); });
-      btRO.observe(chart);
+      btRO = new ResizeObserver(function () {
+        var pg = document.getElementById("bt-pager"); if (!pg) return;
+        if (pg.clientWidth !== btW) btRedraw(); else btFitPager(false);
+      });
+      btRO.observe(pager);
+      BT_PAGES.forEach(function (P) { var pn = document.getElementById(P.p + "-pane"); if (pn) btRO.observe(pn); });
     }
     if (!btThemeWired) {
       btThemeWired = true;
