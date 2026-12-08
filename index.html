@@ -759,6 +759,40 @@
   .nav-open > svg { width: 18px; height: 18px; flex: none; color: var(--ink-muted); }
   .nav-back { display: inline-flex; align-items: center; gap: 2px; margin: 0 0 12px -4px; padding: 6px 10px 6px 4px; border: none; background: none; border-radius: 999px; color: var(--accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   .nav-back svg { width: 20px; height: 20px; }
+  /* Settings hub */
+  .set-profile { display: flex; align-items: center; gap: 12px; padding: 14px; }
+  .set-av { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: 18px; flex: none; }
+  .set-pt { min-width: 0; flex: 1; }
+  .set-pt b { display: block; font-size: 15px; overflow-wrap: anywhere; }
+  .set-pt span { font-size: 12.5px; color: var(--ink-muted); }
+  .set-pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; border: 1px solid currentColor; }
+  .set-pill.ok { color: color-mix(in srgb, var(--good) 60%, var(--ink)); }
+  .set-pill.bad { color: color-mix(in srgb, var(--warning) 70%, var(--ink)); }
+  .set-pill.off { color: var(--ink-2); }
+  .set-search { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 11px 14px; background: var(--surface-2); border-radius: var(--radius-md); }
+  .set-search svg { width: 18px; height: 18px; flex: none; color: var(--ink-muted); }
+  .set-search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 16px; color: var(--ink); outline: none; }
+  .set-search:focus-within { outline: 2px solid var(--accent); }
+  .set-grp { margin-top: 18px; }
+  .set-gl { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding: 0 4px 8px; }
+  .card.set-rows { padding: 0; overflow: hidden; }
+  :root[data-skin="soft"] .card.set-rows { padding: 0; }
+  .set-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 12px 14px; border: 0; background: none; font: inherit; color: inherit; text-align: start; cursor: pointer; }
+  .set-row + .set-row { border-top: 1px solid var(--line); }
+  .set-row:hover { background: var(--surface-2); }
+  .set-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .set-ic { width: 36px; height: 36px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+  .set-ic svg { width: 19px; height: 19px; }
+  .set-tx { min-width: 0; flex: 1; }
+  .set-tx b { display: block; font-size: 15px; font-weight: 700; }
+  .set-tx span { display: block; font-size: 12.5px; color: var(--ink-muted); overflow-wrap: anywhere; }
+  .set-chev { width: 18px; height: 18px; flex: none; color: var(--ink-muted); }
+  [dir="rtl"] .set-chev { transform: scaleX(-1); }
+  .set-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--warning); flex: none; }
+  .set-flash { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .set-danger h2 { color: var(--critical); }
+  .set-warn { color: color-mix(in srgb, var(--warning) 70%, var(--ink)); }
+  .set-empty { text-align: center; padding: 18px; }
   .nav-prev { position: relative; height: 56px; margin: 4px 0 6px; border-radius: 22px; background: var(--surface-2); overflow: hidden; }
   .nav-prev-strip { display: flex; align-items: center; height: 100%; padding: 0 8px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
   .nav-prev-strip::-webkit-scrollbar { display: none; }
@@ -2183,6 +2217,10 @@
   <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>
   </symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 20a8 8 0 0116 0"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 003-3c0-6-5-11-8-11z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="11" r="1"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 01-.5-9.97A6 6 0 0118 10a4 4 0 010 8z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></symbol>
 </svg>
 
 <div class="app">
@@ -3176,13 +3214,14 @@
   function syncUiRefresh() {
     try {
       if (onSettings() && settingsView === "sync") renderSettings();
-      else { var h = document.getElementById("sync-open-hint"); if (h) h.textContent = syncHint(); }
+      else { var h = document.getElementById("sync-open-hint"); if (h) h.textContent = syncHint(); hubRefresh(); }
     } catch (e) {}
   }
 
   /* ----- Settings > Sync (sub-page, same pattern as Version history) ----- */
   function openSyncPage() {
-    settingsView = "sync"; syncResult = ""; syncResultKind = ""; syncDiag.localSize = docBytes(state);
+    if (settingsPage !== "data") { settingsPage = "data"; shPush(); }
+    settingsView = "sync"; shPush(); syncResult = ""; syncResultKind = ""; syncDiag.localSize = docBytes(state);
     document.getElementById("appbar-title").textContent = "Sync";
     document.getElementById("appbar-sub").textContent = "Settings";
     syncNow("open", { apply: false });
@@ -3191,7 +3230,7 @@
   }
   function closeSyncPage() {
     if (settingsView !== "sync") return;
-    settingsView = "main"; setHeader("settings"); renderSettings(); scrollTop0();
+    settingsView = "main"; shUp(); setSettingsHeader(); renderSettings(); scrollTop0();
     var b = document.getElementById("sync-open"); if (b) b.focus({ preventScroll: true });
   }
   function openSyncFromNotice() { if (homeIsOpen()) closeHome(); if (!onSettings()) openSettingsPage(); openSyncPage(); }
@@ -3422,7 +3461,8 @@
   function histWhen(e) { return e.cloud ? fmtDayOnly(e.day) + (e.at && e.at.length > 10 ? ", " + new Date(e.at).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) : "") : fmtWhen(e.at); }
 
   function openHistoryPage() {
-    settingsView = "history"; histExpanded = "";
+    if (settingsPage !== "data") { settingsPage = "data"; shPush(); }
+    settingsView = "history"; shPush(); histExpanded = "";
     document.getElementById("appbar-title").textContent = "Version history";
     document.getElementById("appbar-sub").textContent = "Settings";
     loadCloudHist();
@@ -3431,8 +3471,8 @@
   }
   function closeHistoryPage() {
     if (settingsView !== "history") return;
-    settingsView = "main";
-    setHeader("settings");
+    settingsView = "main"; shUp();
+    setSettingsHeader();
     renderSettings(); scrollTop0();
     var b = document.getElementById("hist-open"); if (b) b.focus({ preventScroll: true });
   }
@@ -4334,7 +4374,8 @@
     currentTab = to;
     if (to !== "settings") prevTab = to;
     setHeader(to); syncDialA11y();
-    if (wasSettings) settingsView = "main"; // leaving Settings also leaves its sub-page
+    if (wasSettings) leaveSettingsPages(); // leaving Settings also leaves its page and sub-page: it always opens on the hub
+    if (to === "settings") shPush();
     applyFab(to);
     renderAll(); // the destination is only (re)rendered once it lands
     if (opts.instant || reducedMotion() || !mainEl.clientWidth) {
@@ -4392,7 +4433,7 @@
       if (pageIndex(fb) < 0) { buildDialItems(); }
       if (onSettings()) prevTab = fb;
       else {
-        currentTab = prevTab = fb; settingsView = "main";
+        currentTab = prevTab = fb; leaveSettingsPages();
         allSections().forEach(cleanSection); secOf(fb).classList.add("active");
         setHeader(fb); applyFab(fb); scrollTop0();
       }
@@ -4455,7 +4496,7 @@
     clearTimeout(settleTimer); stopGlide(); closeSpaceMenu(false);
     currentSpace = name; tab = tab || firstOfSpace(name);
     tempTabs = (name === "money" && navIsHidden(tab)) ? [tab] : [];
-    currentTab = prevTab = tab; settingsView = "main";
+    currentTab = prevTab = tab; leaveSettingsPages();
     allSections().forEach(cleanSection); secOf(tab).classList.add("active");
     rebuildDial(); setHeader(tab); applyFab(tab); updateSpaceUI(); renderAll(); scrollTop0();
     if (remember && state.ui.space !== name) { state.ui.space = name; save(); }
@@ -4681,9 +4722,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (document.getElementById("modal-overlay").classList.contains("open")) closeModal();
-    else if (onSettings() && settingsView === "nav") closeNavPage();
-    else if (onSettings() && settingsView === "history") closeHistoryPage();
-    else if (onSettings() && settingsView === "sync") closeSyncPage();
+    else if (onSettings() && (settingsView !== "main" || settingsPage)) settingsBackOne();
   });
 
   /* Custom confirm dialog — window.confirm() is blocked inside a sandboxed iframe
@@ -8099,7 +8138,8 @@
 
   // Settings has a main page and one sub-page (Navigation).
   function openNavPage() {
-    settingsView = "nav";
+    if (settingsPage !== "display") { settingsPage = "display"; shPush(); }
+    settingsView = "nav"; shPush();
     document.getElementById("appbar-title").textContent = "Navigation";
     document.getElementById("appbar-sub").textContent = "Settings";
     renderSettings(); scrollTop0();
@@ -8107,8 +8147,8 @@
   }
   function closeNavPage() {
     if (settingsView !== "nav") return;
-    settingsView = "main";
-    setHeader("settings");
+    settingsView = "main"; shUp();
+    setSettingsHeader();
     renderSettings(); scrollTop0();
     var b = document.getElementById("nav-open"); if (b) b.focus({ preventScroll: true });
   }
@@ -8163,101 +8203,268 @@
     });
   }
 
+  /* ---------- Settings hub ----------
+     Settings opens on a hub: grouped rows, each with a live one-line value, that open ONE focused page.
+     The pages are built from the same card builders that used to make up one long page (SC below), so
+     every element id and handler is unchanged. settingsPage is the open page ("" = the hub);
+     settingsView still marks the deeper sub-pages (nav / history / sync), whose parent is a page. */
+  var settingsPage = "", setQ = "";
+  var shDepth = 0, shPopping = false; // browser-history entries we pushed (Settings = 1, a page = 2, a sub-page = 3)
+  function shPush() { try { history.pushState({ ktSet: shDepth + 1 }, ""); shDepth++; } catch (e) {} }
+  function shUp() { if (shPopping || shDepth <= 0) return; shDepth--; try { history.go(-1); } catch (e) {} }
+  function shUnwind() { if (shPopping || shDepth <= 0) return; var n = shDepth; shDepth = 0; try { history.go(-n); } catch (e) {} }
+  function leaveSettingsPages() { settingsView = "main"; settingsPage = ""; shUnwind(); }
+  function settingsBackOne() { // one step back inside Settings: sub-page -> page -> hub -> the screen before Settings
+    if (settingsView === "nav") closeNavPage();
+    else if (settingsView === "history") closeHistoryPage();
+    else if (settingsView === "sync") closeSyncPage();
+    else if (settingsPage) closeSettingsPage();
+    else if (onSettings()) land(pageIndex(prevTab) >= 0 ? pageIndex(prevTab) : 0);
+  }
+  window.addEventListener("popstate", function (e) {
+    var n = (e.state && e.state.ktSet) || 0;
+    if (n >= shDepth || !onSettings()) { if (!onSettings()) shDepth = Math.min(shDepth, n); return; }
+    shPopping = true;
+    try { while (shDepth > n && onSettings()) { shDepth--; settingsBackOne(); } } finally { shPopping = false; }
+    shDepth = Math.min(shDepth, n);
+  });
+
+  function setSettingsHeader() {
+    if (!onSettings()) return;
+    if (settingsPage) { document.getElementById("appbar-title").textContent = SET_PAGES[settingsPage].head || SET_PAGES[settingsPage].title; document.getElementById("appbar-sub").textContent = "Settings"; }
+    else setHeader("settings");
+  }
+  function openSettingsSub(id, focusId) {
+    if (!SET_PAGES[id]) return;
+    if (settingsPage !== id) { settingsPage = id; shPush(); }
+    settingsView = "main"; setSettingsHeader(); renderSettings(); scrollTop0();
+    var t = focusId && (document.getElementById(focusId) || document.querySelector(focusId.charAt(0) === "[" ? focusId : "#" + focusId));
+    if (t) { try { t.scrollIntoView({ block: "center" }); } catch (e) {} t.focus({ preventScroll: true }); t.classList.add("set-flash"); setTimeout(function () { t.classList.remove("set-flash"); }, 1600); }
+    else { var b = document.getElementById("set-back"); if (b) b.focus({ preventScroll: true }); }
+  }
+  function closeSettingsPage() {
+    if (!settingsPage || settingsView !== "main") return;
+    var id = settingsPage; settingsPage = ""; shUp();
+    setSettingsHeader(); renderSettings(); scrollTop0();
+    var r = document.querySelector('[data-set-row="' + id + '"]'); if (r) r.focus({ preventScroll: true });
+  }
+
+  function hubSync() { // -> { key: ok|bad|off, text, problem }
+    var d = syncDiag;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return { key: "off", text: "Offline", problem: false };
+    if (!cloudEnabled || !auth || !auth.currentUser) return { key: "bad", text: "Not synced", problem: true };
+    if (d.pushFails >= 3 || d.listener === "error" || d.cloudErr) return { key: "bad", text: "Not synced", problem: true };
+    if (d.cloud) { var v = syncVerdict(); return v.state === "ok" ? { key: "ok", text: "In sync", problem: false } : { key: "bad", text: "Not synced", problem: v.state === "bad" }; }
+    if (syncDirty || d.listener === "waiting" || d.listener === "off") return { key: "bad", text: "Not synced", problem: false };
+    return { key: "ok", text: "In sync", problem: false };
+  }
+  function accentName() { var k = state.settings.accentColor || "teal", n = k; ACCENT_PRESETS.forEach(function (p) { if (p.key === k) n = p.name; }); return n; }
+  function notifDenied() { return typeof Notification !== "undefined" && Notification.permission === "denied"; }
+  function hubAttn(id) { // -> text when the row needs attention, else ""
+    if (id === "remind") return state.settings.notifyBills && notifDenied() ? "Notifications are blocked in this browser" : "";
+    if (id === "data") { var s = hubSync(); if (s.problem) return "Sync needs attention"; if (backupReminderDue()) return "Backup overdue"; return ""; }
+    if (id === "account") return cloudEnabled && (!auth || !auth.currentUser) ? "Not signed in" : "";
+    return "";
+  }
+  var SET_PAGES = {
+    account: { title: "Account and security", head: "Account", icon: "user", cards: ["account", "danger"], kw: "email pin password sign out delete reset erase security profile",
+      sub: function () { return cloudEnabled && auth && auth.currentUser ? auth.currentUser.email + " · PIN lock" : cloudEnabled ? "Not signed in" : "Cloud sync unavailable"; },
+      items: [["Change PIN", "change-pin"], ["Sign out", "sign-out"], ["Reset all data", "reset-data", "delete erase start over"]] },
+    display: { title: "Display and region", head: "Display", icon: "palette", cards: ["theme", "navigation", "cursor", "currency"], kw: "theme color colour accent navigation dial cursor currency money appearance dark light",
+      sub: function () { return accentName() + " · " + state.settings.currency + (state.settings.cursor.on ? " · Custom cursor" : ""); },
+      items: [["Theme colour", "accent-grid", "accent"], ["Navigation", "nav-open", "dial pages order"], ["Custom cursor", "cursor-on", "mouse trail"], ["Currency", "currency-select", "sar usd eur"]] },
+    remind: { title: "Reminders and notifications", head: "Reminders", icon: "bell", cards: ["notifications"], kw: "reminders notifications bills due alert permission",
+      sub: function () { return "Bill reminders " + (state.settings.notifyBills ? "on" : "off"); },
+      items: [["Bill reminders", "notify-bills", "notifications due"]] },
+    lists: { title: "Lists", icon: "list", cards: ["grocery"], kw: "grocery stores shops buy lists shopping",
+      sub: function () { var n = (state.grocery && state.grocery.stores || []).length; return "Grocery stores: " + n; },
+      items: [["Grocery stores", "gro-stores-open", "shops supermarket"]] },
+    imp: { title: "Import and capture", head: "Import", icon: "inbox", cards: ["labs", "tools"], kw: "import transactions bank messages sms labs beta capture calculator paste",
+      sub: function () { return "Bank-message import " + (state.settings.importTransactions ? "on" : "off"); },
+      items: [["Import transactions from bank messages", "imp-beta", "labs beta sms paste"], ["Quick calculator", "open-calc", "tools"]] },
+    data: { title: "Data, backup and sync", head: "Data and sync", icon: "cloud", cards: ["sync", "history", "backup", "data"], kw: "sync cloud version history backup restore export csv excel xlsx report download data offline",
+      sub: function () { return hubSync().text + " · Last backup: " + backupAgoText(); },
+      items: [["Sync status and tools", "sync-open", "cloud diagnostics"], ["Version history", "hist-open", "restore earlier copy"], ["Save backup (JSON)", "export-backup", "download"], ["Restore from backup", "import-backup", "upload"], ["Export transactions (CSV)", "export-csv", "download spreadsheet"], ["Download full report (.xlsx)", "export-report", "excel"]] },
+    help: { title: "Help and about", head: "Help", icon: "help", cards: ["help", "about", "labslink"], kw: "help guide how to use tutorial about version privacy support labs beta",
+      sub: function () { var g = state.ui.guide; return "How to use: " + (g.done ? "completed" : g.step > 0 ? "step " + g.step + " of 7" : "not started") + " · Web app"; },
+      items: [["How to use", "guide-open", "tutorial guide"], ["Labs (beta)", "labs-open", "beta features"]] }
+  };
+  var SET_GROUPS = [["You", ["account"]], ["Make it yours", ["display", "remind", "lists"]], ["Your data", ["imp", "data"]], ["Support", ["help"]]];
+
+  // Each builder returns one card; ids and wording are the ones the single long page always used.
+  var SC = {
+    currency: function () {
+      var h = '<div class="card"><h2>Currency</h2><select id="currency-select" aria-label="Currency">';
+      CURRENCIES.forEach(function (c) { h += '<option value="' + c + '"' + (state.settings.currency === c ? " selected" : "") + '>' + c + '</option>'; });
+      return h + '</select></div>';
+    },
+    theme: function () {
+      var h = '<div class="card"><h2>Theme Color</h2><div class="accent-grid" id="accent-grid">';
+      ACCENT_PRESETS.forEach(function (p) {
+        var selected = (state.settings.accentColor || "teal") === p.key;
+        h += '<button type="button" class="accent-opt' + (selected ? " selected" : "") + '" data-accent-pick="' + p.key + '" aria-label="' + p.name + '">';
+        h += '<span class="accent-swatch" style="background:' + p.hex + '">' + icon("check") + '</span>';
+        h += '<span class="lbl">' + p.name + '</span></button>';
+      });
+      return h + '</div><p class="footnote" style="margin-top:14px;margin-bottom:0">Curated presets rather than a full color wheel, so button text and the paid/overdue/warning colors stay legible against whatever you pick.</p></div>';
+    },
+    navigation: function () {
+      return '<div class="card"><h2>Navigation</h2><button type="button" class="nav-open" id="nav-open"><span class="nav-open-text"><span class="nav-open-title">Customise navigation</span><span class="nav-open-hint">Reorder the pages and choose which ones appear on the dial. ' + navShownCount() + ' of ' + NAV_ORDER.length + ' shown.</span></span>' + icon("chevron") + '</button></div>';
+    },
+    grocery: function () {
+      return '<div class="card"><h2>Grocery</h2><button type="button" class="nav-open" id="gro-stores-open"><span class="nav-open-text"><span class="nav-open-title">Stores</span><span class="nav-open-hint">The shops you buy from (Panda, Lulu, Danube...). Add, rename, reorder or remove them. Items keep working if a store goes.</span></span>' + icon("chevron") + '</button></div>';
+    },
+    help: function () {
+      return '<div class="card"><h2>Help</h2><button type="button" class="nav-open" id="guide-open"><span class="nav-open-text"><span class="nav-open-title">How to use</span><span class="nav-open-hint">' + guideStatus() + '</span></span>' + icon("chevron") + '</button></div>';
+    },
+    about: function () {
+      return '<div class="card"><h2>About</h2><p class="footnote" style="margin:0">Kwillit web app. Transactions are entered manually — there\'s no bank connection. Data syncs to your account when cloud sync is available, with a local copy kept for offline use.</p></div>';
+    },
+    labslink: function () {
+      return '<div class="card"><h2>Labs (beta)</h2><button type="button" class="nav-open" id="labs-open" data-set-go="imp" data-set-focus="imp-beta"><span class="nav-open-text"><span class="nav-open-title">Beta features</span><span class="nav-open-hint">Import transactions from bank messages: ' + (state.settings.importTransactions ? "on" : "off") + '. Opens Import and capture.</span></span>' + icon("chevron") + '</button></div>';
+    },
+    account: function () {
+      var h = '<div class="card"><h2>Account</h2>';
+      h += '<p class="footnote" style="margin-top:0;margin-bottom:12px">' + (cloudEnabled && auth && auth.currentUser ? "Signed in as " + escapeHtml(auth.currentUser.email) + " — your data syncs automatically across every device you unlock with this PIN." : "Cloud sync is unavailable right now; changes are only saved on this device.") + '</p>';
+      if (cloudEnabled && auth && auth.currentUser) h += '<button class="btn plain" id="change-pin" style="margin-bottom:10px">Change PIN</button>';
+      if (cloudEnabled) h += '<button class="btn plain" id="sign-out">Sign Out</button>';
+      return h + '</div>';
+    },
+    danger: function () {
+      return '<div class="card set-danger"><h2>Danger zone</h2><p class="footnote" style="margin-top:0">Starts the app over with no data. Your current data is saved to Version history first.</p><button class="btn danger" id="reset-data">Reset All Data</button></div>';
+    },
+    tools: function () {
+      return '<div class="card"><h2>Tools</h2><button class="btn plain" id="open-calc">Quick Calculator</button></div>';
+    },
+    cursor: function () {
+      var h = '<div class="card"><h2>Cursor</h2>';
+      h += '<div class="toggle-row"><span id="cursor-lbl">Custom cursor (mouse and trackpad only)</span><label class="switch"><input type="checkbox" id="cursor-on" aria-labelledby="cursor-lbl" ' + (state.settings.cursor.on ? "checked" : "") + ' /><span class="track"></span><span class="thumb"></span></label></div>';
+      h += '<div class="cur-str' + (state.settings.cursor.on ? "" : " off") + '" id="cursor-str-wrap"><label for="cursor-str"><span>Trail strength</span><small>Subtle to Strong</small></label><input type="range" id="cursor-str" min="10" max="100" step="5" value="' + state.settings.cursor.strength + '" aria-valuetext="' + cursorStrengthText(state.settings.cursor.strength) + '" /></div>';
+      return h + '<p class="footnote" style="margin-top:0">Only shown on devices with a mouse or trackpad. Off on touch screens. A precise dot with a fading ink trail replaces the pointer. Open dropdown lists are drawn by your system, so they keep the system pointer.</p></div>';
+    },
+    notifications: function () {
+      var h = '<div class="card"><h2>Notifications</h2>';
+      h += '<div class="toggle-row"><span id="notify-lbl">Bill Reminders</span><label class="switch"><input type="checkbox" id="notify-bills" aria-labelledby="notify-lbl" ' + (state.settings.notifyBills ? "checked" : "") + ' /><span class="track"></span><span class="thumb"></span></label></div>';
+      h += '<p class="footnote" style="margin-top:0">Get a notification when a fixed bill or subscription is due within 2 days. Only fires while this tab or app is open on this device — it won\'t wake your phone in the background.</p>';
+      if (state.settings.notifyBills && notifDenied()) h += '<p class="footnote set-warn" style="margin-top:0">Notifications are blocked for this site in your browser, so reminders cannot appear. Allow them in the browser\'s site settings.</p>';
+      return h + '</div>';
+    },
+    labs: function () {
+      var h = '<div class="card"><h2>Labs (beta)</h2>';
+      h += '<div class="toggle-row"><span id="imp-beta-lbl">Import transactions from bank messages (beta)</span><label class="switch"><input type="checkbox" id="imp-beta" aria-labelledby="imp-beta-lbl" ' + (state.settings.importTransactions ? "checked" : "") + ' /><span class="track"></span><span class="thumb"></span></label></div>';
+      return h + '<p class="footnote" style="margin-top:0">Adds an Import transactions button at the top of the Transactions page. Paste bank messages, review them, then add them. A copy of your data goes into Version history first, and every import can be undone. The pasted text is kept with each import (in History) until you delete it.</p></div>';
+    },
+    sync: function () {
+      return '<div class="card"><h2>Sync</h2><button type="button" class="nav-open" id="sync-open"><span class="nav-open-text"><span class="nav-open-title">Sync status and tools</span><span class="nav-open-hint" id="sync-open-hint">' + escapeHtml(syncHint()) + '</span></span>' + icon("chevron") + '</button></div>';
+    },
+    history: function () {
+      return '<div class="card"><h2>Version history</h2><button type="button" class="nav-open" id="hist-open"><span class="nav-open-text"><span class="nav-open-title">Version history</span><span class="nav-open-hint">' + histMem.length + ' saved on this device. Restore an earlier copy of your data.</span></span>' + icon("chevron") + '</button></div>';
+    },
+    backup: function () {
+      var h = '<div class="card"><h2>Backup</h2>';
+      h += '<p class="footnote" style="margin-top:0;margin-bottom:12px">A local backup is still worth keeping occasionally as a second copy. Tap below to download it, then use your phone’s share sheet or the Files app to save it into Google Drive.</p>';
+      h += '<p class="footnote" style="margin-top:0;margin-bottom:12px">Last backup downloaded: ' + escapeHtml(backupAgoText()) + '.</p>';
+      h += '<button class="btn primary" id="export-backup" style="margin-bottom:10px">' + icon("download", "") + ' Save Backup (JSON)</button>';
+      h += '<button class="btn plain" id="import-backup">Restore from Backup</button>';
+      return h + '<input type="file" id="import-backup-file" accept="application/json,.json" style="display:none" /></div>';
+    },
+    data: function () {
+      var h = '<div class="card"><h2>Data</h2>';
+      h += '<p class="footnote" style="margin-top:0">Download a multi-sheet Excel report: summary, forecast, transactions, bills, loans, goals, tasks, grocery trips and the grocery list with its stores.</p>';
+      h += '<div class="field"><label for="report-period">Period (transactions and summary)</label><select id="report-period"><option value="month">This month</option><option value="year">This year</option><option value="all">All time</option></select></div>';
+      h += '<button class="btn plain" id="export-report" style="margin-bottom:10px">' + icon("download", "") + ' Download Full Report (.xlsx)</button>';
+      h += '<p class="footnote" id="report-status" style="margin-top:0;margin-bottom:12px"></p>';
+      return h + '<button class="btn plain" id="export-csv">' + icon("download", "") + ' Export Transactions as CSV</button></div>';
+    }
+  };
+
+  function setRowHtml(id) {
+    var p = SET_PAGES[id], a = hubAttn(id);
+    return '<button type="button" class="set-row" data-set-row="' + id + '"><span class="set-ic">' + icon(p.icon) + '</span><span class="set-tx"><b>' + escapeHtml(p.title) + '</b><span>' + escapeHtml(p.sub()) + (a ? " · " + escapeHtml(a) : "") + '</span></span>' +
+      (a ? '<span class="set-dot" role="img" aria-label="Needs attention: ' + escapeAttr(a) + '"></span>' : "") + icon("chevron", "set-chev") + '</button>';
+  }
+  function hubGroupsHtml(q) {
+    q = (q || "").trim().toLowerCase();
+    var h = "", shown = 0;
+    SET_GROUPS.forEach(function (g) {
+      var rows = "";
+      g[1].forEach(function (id) {
+        var p = SET_PAGES[id], a = hubAttn(id);
+        if (q && (p.title + " " + p.sub() + " " + a + " " + p.kw).toLowerCase().indexOf(q) < 0) return;
+        shown++; rows += setRowHtml(id);
+      });
+      if (rows) h += '<div class="set-grp"><div class="set-gl">' + g[0] + '</div><div class="card set-rows">' + rows + '</div></div>';
+    });
+    if (q) {
+      var it = "";
+      Object.keys(SET_PAGES).forEach(function (id) {
+        SET_PAGES[id].items.forEach(function (x) {
+          if ((x[0] + " " + (x[2] || "")).toLowerCase().indexOf(q) < 0) return;
+          shown++;
+          it += '<button type="button" class="set-row" data-set-item="' + id + '" data-set-target="' + escapeAttr(x[1]) + '"><span class="set-ic">' + icon(SET_PAGES[id].icon) + '</span><span class="set-tx"><b>' + escapeHtml(x[0]) + '</b><span>' + escapeHtml(SET_PAGES[id].title) + '</span></span>' + icon("chevron", "set-chev") + '</button>';
+        });
+      });
+      if (it) h += '<div class="set-grp"><div class="set-gl">Matching settings</div><div class="card set-rows">' + it + '</div></div>';
+    }
+    if (!shown) h = '<p class="footnote set-empty">No settings match “' + escapeHtml(q) + '”.</p>';
+    return h;
+  }
+  function hubPillHtml() { var s = hubSync(); return '<span class="set-pill ' + s.key + '" id="set-pill" role="status">' + s.text + '</span>'; }
+  function hubRefresh() { // sync state changed while the hub is showing: update in place, never rebuild (keeps the search box)
+    try {
+      if (!onSettings() || settingsPage || settingsView !== "main") return;
+      var p = document.getElementById("set-pill"); if (p) p.outerHTML = hubPillHtml();
+      var g = document.getElementById("set-groups"); if (g) { var f = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute("data-set-row"); g.innerHTML = hubGroupsHtml(setQ); if (f) { var r = g.querySelector('[data-set-row="' + f + '"]'); if (r) r.focus({ preventScroll: true }); } }
+    } catch (e) {}
+  }
+  function renderSettingsHub() {
+    var q = document.getElementById("set-q"), keep = q && document.activeElement === q ? q.selectionStart : -1;
+    var email = auth && auth.currentUser && auth.currentUser.email || "";
+    var h = '<div class="set-profile card"><span class="set-av" aria-hidden="true">' + escapeHtml((email || "?").charAt(0).toUpperCase()) + '</span><div class="set-pt"><b>' + (email ? escapeHtml(email) : "Not signed in") + '</b><span>' + (email ? "Signed in · Web app" : "Data is kept on this device") + '</span></div>' + hubPillHtml() + '</div>';
+    h += '<label class="set-search">' + icon("search") + '<input id="set-q" type="search" placeholder="Search settings" aria-label="Search settings" autocomplete="off" value="' + escapeAttr(setQ) + '" /></label>';
+    h += '<div id="set-groups">' + hubGroupsHtml(setQ) + '</div>';
+    document.getElementById("tab-settings").innerHTML = h;
+    var nq = document.getElementById("set-q");
+    if (keep >= 0 && nq) { nq.focus({ preventScroll: true }); try { nq.setSelectionRange(keep, keep); } catch (e) {} }
+  }
+  document.getElementById("tab-settings").addEventListener("input", function (e) {
+    if (e.target.id !== "set-q") return;
+    setQ = e.target.value; document.getElementById("set-groups").innerHTML = hubGroupsHtml(setQ);
+  });
+  document.getElementById("tab-settings").addEventListener("click", function (e) {
+    var row = e.target.closest("[data-set-row]"), it = e.target.closest("[data-set-item]"), go = e.target.closest("[data-set-go]");
+    if (row) openSettingsSub(row.getAttribute("data-set-row"));
+    else if (it) openSettingsSub(it.getAttribute("data-set-item"), it.getAttribute("data-set-target"));
+    else if (go) openSettingsSub(go.getAttribute("data-set-go"), go.getAttribute("data-set-focus"));
+  });
+
   function cursorStrengthText(n) { return n < 34 ? "Subtle" : n > 67 ? "Strong" : "Medium"; }
 
-  function renderSettings() {
+  function renderSettings() { // keeps keyboard focus on the same control when a page redraws itself
+    var a = document.activeElement, fid = a && a.id && document.getElementById("tab-settings").contains(a) ? a.id : "";
+    renderSettingsInner();
+    if (fid) { var e = document.getElementById(fid); if (e && document.activeElement !== e) e.focus({ preventScroll: true }); }
+  }
+  function renderSettingsInner() {
     if (settingsView === "nav") return renderNavPage();
     if (settingsView === "history") return renderHistoryPage();
     if (settingsView === "sync") return renderSyncPage();
-    var html = '';
-
-    html += '<div class="card"><h2>Currency</h2><select id="currency-select">';
-    CURRENCIES.forEach(function (c) {
-      html += '<option value="' + c + '"' + (state.settings.currency === c ? " selected" : "") + '>' + c + '</option>';
-    });
-    html += '</select></div>';
-
-    html += '<div class="card"><h2>Theme Color</h2><div class="accent-grid">';
-    ACCENT_PRESETS.forEach(function (p) {
-      var selected = (state.settings.accentColor || "teal") === p.key;
-      html += '<button type="button" class="accent-opt' + (selected ? " selected" : "") + '" data-accent-pick="' + p.key + '" aria-label="' + p.name + '">';
-      html += '<span class="accent-swatch" style="background:' + p.hex + '">' + icon("check") + '</span>';
-      html += '<span class="lbl">' + p.name + '</span></button>';
-    });
-    html += '</div>';
-    html += '<p class="footnote" style="margin-top:14px;margin-bottom:0">Curated presets rather than a full color wheel, so button text and the paid/overdue/warning colors stay legible against whatever you pick.</p>';
-    html += '</div>';
-
-
-    html += '<div class="card"><h2>Navigation</h2>';
-    html += '<button type="button" class="nav-open" id="nav-open"><span class="nav-open-text"><span class="nav-open-title">Customise navigation</span><span class="nav-open-hint">Reorder the pages and choose which ones appear on the dial. ' + navShownCount() + ' of ' + NAV_ORDER.length + ' shown.</span></span>' + icon("chevron") + '</button>';
-    html += '</div>';
-
-    html += '<div class="card"><h2>Grocery</h2><button type="button" class="nav-open" id="gro-stores-open"><span class="nav-open-text"><span class="nav-open-title">Stores</span><span class="nav-open-hint">The shops you buy from (Panda, Lulu, Danube...). Add, rename, reorder or remove them. Items keep working if a store goes.</span></span>' + icon("chevron") + '</button></div>';
-
-    html += '<div class="card"><h2>Help</h2><button type="button" class="nav-open" id="guide-open"><span class="nav-open-text"><span class="nav-open-title">How to use</span><span class="nav-open-hint">' + guideStatus() + '</span></span>' + icon("chevron") + '</button></div>';
-
-    html += '<div class="card"><h2>Account</h2>';
-    html += '<p class="footnote" style="margin-top:0;margin-bottom:12px">' + (cloudEnabled && auth && auth.currentUser ? "Signed in as " + escapeHtml(auth.currentUser.email) + " — your data syncs automatically across every device you unlock with this PIN." : "Cloud sync is unavailable right now; changes are only saved on this device.") + '</p>';
-    if (cloudEnabled && auth && auth.currentUser) html += '<button class="btn plain" id="change-pin" style="margin-bottom:10px">Change PIN</button>';
-    if (cloudEnabled) html += '<button class="btn plain" id="sign-out">Sign Out</button>';
-    html += '</div>';
-
-    html += '<div class="card"><h2>Tools</h2>';
-    html += '<button class="btn plain" id="open-calc">Quick Calculator</button>';
-    html += '</div>';
-
-    html += '<div class="card"><h2>Cursor</h2>';
-    html += '<div class="toggle-row"><span id="cursor-lbl">Custom cursor (mouse and trackpad only)</span><label class="switch"><input type="checkbox" id="cursor-on" aria-labelledby="cursor-lbl" ' + (state.settings.cursor.on ? "checked" : "") + ' /><span class="track"></span><span class="thumb"></span></label></div>';
-    html += '<div class="cur-str' + (state.settings.cursor.on ? "" : " off") + '" id="cursor-str-wrap"><label for="cursor-str"><span>Trail strength</span><small>Subtle to Strong</small></label><input type="range" id="cursor-str" min="10" max="100" step="5" value="' + state.settings.cursor.strength + '" aria-valuetext="' + cursorStrengthText(state.settings.cursor.strength) + '" /></div>';
-    html += '<p class="footnote" style="margin-top:0">Only shown on devices with a mouse or trackpad. Off on touch screens. A precise dot with a fading ink trail replaces the pointer. Open dropdown lists are drawn by your system, so they keep the system pointer.</p>';
-    html += '</div>';
-
-    html += '<div class="card"><h2>Notifications</h2>';
-    html += '<div class="toggle-row"><span>Bill Reminders</span><label class="switch"><input type="checkbox" id="notify-bills" ' + (state.settings.notifyBills ? "checked" : "") + ' /><span class="track"></span><span class="thumb"></span></label></div>';
-    html += '<p class="footnote" style="margin-top:0">Get a notification when a fixed bill or subscription is due within 2 days. Only fires while this tab or app is open on this device — it won\'t wake your phone in the background.</p>';
-    html += '</div>';
-
-    html += '<div class="card"><h2>Labs (beta)</h2>';
-    html += '<div class="toggle-row"><span id="imp-beta-lbl">Import transactions from bank messages (beta)</span><label class="switch"><input type="checkbox" id="imp-beta" aria-labelledby="imp-beta-lbl" ' + (state.settings.importTransactions ? "checked" : "") + ' /><span class="track"></span><span class="thumb"></span></label></div>';
-    html += '<p class="footnote" style="margin-top:0">Adds an Import transactions button at the top of the Transactions page. Paste bank messages, review them, then add them. A copy of your data goes into Version history first, and every import can be undone. The pasted text is kept with each import (in History) until you delete it.</p>';
-    html += '</div>';
-
-    html += '<div class="card"><h2>Sync</h2>';
-    html += '<button type="button" class="nav-open" id="sync-open"><span class="nav-open-text"><span class="nav-open-title">Sync status and tools</span><span class="nav-open-hint" id="sync-open-hint">' + escapeHtml(syncHint()) + '</span></span>' + icon("chevron") + '</button>';
-    html += '</div>';
-
-    html += '<div class="card"><h2>Version history</h2>';
-    html += '<button type="button" class="nav-open" id="hist-open"><span class="nav-open-text"><span class="nav-open-title">Version history</span><span class="nav-open-hint">' + histMem.length + ' saved on this device. Restore an earlier copy of your data.</span></span>' + icon("chevron") + '</button>';
-    html += '</div>';
-
-    html += '<div class="card"><h2>Backup</h2>';
-    html += '<p class="footnote" style="margin-top:0;margin-bottom:12px">A local backup is still worth keeping occasionally as a second copy. Tap below to download it, then use your phone’s share sheet or the Files app to save it into Google Drive.</p>';
-    html += '<p class="footnote" style="margin-top:0;margin-bottom:12px">Last backup downloaded: ' + escapeHtml(backupAgoText()) + '.</p>';
-    html += '<button class="btn primary" id="export-backup" style="margin-bottom:10px">' + icon("download", "") + ' Save Backup (JSON)</button>';
-    html += '<button class="btn plain" id="import-backup">Restore from Backup</button>';
-    html += '<input type="file" id="import-backup-file" accept="application/json,.json" style="display:none" />';
-    html += '</div>';
-
-    html += '<div class="card"><h2>Data</h2>';
-    html += '<p class="footnote" style="margin-top:0">Download a multi-sheet Excel report: summary, forecast, transactions, bills, loans, goals, tasks, grocery trips and the grocery list with its stores.</p>';
-    html += '<div class="field"><label for="report-period">Period (transactions and summary)</label><select id="report-period"><option value="month">This month</option><option value="year">This year</option><option value="all">All time</option></select></div>';
-    html += '<button class="btn plain" id="export-report" style="margin-bottom:10px">' + icon("download", "") + ' Download Full Report (.xlsx)</button>';
-    html += '<p class="footnote" id="report-status" style="margin-top:0;margin-bottom:12px"></p>';
-    html += '<button class="btn plain" id="export-csv" style="margin-bottom:10px">' + icon("download", "") + ' Export Transactions as CSV</button>';
-    html += '<button class="btn danger" id="reset-data">Reset All Data</button>';
-    html += '</div>';
-
-    html += '<p class="footnote" style="padding:0 4px">Transactions are entered manually — there\'s no bank connection. Data syncs to your account when cloud sync is available, with a local copy kept for offline use.</p>';
-
+    if (!settingsPage || !SET_PAGES[settingsPage]) { settingsPage = ""; return renderSettingsHub(); }
+    var html = '<button type="button" class="nav-back" id="set-back" aria-label="Back to Settings">' + icon("chevron", "chevron-flip") + '<span>Settings</span></button>';
+    SET_PAGES[settingsPage].cards.forEach(function (c) { html += SC[c](); });
     document.getElementById("tab-settings").innerHTML = html;
+    document.getElementById("set-back").addEventListener("click", closeSettingsPage);
+    wireSettings();
+  }
 
-    document.getElementById("open-calc").addEventListener("click", function () { openCalculator(); });
-    document.getElementById("nav-open").addEventListener("click", openNavPage);
-    document.getElementById("hist-open").addEventListener("click", openHistoryPage);
-    document.getElementById("sync-open").addEventListener("click", openSyncPage);
-    document.getElementById("gro-stores-open").addEventListener("click", function () { openGroStores(); });
-    document.getElementById("currency-select").addEventListener("change", function (e) {
+  function wireSettings() {
+    function on(id, ev, fn) { var el = document.getElementById(id); if (el) el.addEventListener(ev, fn); return el; }
+    on("open-calc", "click", function () { openCalculator(); });
+    on("nav-open", "click", openNavPage);
+    on("hist-open", "click", openHistoryPage);
+    on("sync-open", "click", openSyncPage);
+    on("gro-stores-open", "click", function () { openGroStores(); });
+    on("currency-select", "change", function (e) {
       state.settings.currency = e.target.value;
       save(); renderAll();
     });
@@ -8268,20 +8475,18 @@
         save(); renderSettings();
       });
     });
-    var changePinBtn = document.getElementById("change-pin");
-    if (changePinBtn) changePinBtn.addEventListener("click", openChangePinForm);
-    var signOutBtn = document.getElementById("sign-out");
-    if (signOutBtn) signOutBtn.addEventListener("click", function () {
+    on("change-pin", "click", openChangePinForm);
+    on("sign-out", "click", function () {
       confirmAction("Sign out? You'll need your PIN to unlock this device again.", "Sign Out", function () {
         auth.signOut();
       });
     });
-    var cursorToggle = document.getElementById("cursor-on"), cursorStr = document.getElementById("cursor-str");
-    if (cursorToggle) cursorToggle.addEventListener("change", function (e) {
+    var cursorToggle = on("cursor-on", "change", function (e) {
       state.settings.cursor.on = !!e.target.checked;
       document.getElementById("cursor-str-wrap").classList.toggle("off", !state.settings.cursor.on);
       save(); cursorSync();
     });
+    var cursorStr = document.getElementById("cursor-str");
     if (cursorStr) {
       cursorStr.addEventListener("input", function (e) {
         state.settings.cursor.strength = normalizeCursor({ strength: e.target.value }).strength;
@@ -8289,8 +8494,7 @@
       });
       cursorStr.addEventListener("change", function () { save(); });
     }
-    var notifyToggle = document.getElementById("notify-bills");
-    if (notifyToggle) notifyToggle.addEventListener("change", function (e) {
+    on("notify-bills", "change", function (e) {
       if (!e.target.checked) {
         state.settings.notifyBills = false;
         save();
@@ -8314,20 +8518,17 @@
         }
       });
     });
-    var impBeta = document.getElementById("imp-beta");
-    if (impBeta) impBeta.addEventListener("change", function (e) { state.settings.importTransactions = !!e.target.checked; save(); renderAll(); });
-    document.getElementById("export-backup").addEventListener("click", exportBackup);
-    document.getElementById("import-backup").addEventListener("click", function () {
-      document.getElementById("import-backup-file").click();
-    });
-    document.getElementById("import-backup-file").addEventListener("change", function (e) {
+    on("imp-beta", "change", function (e) { state.settings.importTransactions = !!e.target.checked; save(); renderAll(); });
+    on("export-backup", "click", exportBackup);
+    on("import-backup", "click", function () { document.getElementById("import-backup-file").click(); });
+    on("import-backup-file", "change", function (e) {
       var file = e.target.files && e.target.files[0];
       if (file) restoreBackupFromFile(file);
       e.target.value = "";
     });
-    document.getElementById("export-csv").addEventListener("click", exportCSV);
-    document.getElementById("export-report").addEventListener("click", exportReport);
-    document.getElementById("reset-data").addEventListener("click", function () {
+    on("export-csv", "click", exportCSV);
+    on("export-report", "click", exportReport);
+    on("reset-data", "click", function () {
       backupGate(function () {
         confirmAction("Reset all data? Your current data is saved to Version history first.", "Reset Everything", function () {
           replaceStateExplicit(defaultState(), "before-reset", false); // starting over never re-runs the first-run guide
@@ -11578,8 +11779,8 @@
     { step: 5, page: "transactions", target: "#appbar-action", title: "Log your first purchase", track: "transactions", body: "The + is on every page. Pick a category from the list; it is suggested from the merchant as you type. Save and add another keeps the form open for a pile of receipts.",
       actions: [{ label: "Log a transaction", open: function () { openTransactionForm(null); } }] },
     { step: 6, page: "dashboard", target: "#settings-btn", title: "Settings is the gear", body: "The gear in the header opens Settings. Next you will try the theme colour." },
-    { step: 6, page: "settings", target: "#tab-settings .accent-grid", wrap: ".card", interactive: true, title: "Pick a theme colour", body: "Tap a colour; the whole app follows. The moon button in the header switches light and dark." },
-    { step: 6, page: "settings", target: "#nav-open", wrap: ".card", title: "Reorder your pages", body: "Customise navigation lets you reorder the dial and hide pages you do not use. Backup, Change PIN, Cursor and Bill reminders are further down.",
+    { step: 6, page: "settings", spage: "display", target: "#tab-settings .accent-grid", wrap: ".card", interactive: true, title: "Pick a theme colour", body: "Tap a colour; the whole app follows. The moon button in the header switches light and dark." },
+    { step: 6, page: "settings", spage: "display", target: "#nav-open", wrap: ".card", title: "Reorder your pages", body: "Customise navigation lets you reorder the dial and hide pages you do not use. Backup, Change PIN, Cursor and Bill reminders each have their own page in Settings.",
       actions: [{ label: "Show me the navigation editor", nav: true }] },
     { step: 7, page: "dashboard", kind: "done" }
   ];
@@ -11636,10 +11837,13 @@
     if (!state.ui.guide.done) guideSave({ step: GF[gFrame].step, frame: gFrame });
     guideRender();
   }
-  function guideShowPage(page) {
+  function guideShowPage(page, spage) {
     if (!page) return;
     if (currentSpace !== "money") { enterSpace("money", page === "settings" ? "" : page, false); }
-    if (page === "settings") { if (!onSettings()) openSettingsPage(); else if (settingsView === "nav") closeNavPage(); }
+    if (page === "settings") {
+      if (!onSettings()) openSettingsPage(); else if (settingsView === "nav") closeNavPage();
+      if (onSettings() && settingsView === "main" && settingsPage !== (spage || "")) { if (spage) openSettingsSub(spage); else { while (settingsPage) closeSettingsPage(); } }
+    }
     else if (currentTab !== page || onSettings()) setTab(page);
   }
   function gItems(kind) {
@@ -11686,7 +11890,7 @@
     gCard.className = "g-card" + (f.kind ? " center" : ""); gCard.innerHTML = guideCardHtml(f); gCard.style.visibility = "hidden";
     gEl.classList.toggle("notarget", !f.target);
     say(f.kind === "welcome" ? "Welcome to Kwillit" : f.kind === "done" ? "You are all set" : "Step " + f.step + " of 7: " + GUIDE_STEPS[f.step - 1]);
-    guideShowPage(f.page);
+    guideShowPage(f.page, f.spage);
     var tries = 0, last = "";
     (function wait() {
       if (my !== gSeq) return;
