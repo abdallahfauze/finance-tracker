@@ -6423,8 +6423,11 @@
     if (!debitCards.length) return "";
 
     var now = today();
-    var year = now.getFullYear();
-    var activeKey = totalFundsMonthKey || (year + "-" + pad(now.getMonth() + 1));
+    var curYear = now.getFullYear();
+    var activeKey = totalFundsMonthKey || (curYear + "-" + pad(now.getMonth() + 1));
+    var year = parseInt(activeKey.slice(0, 4), 10); // the strip shows the year of the selected month, so any year is reachable
+    var minYear = curYear - 5, maxYear = curYear + 5;
+    state.transactions.forEach(function (t) { var y = parseInt(String(t.date || "").slice(0, 4), 10); if (y && y < minYear) minYear = y; });
     var monthLabel = new Date(activeKey + "-01T00:00:00").toLocaleDateString(undefined, { month: "long", year: "numeric" });
     var M = btModelFor(activeKey, debitCards);
     btModel = M;
@@ -6433,6 +6436,11 @@
 
     var html = '<div class="card card-ledger bt-card"><h2>Balance Trend</h2>';
     html += '<div class="footnote" style="margin:0 0 4px">' + monthLabel + '</div>';
+    html += '<div class="bt-year-row" dir="ltr" style="display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 6px">';
+    html += '<button type="button" class="icon-btn accent-ghost" data-year-shift="-1" aria-label="Previous year"' + (year <= minYear ? ' disabled style="opacity:.35;width:32px;height:32px"' : ' style="width:32px;height:32px"') + '>' + icon("chevron", "chevron-flip") + '</button>';
+    html += '<strong style="min-width:48px;text-align:center;font-variant-numeric:tabular-nums" aria-live="polite">' + year + '</strong>';
+    html += '<button type="button" class="icon-btn accent-ghost" data-year-shift="1" aria-label="Next year"' + (year >= maxYear ? ' disabled style="opacity:.35;width:32px;height:32px"' : ' style="width:32px;height:32px"') + '>' + icon("chevron") + '</button>';
+    html += '</div>';
     html += '<div class="month-picker-row">';
     html += '<button type="button" class="icon-btn accent-ghost month-scroll" data-month-scroll="-1" aria-label="Earlier months" style="width:32px;height:32px">' + icon("chevron", "chevron-flip") + '</button>';
     html += '<div class="month-picker">';
@@ -6752,6 +6760,14 @@
     });
     var goGoalsBtn = document.querySelector("#tab-dashboard [data-go-goals]");
     if (goGoalsBtn) goGoalsBtn.addEventListener("click", function () { setTab("goals"); });
+    document.querySelectorAll("#tab-dashboard [data-year-shift]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cur = totalFundsMonthKey || (today().getFullYear() + "-" + pad(today().getMonth() + 1));
+        var y = parseInt(cur.slice(0, 4), 10) + parseInt(btn.getAttribute("data-year-shift"), 10);
+        totalFundsMonthKey = y + "-" + cur.slice(5, 7); // same month, other year
+        renderDashboard();
+      });
+    });
     document.querySelectorAll("#tab-dashboard [data-month]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         totalFundsMonthKey = btn.getAttribute("data-month");
