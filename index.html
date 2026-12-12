@@ -6111,6 +6111,7 @@
      "the real current month"; resets to that on every fresh page load
      since it's not persisted. */
   var totalFundsMonthKey = null;
+  var btMinYear = 0, btMaxYear = 9999, btCenterActive = false; // month-step bounds; centre the selected month in the strip after a step
 
   /* Opening balance, income, expenses, and what's left - all summed
      across every debit card for the picked month. Opening reuses the
@@ -6428,6 +6429,7 @@
     var year = parseInt(activeKey.slice(0, 4), 10); // the strip shows the year of the selected month, so any year is reachable
     var minYear = curYear - 5, maxYear = curYear + 5;
     state.transactions.forEach(function (t) { var y = parseInt(String(t.date || "").slice(0, 4), 10); if (y && y < minYear) minYear = y; });
+    btMinYear = minYear; btMaxYear = maxYear;
     var monthLabel = new Date(activeKey + "-01T00:00:00").toLocaleDateString(undefined, { month: "long", year: "numeric" });
     var M = btModelFor(activeKey, debitCards);
     btModel = M;
@@ -6442,7 +6444,7 @@
     html += '<button type="button" class="icon-btn accent-ghost" data-year-shift="1" aria-label="Next year"' + (year >= maxYear ? ' disabled style="opacity:.35;width:32px;height:32px"' : ' style="width:32px;height:32px"') + '>' + icon("chevron") + '</button>';
     html += '</div>';
     html += '<div class="month-picker-row">';
-    html += '<button type="button" class="icon-btn accent-ghost month-scroll" data-month-scroll="-1" aria-label="Earlier months" style="width:32px;height:32px">' + icon("chevron", "chevron-flip") + '</button>';
+    html += '<button type="button" class="icon-btn accent-ghost month-scroll" data-month-scroll="-1" aria-label="Previous month" style="width:32px;height:32px">' + icon("chevron", "chevron-flip") + '</button>';
     html += '<div class="month-picker">';
     for (var m = 1; m <= 12; m++) {
       var key = year + "-" + pad(m);
@@ -6450,7 +6452,7 @@
       html += '<button type="button" class="month-picker-btn' + (key === activeKey ? " active" : "") + '" data-month="' + key + '">' + mLabel + '</button>';
     }
     html += '</div>';
-    html += '<button type="button" class="icon-btn accent-ghost month-scroll" data-month-scroll="1" aria-label="Later months" style="width:32px;height:32px">' + icon("chevron") + '</button>';
+    html += '<button type="button" class="icon-btn accent-ghost month-scroll" data-month-scroll="1" aria-label="Next month" style="width:32px;height:32px">' + icon("chevron") + '</button>';
     html += '</div>';
 
     html += '<div class="segmented bt-tabs" role="tablist" aria-label="Chart" id="bt-tabs">';
@@ -6732,22 +6734,35 @@
     var picker = document.querySelector("#tab-dashboard .month-picker");
     var arrows = document.querySelectorAll("#tab-dashboard [data-month-scroll]");
     if (!picker || !arrows.length) return;
+    function activeKey() {
+      var a = picker.querySelector(".month-picker-btn.active");
+      return a ? a.getAttribute("data-month") : (totalFundsMonthKey || (today().getFullYear() + "-" + pad(today().getMonth() + 1)));
+    }
     function update() {
-      var max = picker.scrollWidth - picker.clientWidth;
+      var k = activeKey(), y = parseInt(k.slice(0, 4), 10), m = parseInt(k.slice(5, 7), 10);
       arrows.forEach(function (a) {
         var dir = parseInt(a.getAttribute("data-month-scroll"), 10);
-        var off = dir < 0 ? picker.scrollLeft <= 1 : picker.scrollLeft >= max - 1;
+        var off = dir < 0 ? (y <= btMinYear && m === 1) : (y >= btMaxYear && m === 12);
         a.disabled = off;
         a.style.opacity = off ? "0.35" : "";
       });
     }
+    // The arrows step the selected month, so December goes on to January of the next year and January back to December of the year before.
     arrows.forEach(function (a) {
       a.addEventListener("click", function () {
-        var dir = parseInt(a.getAttribute("data-month-scroll"), 10);
-        picker.scrollBy({ left: dir * Math.max(120, picker.clientWidth * 0.7), behavior: reduceMotion ? "auto" : "smooth" });
+        var dir = parseInt(a.getAttribute("data-month-scroll"), 10), k = activeKey();
+        var y = parseInt(k.slice(0, 4), 10), m = parseInt(k.slice(5, 7), 10) - 1 + dir;
+        y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+        if (y < btMinYear || y > btMaxYear) return;
+        totalFundsMonthKey = y + "-" + pad(m + 1); btCenterActive = true;
+        renderDashboard();
       });
     });
-    picker.addEventListener("scroll", update, { passive: true });
+    if (btCenterActive) {
+      btCenterActive = false;
+      var act = picker.querySelector(".month-picker-btn.active");
+      if (act) picker.scrollLeft = Math.max(0, act.offsetLeft - (picker.clientWidth - act.offsetWidth) / 2);
+    }
     update();
   }
 
@@ -6765,6 +6780,7 @@
         var cur = totalFundsMonthKey || (today().getFullYear() + "-" + pad(today().getMonth() + 1));
         var y = parseInt(cur.slice(0, 4), 10) + parseInt(btn.getAttribute("data-year-shift"), 10);
         totalFundsMonthKey = y + "-" + cur.slice(5, 7); // same month, other year
+        btCenterActive = true;
         renderDashboard();
       });
     });
