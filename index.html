@@ -6287,7 +6287,15 @@
     var N = btDim(y, m0);
     var monthStart = btIso(y, m0, 1);
     var monthEnd = m0 === 11 ? btIso(y + 1, 0, 1) : btIso(y, m0 + 1, 1);
-    var opening = debitCards.reduce(function (s, l) { return s + openingBalanceAt(l, monthStart); }, 0);
+    var opening;
+    if (kind === "future") {
+      // A future month opens where the month before it is projected to close (chained), not at the balance recorded so far:
+      // otherwise December's forecast drops (fixed bills still to come) would be lost and January would open higher than December ends.
+      var prevKey = m0 === 0 ? (y - 1) + "-12" : y + "-" + pad(m0);
+      opening = btMonthData(prevKey, debitCards).close;
+    } else {
+      opening = debitCards.reduce(function (s, l) { return s + openingBalanceAt(l, monthStart); }, 0);
+    }
     var items = fixedItemsForMonth(monthStart, monthEnd);
     var income = 0, expenses = 0;
     items.forEach(function (it) { if (it.amount > 0) income += it.amount; else expenses -= it.amount; });
